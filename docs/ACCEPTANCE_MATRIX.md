@@ -716,7 +716,7 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | P34-01 | Demo-free mobile UI | VERIFIED PASS | 0 demo markers, JS syntax check, screenshot |
 | P34-02 | Android APK built | VERIFIED PASS | assembleRelease SUCCESS, 28,662 bytes |
 | P34-03 | APK signature verified | VERIFIED PASS | apksigner verify OK |
-| P34-04 | Production APK signing key | BLOCKED | preview key only; maintainer key required |
+| P34-04 | Production APK signing key | VERIFIED PASS | rebuilt with maintainer keystore; signer DN `CN=OMEGA Maintainer, O=OMEGA, C=US`, SHA-256 `19:37:89:BB:AF:D2:BF:58:E8:55:82:FD:46:19:EB:D7:28:10:6C:6A:37:02:69:67:B9:5A:26:CB:34:06:A0:DB`; 47,463 bytes, apksigner OK |
 
 ## Phase 35 additions (recorded 2026-12-09)
 
@@ -728,6 +728,20 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | P35-04 | No demo content in either UI | VERIFIED PASS | 0 markers in mobile, desktop, adapter, and bundled APK assets |
 | P35-05 | APK rebundled with both layouts | VERIFIED PASS | 46,702 bytes, apksigner OK, 3 clean assets |
 | P35-06 | Packaged desktop app (exe/installer) | VERIFIED PASS | native `OMEGA.exe` 164,352 B, SHA-256 `6fe5b9a4…25c24a`; per-user install to `%LOCALAPPDATA%\OMEGA\Desktop`, Start Menu + Desktop shortcuts, `OMEGA_HOME` set; owns only the server it starts; explicit failure message when the service cannot start |
+
+## Phase 36 deliverables — repository and signing
+
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| P36-01 | Git repository with the full history committed | VERIFIED PASS | `git init -b main`; commit `b8252da1df354dbd215a3ee80713a01405312912`, 603 files; `.gitignore` covers build output and key material |
+| P36-02 | No secrets in the committed tree | VERIFIED PASS | secret scan of 598 text files 0 hits; staged-path review found only `docs/maintainer-public-key.pem` (public half) and `AndroidManifest.xml` |
+| P36-03 | Maintainer manifest signing key | VERIFIED PASS | RSA-4096/SHA-256/PSS; private half DPAPI-bound at `%LOCALAPPDATA%\OMEGA\signing\maintainer-key.dpapi` with a single ACL entry; blob header confirms DPAPI, no plaintext PEM |
+| P36-04 | Public trust root committed | VERIFIED PASS | `docs/maintainer-public-key.pem`; fingerprint `4D:60:27:FF:23:4B:A7:FA:33:F2:36:C5:83:34:6E:D3:59:31:34:C1:18:0D:7F:91:F1:42:79:C2:3F:DB:A6:63` |
+| P36-05 | Signature binds artifact to source commit | VERIFIED PASS | signing refused a manifest whose `source_commit` was `not-a-git-repository`; after regeneration it signed commit `b8252da…` |
+| P36-06 | Signature verifies independently and rejects tampering | VERIFIED PASS | plain `openssl dgst -verify` → `Verified OK`; flipped manifest byte → exit 1; signature from a different key → exit 1 |
+| P36-07 | Release gate distinguishes signing levels | VERIFIED PASS | `SIGNING_LEVEL=maintainer` normally; `SIGNING_LEVEL=development (not a release authority)` when the maintainer public key is absent |
+| P36-08 | Android APK signed by maintainer keystore | VERIFIED PASS | 47,463 bytes, SHA-256 `779cf3ddeaf3e7f76797e509c26fe10d7e46ce0d91aaa6c13b1e833dfece3d8d`; signer DN `CN=OMEGA Maintainer` |
+| P36-09 | Provider key intake without exposing the secret | VERIFIED PASS | masked prompt or `-FromFile` handoff; preview shows `nvapi-********cdef` only; ACL one entry; handoff file deleted; refuses to hang when no console is attached |
 
 ## Current overall status (consumes all phases)
 
@@ -742,8 +756,10 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Full workspace quality gates | VERIFIED PASS (186 tests, Docker 29.10.1, fmt/clippy/build) |
 | Platform compatibility | Windows x86_64 VERIFIED; Linux/macOS/Android BLOCKED |
 | Security completeness | NOT CLAIMED (see threat model) |
-| Release packaging | VERIFIED PASS for Developer Preview (fresh manifest, dev signature check); maintainer signing absent |
+| Release packaging | VERIFIED PASS for Developer Preview (fresh manifest, artifact hashes, maintainer signature) |
 | Desktop app | VERIFIED PASS (native `OMEGA.exe`, per-user install, supervises its own service) |
+| Repository | VERIFIED PASS (git repo, commit `b8252da`, 603 files, no secrets) |
+| Signing | PARTIALLY VERIFIED (maintainer key signs and verifies; fingerprint not yet published out-of-band; no SBOM or provenance) |
 | Signed release / advisory audit | NOT IMPLEMENTED |
 
 

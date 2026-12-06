@@ -1,9 +1,14 @@
 # Release artifact integrity gate. Verifies that the manifest matches the
-# actual binaries and, when present, the development signature.
+# actual binaries and that the manifest signature is valid.
+#
+# Signature choice: the maintainer key is the real trust root. The development
+# key is only used when no maintainer public key exists, and it is labelled as
+# such in the output so a development signature can never be mistaken for one.
 param(
     [string]$Manifest = 'dist\manifest.json',
     [string]$Signature = 'dist\manifest.sig',
-    [string]$PublicKey = 'docs\release-verify-key.xml'
+    [string]$MaintainerPublicKey = 'docs\maintainer-public-key.pem',
+    [string]$DevelopmentPublicKey = 'docs\release-verify-key.xml'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -23,10 +28,17 @@ foreach ($artifact in $data.artifacts) {
 if ($checked -eq 0) { Write-Error 'Gate failed: manifest has no artifacts'; exit 1 }
 Write-Output "ARTIFACT_HASHES_OK=$checked"
 
-if ((Test-Path -LiteralPath $Signature) -and (Test-Path -LiteralPath $PublicKey)) {
-    powershell -ExecutionPolicy Bypass -File .\scripts\dev_signing.ps1 -Action Verify -Manifest $Manifest -Signature $Signature -PublicKey $PublicKey
+if (Test-Path -LiteralPath $MaintainerPublicKey) {
+    & powershell -ExecutionPolicy Bypass -File .\scripts\maintainer_signing.ps1 -Action Verify -Manifest $Manifest -Signature $Signature -PublicKey $MaintainerPublicKey
+    if ($LASTEXITCODE -ne 0) { Write-Error 'Gate failed: maintainer signature invalid'; exit 1 }
+    Write-Output 'SIGNING_LEVEL=maintainer'
+}
+elseif ((Test-Path -LiteralPath $Signature) -and (Test-Path -LiteralPath $DevelopmentPublicKey)) {
+    & powershell -ExecutionPolicy Bypass -File .\scripts\dev_signing.ps1 -Action Verify -Manifest $Manifest -Signature $Signature -PublicKey $DevelopmentPublicKey
     if ($LASTEXITCODE -ne 0) { Write-Error 'Gate failed: development signature invalid'; exit 1 }
-} else {
+    Write-Output 'SIGNING_LEVEL=development (not a release authority)'
+}
+else {
     Write-Output 'SIGNATURE_NOT_PRESENT (development preview only)'
 }
 Write-Output 'RELEASE_CHECK_PASSED'

@@ -31,3 +31,6 @@ android/local.properties
 *.key
 omega-key.txt
 *.pass
+
+# The verification trust root is public by design and must be committed.
+!docs/maintainer-public-key.pem

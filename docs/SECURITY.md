@@ -36,6 +36,30 @@ credentials into reports.
 
 ## Release verification
 
-`scripts/release_check.ps1` verifies artifact hashes. Any signature made by
-`scripts/dev_signing.ps1` is a **development verification key only** and is not
-a maintainer release authority.
+`scripts/release_check.ps1` verifies artifact hashes and then the manifest
+signature.
+
+`scripts/maintainer_signing.ps1` is the real signing path:
+
+- RSA-4096, SHA-256, PSS padding. Standard PEM, so any independent tool can
+  verify it without the OMEGA codebase.
+- The private key is stored as a DPAPI blob bound to the maintainer's Windows
+  account at `%LOCALAPPDATA%\OMEGA\signing\maintainer-key.dpapi`, with an ACL
+  granting access to that account only. It is never written into the repository.
+- The public half is committed at `docs/maintainer-public-key.pem` and is the
+  trust root third parties should use.
+- Signing refuses unless the manifest's `source_commit` equals `git HEAD`, so a
+  signature binds an artifact to an exact source commit.
+
+Publish the output of `scripts/maintainer_signing.ps1 -Action Fingerprint`
+over a channel you control. That fingerprint is what lets someone distinguish a
+genuine release from a fabricated one.
+
+The development key (`scripts/dev_signing.ps1`, `docs/release-verify-key.xml`)
+still exists for pipeline testing. `release_check.ps1` uses it only when no
+maintainer public key is present, and reports `SIGNING_LEVEL=development` so the
+weaker signature cannot be mistaken for a release signature.
+
+What a signature does not prove: that the build host was uncompromised, that the
+source was audited, or that the maintainer intended to release. It proves the
+manifest bytes came from the holder of that key for that commit.
