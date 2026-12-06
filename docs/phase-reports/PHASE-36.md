@@ -186,8 +186,41 @@ without touching a real credential.
 
 - Publish the signing fingerprints over an independent channel.
 - SBOM and SLSA-style provenance.
-- Signed release tag and a key-rotation procedure.
 - Independent security review.
 - Linux x86_64/ARM64 and macOS CI hosts.
 - Decision on OS-enforced supervisor isolation.
 - 10 synthetic catalogue handlers remain; `omega tool-audit` reports them.
+
+## 7. Release tag
+
+`omega-desktop-v0.1.0` is an annotated tag signed with an ED25519 SSH key, which
+is the strongest option available on this host: no GPG installation exists, but
+`ssh-keygen` and git's SSH signing support do.
+
+```
+git tag -v omega-desktop-v0.1.0
+  Good "git" signature for ygunasekhar72@gmail.com with ED25519 key
+  SHA256:vEZWVOzb8MiOmuOB5lgspXFS+PvOoxRSdikTaDuhVKQ
+  exit 0
+```
+
+The public half is committed at `docs/git-signing-key.pub`, so a third party can
+verify the tag without trusting this checkout:
+
+```
+echo "ygunasekhar72@gmail.com <contents of docs/git-signing-key.pub>" > allowed_signers
+git -c gpg.ssh.allowedSignersFile=allowed_signers tag -v omega-desktop-v0.1.0
+```
+
+The private half is at `%LOCALAPPDATA%\OMEGA\signing\git-signing-ed25519` with an
+ACL granting the maintainer account only.
+
+Two signing layers now exist and are independent:
+
+| Layer | Key | What it covers |
+|---|---|---|
+| Manifest signature | RSA-4096 DPAPI, `docs/maintainer-public-key.pem` | artifact bytes and the manifest's `source_commit` |
+| Tag signature | ED25519 SSH, `docs/git-signing-key.pub` | the tagged commit and its full history |
+
+Neither establishes build-host integrity. Both bind artifacts to a key the
+maintainer controls.

@@ -742,6 +742,7 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | P36-07 | Release gate distinguishes signing levels | VERIFIED PASS | `SIGNING_LEVEL=maintainer` normally; `SIGNING_LEVEL=development (not a release authority)` when the maintainer public key is absent |
 | P36-08 | Android APK signed by maintainer keystore | VERIFIED PASS | 47,463 bytes, SHA-256 `779cf3ddeaf3e7f76797e509c26fe10d7e46ce0d91aaa6c13b1e833dfece3d8d`; signer DN `CN=OMEGA Maintainer` |
 | P36-09 | Provider key intake without exposing the secret | VERIFIED PASS | masked prompt or `-FromFile` handoff; preview shows `nvapi-********cdef` only; ACL one entry; handoff file deleted; refuses to hang when no console is attached |
+| P36-10 | Signed release tag | VERIFIED PASS | annotated tag `omega-desktop-v0.1.0`, ED25519 SSH signature; `git tag -v` → `Good "git" signature`; public key at `docs/git-signing-key.pub` |
 
 ## Current overall status (consumes all phases)
 
@@ -759,7 +760,7 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Release packaging | VERIFIED PASS for Developer Preview (fresh manifest, artifact hashes, maintainer signature) |
 | Desktop app | VERIFIED PASS (native `OMEGA.exe`, per-user install, supervises its own service) |
 | Repository | VERIFIED PASS (git repo, commit `b8252da`, 603 files, no secrets) |
-| Signing | PARTIALLY VERIFIED (maintainer key signs and verifies; fingerprint not yet published out-of-band; no SBOM or provenance) |
+| Signing | PARTIALLY VERIFIED (manifest and tag both signed and independently verifiable; fingerprints not yet published out-of-band; no SBOM or provenance) |
 | Signed release / advisory audit | NOT IMPLEMENTED |
 
 
