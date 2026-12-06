@@ -16,7 +16,9 @@ if (-not (Test-Path -LiteralPath $Manifest)) { Write-Error 'Gate failed: manifes
 $data = Get-Content -LiteralPath $Manifest -Raw | ConvertFrom-Json
 $checked = 0
 foreach ($artifact in $data.artifacts) {
-    $path = Join-Path 'target\release' $artifact.name
+    # Entries with a repo-relative `path` (the SBOM) resolve from the repo root;
+    # executables live in target\release.
+    if ($artifact.path) { $path = $artifact.path } else { $path = Join-Path 'target\release' $artifact.name }
     if (-not (Test-Path -LiteralPath $path)) { Write-Error "Gate failed: artifact missing: $path"; exit 1 }
     $actual = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($actual -ne $artifact.sha256) { Write-Error "Gate failed: hash mismatch: $($artifact.name)"; exit 1 }

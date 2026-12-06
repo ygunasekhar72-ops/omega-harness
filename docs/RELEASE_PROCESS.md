@@ -19,16 +19,30 @@ Latest evidence: 186 tests passed, Docker 29.10.1, verify exit 0.
 
 ## 2. Artifacts and manifest
 
-Regenerate the manifest **after** the release build:
+Regenerate the SBOM and manifest **after** the release build:
 
 ```
+powershell -ExecutionPolicy Bypass -File .\scripts\release.ps1
+```
+
+That runs the gate, builds release, writes `dist/sbom.cdx.json`, then delegates
+to `release_manifest.ps1`. To regenerate the pieces individually:
+
+```
+python scripts\generate_sbom.py --output dist\sbom.cdx.json
 powershell -ExecutionPolicy Bypass -File .\scripts\release_manifest.ps1
 ```
 
+The SBOM is CycloneDX 1.5 built from `cargo metadata`: 286 components with
+PURLs, licenses and a dependency graph. It honours `SOURCE_DATE_EPOCH`, so the
+same input produces the same bytes. `release.ps1` sets that variable from the
+commit timestamp.
+
 `dist/manifest.json` records current `.exe` names, byte sizes and SHA-256
-digests, plus `source_commit`, which is the real `git rev-parse HEAD` when the
-workspace is a Git repository and `not-a-git-repository` when it is not. No
-commit id is ever fabricated.
+digests, plus the SBOM, plus `source_commit`, which is the real
+`git rev-parse HEAD` when the workspace is a Git repository and
+`not-a-git-repository` when it is not. No commit id is ever fabricated. The
+single maintainer signature over the manifest therefore covers the SBOM too.
 
 Verify integrity:
 
@@ -80,13 +94,26 @@ and partial-install recovery are not implemented.
 
 ## 5. Known limitations before a grand release
 
-- No published fingerprint, SBOM or SLSA provenance. The key exists and signs;
-  what is missing is out-of-band publication of its fingerprint.
-- No Linux/macOS/Android artifacts or installers.
+- No published fingerprint and no SLSA-style build provenance. The SBOM is
+  signed and reproducible; the build itself is not attested.
+- No Linux/macOS/Android build hosts; Windows x86_64 only.
 - No OS-enforced supervisor isolation; security completeness is not claimed.
-- Some catalogue tools are synthetic; `omega tool-audit` reports them.
+- 7 catalogue handlers are stubs and are named by `omega tool-audit
+  --list-remaining`; 113 more require external integrations.
 - No multi-patch/`k` recursion budgets; no tested failed-startup recovery.
 
 These limitations are disclosed rather than hidden, per the evidence-based
 completion requirement.
+
+## 6. Supply-chain gate
+
+```
+powershell -ExecutionPolicy Bypass -File .\scripts\supply_chain.ps1
+```
+
+Checks the lockfile, license notices, then `cargo audit` and `cargo deny`. Both
+tools are resolved at `%USERPROFILE%\.cargo\bin` as well as `PATH`, because a
+shell that never ran the Rust env script cannot see them and the gate used to
+report them as "not installed" while they were present. A genuine absence is
+still reported as `SKIP ... (not a pass)` rather than a pass.
 

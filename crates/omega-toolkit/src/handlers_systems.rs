@@ -383,11 +383,89 @@ pub fn dispatch(id: &str, request: &ToolRequest, state: &ToolState) -> Result<Op
                 "accelerator probe complete",
             )
         }
-        "thermal_monitor" => ok(
-            id,
-            json!({"available": false, "reason": "no thermal sensor adapter on this host"}),
-            "thermal capability checked",
-        ),
+        "thermal_monitor" => {
+            // Actually look for an OS thermal source instead of asserting there
+            // is none. A truthful negative with evidence beats a canned claim.
+            let mut sources: Vec<Value> = Vec::new();
+            let mut best: Option<f64> = None;
+
+            // Linux: thermal zones under /sys/class/thermal.
+            for zone in std::fs::read_dir("/sys/class/thermal")
+                .into_iter()
+                .flatten()
+                .flatten()
+            {
+                let name = zone.file_name().to_string_lossy().into_owned();
+                if !name.starts_with("thermal_zone") {
+                    continue;
+                }
+                let Ok(raw) = std::fs::read_to_string(zone.path().join("temp")) else {
+                    continue;
+                };
+                let Ok(milli) = raw.trim().parse::<i64>() else {
+                    continue;
+                };
+                let celsius = milli as f64 / 1000.0;
+                if !(-40.0..=200.0).contains(&celsius) {
+                    continue;
+                }
+                best = Some(best.map_or(celsius, |b: f64| b.max(celsius)));
+                sources.push(json!({"zone": name, "celsius": celsius}));
+                if sources.len() >= 32 {
+                    break;
+                }
+            }
+
+            // Windows: query the ACPI thermal zone rather than assume it is absent.
+            if sources.is_empty() && cfg!(windows) {
+                let script = "Get-CimInstance -Namespace root/WMI \
+                    -ClassName MSAcpi_ThermalZoneTemperature -ErrorAction SilentlyContinue \
+                    | Select-Object -First 1 -ExpandProperty CurrentTemperature";
+                let probe = std::process::Command::new("powershell")
+                    .args(["-NoProfile", "-NonInteractive", "-Command", script])
+                    .output();
+                if let Ok(out) = probe {
+                    let parsed = String::from_utf8(out.stdout)
+                        .ok()
+                        .and_then(|text| text.trim().parse::<f64>().ok());
+                    // Reported in tenths of a kelvin above absolute zero.
+                    if let Some(tenths) = parsed.filter(|_| out.status.success()) {
+                        let celsius = tenths / 10.0 - 273.15;
+                        if (-40.0..=200.0).contains(&celsius) {
+                            best = Some(celsius);
+                            sources.push(json!({
+                                "zone": "MSAcpi_ThermalZoneTemperature",
+                                "celsius": celsius
+                            }));
+                        }
+                    }
+                }
+            }
+
+            let available = !sources.is_empty();
+            let mut payload = json!({
+                "available": available,
+                "probe": "ran",
+                "sources": sources,
+                "max_celsius": best,
+            });
+            if !available {
+                payload["reason"] = json!(if cfg!(windows) {
+                    "no MSAcpi_ThermalZoneTemperature reading (common on desktops and VMs)"
+                } else {
+                    "no readable /sys/class/thermal zone"
+                });
+            }
+            ok(
+                id,
+                payload,
+                if available {
+                    "thermal reading collected".to_string()
+                } else {
+                    "no thermal source reported a value".to_string()
+                },
+            )
+        }
         "device_discovery" => {
             let mut devices = Vec::new();
             if let Ok(entries) = std::fs::read_dir("/dev") {

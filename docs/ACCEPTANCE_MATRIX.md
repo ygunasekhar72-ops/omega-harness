@@ -744,6 +744,20 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | P36-09 | Provider key intake without exposing the secret | VERIFIED PASS | masked prompt or `-FromFile` handoff; preview shows `nvapi-********cdef` only; ACL one entry; handoff file deleted; refuses to hang when no console is attached |
 | P36-10 | Signed release tag | VERIFIED PASS | annotated tag `omega-desktop-v0.1.0`, ED25519 SSH signature; `git tag -v` → `Good "git" signature`; public key at `docs/git-signing-key.pub` |
 
+## Phase 37 deliverables — supply chain, SBOM, catalogue honesty
+
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| P37-01 | `cargo audit` actually runs in the gate | VERIFIED PASS | was skipped by a PATH-only lookup; now resolved at `%USERPROFILE%\.cargo\bin`; 1617 advisories, 286 crates, exit 0 |
+| P37-02 | `cargo deny` actually runs in the gate | VERIFIED PASS | advisories ok, bans ok, licenses ok, sources ok, exit 0 |
+| P37-03 | CycloneDX SBOM generated | VERIFIED PASS | `dist/sbom.cdx.json`, 286 components, 286 unique bom-refs, 0 dangling refs, all 286 licensed |
+| P37-04 | SBOM is reproducible | VERIFIED PASS | honours `SOURCE_DATE_EPOCH`; two runs → identical SHA-256 |
+| P37-05 | SBOM covered by the manifest signature | VERIFIED PASS | `ARTIFACT_HASHES_OK=3` including `sbom.cdx.json`; one signature transitively covers it |
+| P37-06 | Audit names its synthetic handlers | VERIFIED PASS | `--list-remaining` prints `synthetic <id>`; 7 named |
+| P37-07 | Real probes are not miscounted as stubs | VERIFIED PASS | `probe: "ran"` marker; `compiler_detector` and `runtime_compatibility_probe` reclassified; 10 → 7 synthetic |
+| P37-08 | `thermal_monitor` probes instead of asserting | VERIFIED PASS | reads `/sys/class/thermal` and queries `MSAcpi_ThermalZoneTemperature`; reports zones or an evidenced negative |
+| P37-09 | One manifest writer | VERIFIED PASS | `release.ps1` delegates to `release_manifest.ps1`; hard-coded `source_commit` removed |
+
 ## Current overall status (consumes all phases)
 
 | Area | Status |
@@ -753,8 +767,9 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Authorization/governance/release | VERIFIED PASS at API layer with persistent ledgers; no adversarial supervisor process |
 | Harness recursion | VERIFIED PASS (HarnessÂ² pattern; live probe rejected a worsening patch) |
 | Subagents | VERIFIED PASS (bounded live parallel execution) |
-| Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes counted explicitly; many handlers remain placeholders) |
-| Full workspace quality gates | VERIFIED PASS (186 tests, Docker 29.10.1, fmt/clippy/build) |
+| Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes named individually; 7 handlers remain stubs, down from 10) |
+| Full workspace quality gates | VERIFIED PASS (186 tests, cargo audit + deny now genuinely run, fmt/clippy/build) |
+| Supply chain | PARTIALLY VERIFIED (SBOM signed and reproducible; no SLSA-style build provenance) |
 | Platform compatibility | Windows x86_64 VERIFIED; Linux/macOS/Android BLOCKED |
 | Security completeness | NOT CLAIMED (see threat model) |
 | Release packaging | VERIFIED PASS for Developer Preview (fresh manifest, artifact hashes, maintainer signature) |

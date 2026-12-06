@@ -296,9 +296,11 @@ pub fn dispatch(id: &str, request: &ToolRequest, state: &ToolState) -> Result<Op
         | "runtime_compatibility_probe" => {
             let name = arg(request, "command").unwrap_or("cargo");
             let found = which(name).is_some();
+            // `probe: "ran"` records that a real lookup happened, so a negative
+            // answer is reported as a result rather than tallied as a stub.
             ok(
                 id,
-                json!({"command": name, "available": found}),
+                json!({"command": name, "available": found, "probe": "ran"}),
                 format!("availability={found}"),
             )
         }

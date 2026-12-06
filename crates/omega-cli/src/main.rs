@@ -902,13 +902,22 @@ fn parse_proposal_state(raw: &str) -> Result<ProposalState> {
 
 /// True when a tool output explicitly reports that no side effect occurred.
 /// Such an outcome is a typed response, not evidence of real execution.
+/// Distinguishes a handler that did nothing from one that ran a real probe and
+/// reported a negative result.
+///
+/// The earlier version treated `available: false` as proof of a placeholder,
+/// which mislabelled truthful probes such as `compiler_detector` (it really does
+/// look the program up) and hid genuine stubs in the same bucket. A handler now
+/// marks a completed probe with `probe: "ran"`; without that marker, a negative
+/// availability answer is still treated as unimplemented.
 fn synthetic_outcome(output: &ToolOutput) -> bool {
     let value = &output.output;
     let false_flag = |key: &str| value.get(key).and_then(Value::as_bool) == Some(false);
+    let probe_ran = value.get("probe").and_then(Value::as_str) == Some("ran");
     false_flag("side_effects")
         || false_flag("submitted")
         || false_flag("applied")
-        || false_flag("available")
+        || (false_flag("available") && !probe_ran)
         || value
             .get("execution")
             .and_then(Value::as_str)
@@ -1762,6 +1771,7 @@ async fn run(cli: Cli) -> Result<()> {
             let mut invalid = 0usize;
             let mut unauthorized = 0usize;
             let mut remaining_ids = Vec::new();
+            let mut synthetic_ids: Vec<String> = Vec::new();
             for entry in executor.catalogue().tools() {
                 // Restore the benign fixture in case a mutating tool ran.
                 std::fs::write(audit_root.join("README.md"), b"omega tool audit fixture")
@@ -1831,6 +1841,7 @@ async fn run(cli: Cli) -> Result<()> {
                         typed_outcomes += 1;
                         if synthetic_outcome(&output) {
                             synthetic += 1;
+                            synthetic_ids.push(entry.id.clone());
                         }
                     }
                     Err(err) if err.code() == "toolkit.external_dependency_required" => {
@@ -1873,6 +1884,11 @@ async fn run(cli: Cli) -> Result<()> {
                     .filter(|id| !wired.contains(id.as_str()))
                 {
                     println!("remaining {id}");
+                }
+                // The count alone is not actionable: a reviewer needs the names
+                // to decide whether a handler is a stub or a deliberate no-op.
+                for id in &synthetic_ids {
+                    println!("synthetic {id}");
                 }
             }
             let _ = std::fs::remove_dir_all(&audit_root);
