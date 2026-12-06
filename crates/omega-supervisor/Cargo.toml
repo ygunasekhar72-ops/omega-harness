@@ -1,0 +1,15 @@
+[package]
+name = "omega-supervisor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Minimal trusted supervisory boundary for protected harness state"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-types = { workspace = true }
+serde = { workspace = true }

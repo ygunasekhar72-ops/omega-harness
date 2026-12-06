@@ -1,0 +1,16 @@
+[package]
+name = "omega-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Versioned local client protocol with explicit access control"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }

@@ -1,0 +1,15 @@
+[package]
+name = "omega-plan"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Typed hierarchical plans, dependency graphs and replanning records"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-types = { workspace = true }
+serde = { workspace = true }

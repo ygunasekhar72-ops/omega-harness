@@ -1,0 +1,16 @@
+[package]
+name = "omega-scale"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Reproducible synthetic workload generator and repository scale benchmarks"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-repository = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

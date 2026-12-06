@@ -1,0 +1,17 @@
+[package]
+name = "omega-catalogue"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Validated 468-tool / 347-skill capability catalogue with discovery and status mapping"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-policy = { workspace = true }
+omega-skills = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

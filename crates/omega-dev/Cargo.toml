@@ -1,0 +1,20 @@
+[package]
+name = "omega-dev"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Build, test, artifact, server and editor services on the shared execution controller"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-execution = { workspace = true }
+omega-policy = { workspace = true }
+omega-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true }

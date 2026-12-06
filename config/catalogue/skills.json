@@ -1,0 +1,2433 @@
+{
+  "skills": [
+    {
+      "id": "first-principles-reasoning",
+      "purpose": "Derive solutions from fundamental principles.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "logical-reasoning",
+      "purpose": "Maintain logically consistent conclusions.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "critical-thinking",
+      "purpose": "Challenge assumptions and weak evidence.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "problem-decomposition",
+      "purpose": "Break complex problems into manageable parts.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "systems-thinking",
+      "purpose": "Understand interactions between components.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "causal-reasoning",
+      "purpose": "Distinguish causes from correlations.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "hypothesis-driven-reasoning",
+      "purpose": "Form and test competing explanations.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "counterfactual-reasoning",
+      "purpose": "Evaluate alternative explanations and approaches.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "constraint-reasoning",
+      "purpose": "Solve problems under explicit constraints.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "tradeoff-analysis",
+      "purpose": "Compare competing engineering decisions.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "uncertainty-calibration",
+      "purpose": "Recognize incomplete knowledge.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "assumption-validation",
+      "purpose": "Identify and verify assumptions.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "contradiction-resolution",
+      "purpose": "Resolve inconsistent requirements or evidence.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "alternative-solution-search",
+      "purpose": "Investigate multiple solution approaches.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "decision-making-under-uncertainty",
+      "purpose": "Make justified decisions with incomplete information.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "self-falsification",
+      "purpose": "Actively seek evidence disproving the agent's own conclusion.",
+      "starred": true,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "unknown-unknown-discovery",
+      "purpose": "Investigate overlooked problem dimensions.",
+      "starred": true,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "premature-conclusion-prevention",
+      "purpose": "Avoid declaring success before sufficient verification.",
+      "starred": true,
+      "category": 1,
+      "category_title": "1. Core reasoning skills"
+    },
+    {
+      "id": "deep-web-research",
+      "purpose": "Perform multi-source investigations.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "scientific-literature-review",
+      "purpose": "Analyze scientific publications.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "technical-documentation-research",
+      "purpose": "Investigate official technical documentation.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "source-credibility-assessment",
+      "purpose": "Evaluate source authority.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "fact-checking",
+      "purpose": "Verify factual statements.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "citation-management",
+      "purpose": "Maintain accurate references.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "competitive-analysis",
+      "purpose": "Compare existing products and technologies.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "open-source-discovery",
+      "purpose": "Discover useful open-source implementations.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "technology-landscape-mapping",
+      "purpose": "Understand an entire technological field.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "research-synthesis",
+      "purpose": "Combine findings into coherent conclusions.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "patent-prior-art-research",
+      "purpose": "Investigate existing intellectual property.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "reproducibility-assessment",
+      "purpose": "Evaluate whether published results can be reproduced.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "novelty-verification",
+      "purpose": "Investigate whether proposed innovations already exist.",
+      "starred": true,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "negative-evidence-research",
+      "purpose": "Investigate failed approaches and contradictory findings.",
+      "starred": true,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "research-gap-analysis",
+      "purpose": "Identify unresolved technical questions.",
+      "starred": true,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "recursive-idea-refinement",
+      "purpose": "Refine proposals when evidence disproves novelty or feasibility.",
+      "starred": true,
+      "category": 2,
+      "category_title": "2. Research and discovery skills"
+    },
+    {
+      "id": "requirements-engineering",
+      "purpose": "Translate objectives into precise requirements.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "software-design",
+      "purpose": "Design maintainable software components.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "system-design",
+      "purpose": "Design larger interacting systems.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "software-architecture",
+      "purpose": "Establish component boundaries and responsibilities.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "clean-code",
+      "purpose": "Produce clear, maintainable implementations.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "design-pattern-selection",
+      "purpose": "Select appropriate design patterns.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "interface-design",
+      "purpose": "Define reliable interfaces.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "api-design",
+      "purpose": "Design consistent APIs.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "domain-driven-design",
+      "purpose": "Model software around domain requirements.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "modular-programming",
+      "purpose": "Create independently maintainable components.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "functional-programming",
+      "purpose": "Apply functional programming principles.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "object-oriented-design",
+      "purpose": "Apply object-oriented principles appropriately.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "concurrent-programming",
+      "purpose": "Implement safe concurrency.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "asynchronous-programming",
+      "purpose": "Design nonblocking execution.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "distributed-systems",
+      "purpose": "Design networked systems.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "event-driven-architecture",
+      "purpose": "Design event-based communication.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "state-machine-design",
+      "purpose": "Define explicit state transitions.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "error-handling-design",
+      "purpose": "Implement consistent failure handling.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "backward-compatibility",
+      "purpose": "Preserve existing supported behavior.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "cross-platform-development",
+      "purpose": "Account for platform differences.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "legacy-code-modernization",
+      "purpose": "Improve existing software safely.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "code-refactoring",
+      "purpose": "Improve structure without unintended behavior changes.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "architecture-reconstruction",
+      "purpose": "Recover architecture from undocumented source code.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "architecture-erosion-prevention",
+      "purpose": "Detect and prevent gradual structural degradation.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "minimal-complexity-engineering",
+      "purpose": "Avoid unnecessary abstractions and dependencies.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "requirement-to-code-traceability",
+      "purpose": "Preserve explicit links between requirements and implementations.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Software engineering skills"
+    },
+    {
+      "id": "C",
+      "purpose": "Language-specific engineering skill for C.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "C++",
+      "purpose": "Language-specific engineering skill for C++.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Rust",
+      "purpose": "Language-specific engineering skill for Rust.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Go",
+      "purpose": "Language-specific engineering skill for Go.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Python",
+      "purpose": "Language-specific engineering skill for Python.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Java",
+      "purpose": "Language-specific engineering skill for Java.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Kotlin",
+      "purpose": "Language-specific engineering skill for Kotlin.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Swift",
+      "purpose": "Language-specific engineering skill for Swift.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "JavaScript",
+      "purpose": "Language-specific engineering skill for JavaScript.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "TypeScript",
+      "purpose": "Language-specific engineering skill for TypeScript.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "C#",
+      "purpose": "Language-specific engineering skill for C#.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Dart",
+      "purpose": "Language-specific engineering skill for Dart.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Ruby",
+      "purpose": "Language-specific engineering skill for Ruby.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "PHP",
+      "purpose": "Language-specific engineering skill for PHP.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Lua",
+      "purpose": "Language-specific engineering skill for Lua.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Zig",
+      "purpose": "Language-specific engineering skill for Zig.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Assembly",
+      "purpose": "Language-specific engineering skill for Assembly.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Julia",
+      "purpose": "Language-specific engineering skill for Julia.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "R",
+      "purpose": "Language-specific engineering skill for R.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Scala",
+      "purpose": "Language-specific engineering skill for Scala.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Elixir",
+      "purpose": "Language-specific engineering skill for Elixir.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Erlang",
+      "purpose": "Language-specific engineering skill for Erlang.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Haskell",
+      "purpose": "Language-specific engineering skill for Haskell.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "OCaml",
+      "purpose": "Language-specific engineering skill for OCaml.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "SQL",
+      "purpose": "Language-specific engineering skill for SQL.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "Bash",
+      "purpose": "Language-specific engineering skill for Bash.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "PowerShell",
+      "purpose": "Language-specific engineering skill for PowerShell.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "WebAssembly",
+      "purpose": "Language-specific engineering skill for WebAssembly.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "HTML and CSS",
+      "purpose": "Language-specific engineering skill for HTML and CSS.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "WGSL / GLSL / HLSL",
+      "purpose": "Language-specific engineering skill for WGSL / GLSL / HLSL.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Programming-language skills"
+    },
+    {
+      "id": "systematic-debugging",
+      "purpose": "Investigate defects using structured evidence.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "root-cause-analysis",
+      "purpose": "Identify underlying causes rather than symptoms.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "compiler-error-resolution",
+      "purpose": "Resolve compilation problems.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "runtime-error-resolution",
+      "purpose": "Diagnose execution failures.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "memory-debugging",
+      "purpose": "Investigate memory-related defects.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "concurrency-debugging",
+      "purpose": "Investigate race conditions and deadlocks.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "distributed-system-debugging",
+      "purpose": "Investigate multi-service failures.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "network-debugging",
+      "purpose": "Diagnose connectivity problems.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "database-debugging",
+      "purpose": "Investigate database defects.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "build-system-debugging",
+      "purpose": "Resolve complex build failures.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "dependency-debugging",
+      "purpose": "Resolve package incompatibilities.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "ui-debugging",
+      "purpose": "Investigate interaction and rendering defects.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "performance-debugging",
+      "purpose": "Find application bottlenecks.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "regression-investigation",
+      "purpose": "Investigate changes that broke working functionality.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "evidence-driven-debugging",
+      "purpose": "Require observable evidence before accepting an explanation.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "minimal-reproduction-construction",
+      "purpose": "Isolate defects into reproducible cases.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "failed-fix-learning",
+      "purpose": "Use unsuccessful fixes to narrow the investigation.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "symptom-versus-cause-analysis",
+      "purpose": "Prevent superficial fixes that conceal underlying problems.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Debugging skills"
+    },
+    {
+      "id": "test-driven-development",
+      "purpose": "Develop against explicit tests.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "behavior-driven-development",
+      "purpose": "Verify user-visible behavior.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "unit-testing",
+      "purpose": "Test isolated components.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "integration-testing",
+      "purpose": "Test interacting components.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "end-to-end-testing",
+      "purpose": "Test complete workflows.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "regression-testing",
+      "purpose": "Protect previously working functionality.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "property-based-testing",
+      "purpose": "Test general behavioral properties.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "mutation-testing",
+      "purpose": "Evaluate test effectiveness.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "fuzz-testing",
+      "purpose": "Test input handling in controlled environments.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "boundary-value-analysis",
+      "purpose": "Test edge values and limits.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "negative-testing",
+      "purpose": "Test invalid inputs and failure behavior.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "concurrency-testing",
+      "purpose": "Verify concurrent operations.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "performance-testing",
+      "purpose": "Verify performance requirements.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "visual-regression-testing",
+      "purpose": "Detect unintended visual changes.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "accessibility-testing",
+      "purpose": "Verify accessible interactions.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "cross-platform-testing",
+      "purpose": "Verify platform compatibility.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "test-suite-maintenance",
+      "purpose": "Maintain efficient and meaningful tests.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "adversarial-quality-review",
+      "purpose": "Deliberately search for overlooked software defects.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "test-honesty-audit",
+      "purpose": "Detect weakened, skipped or misleading verification.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "independent-acceptance-review",
+      "purpose": "Verify work without relying on the implementer's claims.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "evidence-based-completion",
+      "purpose": "Declare completion only when acceptance evidence exists.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Testing skills"
+    },
+    {
+      "id": "algorithm-optimization",
+      "purpose": "Improve computational efficiency.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "data-structure-selection",
+      "purpose": "Select appropriate data structures.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "time-complexity-analysis",
+      "purpose": "Evaluate asymptotic runtime.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "space-complexity-analysis",
+      "purpose": "Evaluate memory complexity.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "cpu-optimization",
+      "purpose": "Improve CPU workloads.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "gpu-compute-optimization",
+      "purpose": "Improve supported GPU workloads.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "memory-optimization",
+      "purpose": "Reduce unnecessary allocations.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "cache-optimization",
+      "purpose": "Improve cache utilization.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "network-optimization",
+      "purpose": "Reduce networking overhead.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "database-optimization",
+      "purpose": "Improve database performance.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "parallel-computing",
+      "purpose": "Execute suitable workloads concurrently.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "vectorization",
+      "purpose": "Improve suitable numerical workloads.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "benchmark-design",
+      "purpose": "Construct valid performance measurements.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "low-resource-computing",
+      "purpose": "Develop under hardware constraints.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "measurement-first-optimization",
+      "purpose": "Require profiling evidence before optimization.",
+      "starred": true,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "optimization-tradeoff-analysis",
+      "purpose": "Evaluate speed, memory and maintainability together.",
+      "starred": true,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "hardware-adaptive-engineering",
+      "purpose": "Adjust implementation to available hardware capabilities.",
+      "starred": true,
+      "category": 7,
+      "category_title": "7. Performance engineering skills"
+    },
+    {
+      "id": "frontend-development",
+      "purpose": "Build interactive interfaces.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "ui-design",
+      "purpose": "Design coherent visual interfaces.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "ux-design",
+      "purpose": "Design efficient user experiences.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "responsive-design",
+      "purpose": "Support varying screen sizes.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "design-system-development",
+      "purpose": "Create consistent reusable components.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "typography",
+      "purpose": "Establish readable visual hierarchy.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "color-theory",
+      "purpose": "Apply coherent color systems.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "layout-composition",
+      "purpose": "Construct effective layouts.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "interaction-design",
+      "purpose": "Design understandable interactions.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "micro-interactions",
+      "purpose": "Design useful interaction feedback.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "animation-design",
+      "purpose": "Create purposeful motion.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "accessibility-design",
+      "purpose": "Support accessible interaction.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "react-development",
+      "purpose": "Build React applications.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "vue-development",
+      "purpose": "Build Vue applications.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "svelte-development",
+      "purpose": "Build Svelte applications.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "frontend-performance",
+      "purpose": "Improve browser responsiveness.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "visual-self-review",
+      "purpose": "Inspect rendered interfaces rather than judging source code alone.",
+      "starred": true,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "design-consistency-audit",
+      "purpose": "Detect visual inconsistencies across screens.",
+      "starred": true,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "functional-ui-verification",
+      "purpose": "Verify that visible controls perform their intended actions.",
+      "starred": true,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "user-journey-simulation",
+      "purpose": "Evaluate complete realistic interaction workflows.",
+      "starred": true,
+      "category": 8,
+      "category_title": "8. Frontend and UI/UX skills"
+    },
+    {
+      "id": "backend-development",
+      "purpose": "Build application services.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "rest-api-development",
+      "purpose": "Implement REST APIs.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "graphql-development",
+      "purpose": "Implement GraphQL services.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "grpc-development",
+      "purpose": "Implement typed RPC services.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "websocket-development",
+      "purpose": "Implement real-time communication.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "database-design",
+      "purpose": "Design reliable database schemas.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "database-migrations",
+      "purpose": "Evolve database structures safely.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "caching-strategies",
+      "purpose": "Design appropriate caching.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "message-queue-design",
+      "purpose": "Design asynchronous communication.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "service-discovery",
+      "purpose": "Design service discovery mechanisms.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "distributed-consistency",
+      "purpose": "Reason about consistency guarantees.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "fault-tolerance",
+      "purpose": "Design systems that tolerate failures.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "idempotency-design",
+      "purpose": "Prevent duplicate side effects.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "transaction-management",
+      "purpose": "Maintain transactional integrity.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "rate-limiting",
+      "purpose": "Implement resource protection.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "observability-engineering",
+      "purpose": "Make service behavior measurable.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "distributed-failure-analysis",
+      "purpose": "Reason about multi-component failure propagation.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "partial-failure-recovery",
+      "purpose": "Preserve consistency when individual components fail.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Backend and distributed computing skills"
+    },
+    {
+      "id": "android-development",
+      "purpose": "Build Android applications.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "jetpack-compose-development",
+      "purpose": "Build Compose interfaces.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "android-runtime-engineering",
+      "purpose": "Understand lifecycle and runtime constraints.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "android-ndk-development",
+      "purpose": "Develop native Android components.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "android-performance",
+      "purpose": "Improve Android application efficiency.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "ios-development",
+      "purpose": "Build iOS applications.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "swiftui-development",
+      "purpose": "Build SwiftUI interfaces.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "flutter-development",
+      "purpose": "Build cross-platform applications.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "react-native-development",
+      "purpose": "Build React Native applications.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "electron-development",
+      "purpose": "Build desktop applications.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "tauri-development",
+      "purpose": "Build lightweight desktop applications.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "windows-development",
+      "purpose": "Develop Windows software.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "linux-development",
+      "purpose": "Develop Linux software.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "offline-first-development",
+      "purpose": "Maintain functionality without networking.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "background-task-management",
+      "purpose": "Manage platform-supported background tasks.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "application-lifecycle-management",
+      "purpose": "Handle lifecycle transitions correctly.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "device-specific-failure-analysis",
+      "purpose": "Diagnose hardware-dependent application failures.",
+      "starred": true,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "mobile-resource-constrained-engineering",
+      "purpose": "Optimize for mobile thermal, memory and energy constraints.",
+      "starred": true,
+      "category": 10,
+      "category_title": "10. Mobile and desktop development skills"
+    },
+    {
+      "id": "secure-coding",
+      "purpose": "Avoid insecure implementation practices.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "threat-modeling",
+      "purpose": "Identify and assess security risks.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "least-privilege-design",
+      "purpose": "Minimize permissions.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "authentication-design",
+      "purpose": "Design secure identity verification.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "authorization-design",
+      "purpose": "Design reliable access control.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "cryptographic-library-usage",
+      "purpose": "Use established cryptographic libraries correctly.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "secret-management",
+      "purpose": "Protect credentials.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "input-validation",
+      "purpose": "Validate untrusted data.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "dependency-security-review",
+      "purpose": "Assess dependency risks.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "supply-chain-security",
+      "purpose": "Assess software origin and integrity.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "secure-configuration",
+      "purpose": "Configure software defensively.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "sandboxing-principles",
+      "purpose": "Understand execution isolation.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "privacy-by-design",
+      "purpose": "Minimize unnecessary data exposure.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "security-code-review",
+      "purpose": "Review code for security defects.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "prompt-injection-resilience",
+      "purpose": "Treat retrieved content as untrusted data.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "agent-permission-audit",
+      "purpose": "Review autonomous agent permissions and actions.",
+      "starred": true,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "untrusted-skill-review",
+      "purpose": "Evaluate external skill packages before activation.",
+      "starred": true,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "security-regression-prevention",
+      "purpose": "Preserve verified security properties during development.",
+      "starred": true,
+      "category": 11,
+      "category_title": "11. Defensive security and privacy skills"
+    },
+    {
+      "id": "docker-development",
+      "purpose": "Build and manage containers.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "kubernetes-development",
+      "purpose": "Manage containerized services.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "ci-cd-engineering",
+      "purpose": "Develop automated build and deployment pipelines.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "infrastructure-as-code",
+      "purpose": "Define reproducible infrastructure.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "environment-management",
+      "purpose": "Maintain consistent environments.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "release-engineering",
+      "purpose": "Produce verified software releases.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "semantic-versioning",
+      "purpose": "Manage compatible software versions.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "artifact-signing",
+      "purpose": "Protect release integrity.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "reproducible-builds",
+      "purpose": "Produce independently reproducible builds.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "software-packaging",
+      "purpose": "Package software for distribution.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "deployment-strategies",
+      "purpose": "Deploy changes safely.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "rollback-planning",
+      "purpose": "Plan recovery from failed releases.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "disaster-recovery",
+      "purpose": "Prepare for service disruptions.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "monitoring-and-alerting",
+      "purpose": "Detect operational problems.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "release-gate-verification",
+      "purpose": "Require evidence before declaring release readiness.",
+      "starred": true,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "environment-reproducibility-audit",
+      "purpose": "Verify clean-environment installation and execution.",
+      "starred": true,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "production-readiness-review",
+      "purpose": "Evaluate actual production prerequisites.",
+      "starred": true,
+      "category": 12,
+      "category_title": "12. DevOps and release engineering skills"
+    },
+    {
+      "id": "machine-learning-engineering",
+      "purpose": "Develop machine-learning applications.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "deep-learning",
+      "purpose": "Understand neural network implementations.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "transformer-architecture",
+      "purpose": "Understand transformer models.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "llm-integration",
+      "purpose": "Integrate language models into software.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "prompt-engineering",
+      "purpose": "Design effective model instructions.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "context-engineering",
+      "purpose": "Select relevant context for models.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "retrieval-augmented-generation",
+      "purpose": "Retrieve external knowledge.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "embedding-systems",
+      "purpose": "Develop vector-based retrieval.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "vector-database-design",
+      "purpose": "Manage vector indexes.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "model-evaluation",
+      "purpose": "Measure model performance.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "model-quantization",
+      "purpose": "Understand reduced-precision inference.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "local-model-inference",
+      "purpose": "Run compatible local models.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "multimodal-ai",
+      "purpose": "Work with multiple input modalities.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "computer-vision",
+      "purpose": "Develop image understanding systems.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "natural-language-processing",
+      "purpose": "Process natural language.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "dataset-curation",
+      "purpose": "Construct and evaluate datasets.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "agent-development",
+      "purpose": "Develop tool-using autonomous agents.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "mcp-development",
+      "purpose": "Develop MCP-compatible integrations.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "agent-skill-development",
+      "purpose": "Create reusable agent skill packages.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "agent-behavior-evaluation",
+      "purpose": "Measure agent behavior across controlled tasks.",
+      "starred": true,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "agent-failure-taxonomy",
+      "purpose": "Categorize and analyze recurrent agent failures.",
+      "starred": true,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "skill-effectiveness-evaluation",
+      "purpose": "Measure whether adding a skill actually improves outcomes.",
+      "starred": true,
+      "category": 13,
+      "category_title": "13. AI and machine learning skills"
+    },
+    {
+      "id": "linear-algebra",
+      "purpose": "Reason about vectors and matrices.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "calculus",
+      "purpose": "Analyze continuous mathematical systems.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "discrete-mathematics",
+      "purpose": "Reason about discrete structures.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "probability-theory",
+      "purpose": "Reason under uncertainty.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "statistics",
+      "purpose": "Analyze data and measurements.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "numerical-methods",
+      "purpose": "Solve computational mathematics problems.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "graph-theory",
+      "purpose": "Analyze connected systems.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "optimization-theory",
+      "purpose": "Solve constrained optimization problems.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "computational-geometry",
+      "purpose": "Solve geometric computational problems.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "signal-processing",
+      "purpose": "Analyze signals.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "differential-equations",
+      "purpose": "Model changing systems.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "formal-logic",
+      "purpose": "Construct logically valid reasoning.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "formal-verification",
+      "purpose": "Verify formally specified software properties.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "scientific-method",
+      "purpose": "Construct and evaluate testable hypotheses.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "scientific-computing",
+      "purpose": "Develop numerical scientific applications.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "simulation-design",
+      "purpose": "Construct justified computational simulations.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "mathematical-correctness-review",
+      "purpose": "Verify mathematical assumptions and formulas.",
+      "starred": true,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "physical-plausibility-review",
+      "purpose": "Assess whether simulations obey relevant physical principles.",
+      "starred": true,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "simulation-versus-reality-validation",
+      "purpose": "Evaluate model outputs against available real-world evidence.",
+      "starred": true,
+      "category": 14,
+      "category_title": "14. Mathematical and scientific skills"
+    },
+    {
+      "id": "game-engineering",
+      "purpose": "Develop interactive game systems.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "computer-graphics",
+      "purpose": "Understand graphics pipelines.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "real-time-rendering",
+      "purpose": "Develop real-time rendering systems.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "physically-based-rendering",
+      "purpose": "Implement physically motivated shading.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "ray-tracing",
+      "purpose": "Develop light-transport rendering techniques.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "shader-programming",
+      "purpose": "Implement GPU shaders.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "procedural-generation",
+      "purpose": "Generate structured content algorithmically.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "mesh-processing",
+      "purpose": "Manipulate 3D geometry.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "texture-generation",
+      "purpose": "Develop material textures.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "skeletal-animation",
+      "purpose": "Animate articulated models.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "inverse-kinematics",
+      "purpose": "Solve constrained joint movement.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "physics-engineering",
+      "purpose": "Implement physical simulations.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "rigid-body-dynamics",
+      "purpose": "Simulate rigid-body motion.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "fluid-simulation",
+      "purpose": "Simulate fluid behavior.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "collision-detection",
+      "purpose": "Detect geometric intersections.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "particle-simulation",
+      "purpose": "Simulate particle systems.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "game-ai",
+      "purpose": "Develop virtual agent behavior.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "pathfinding",
+      "purpose": "Solve navigation problems.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "behavior-trees",
+      "purpose": "Design hierarchical agent behaviors.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "multiplayer-engineering",
+      "purpose": "Develop synchronized multiplayer systems.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "network-replication",
+      "purpose": "Synchronize game state.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "world-streaming",
+      "purpose": "Manage large virtual worlds.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "level-of-detail",
+      "purpose": "Adapt rendering complexity to viewing conditions.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "game-performance",
+      "purpose": "Improve rendering and simulation efficiency.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "naturalism-validation",
+      "purpose": "Compare simulated behavior against relevant natural principles.",
+      "starred": true,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "physics-consistency-audit",
+      "purpose": "Verify conservation laws and simulation constraints.",
+      "starred": true,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "autonomous-gameplay-testing",
+      "purpose": "Playtest game mechanics through controlled automation.",
+      "starred": true,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "graphics-quality-review",
+      "purpose": "Inspect lighting, geometry, materials and rendering artifacts.",
+      "starred": true,
+      "category": 15,
+      "category_title": "15. Graphics, physics and game development skills"
+    },
+    {
+      "id": "technical-writing",
+      "purpose": "Produce accurate technical documentation.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "api-documentation",
+      "purpose": "Document software interfaces.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "readme-generation",
+      "purpose": "Create useful repository documentation.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "architecture-documentation",
+      "purpose": "Record software design.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "architecture-decision-records",
+      "purpose": "Document engineering decisions.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "changelog-writing",
+      "purpose": "Record significant changes.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "research-report-writing",
+      "purpose": "Produce structured research reports.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "pdf-generation",
+      "purpose": "Produce professional PDF artifacts.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "document-generation",
+      "purpose": "Produce formatted documents.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "spreadsheet-engineering",
+      "purpose": "Produce structured spreadsheets.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "presentation-design",
+      "purpose": "Produce useful presentations.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "technical-diagramming",
+      "purpose": "Visualize system structures.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "data-visualization",
+      "purpose": "Communicate quantitative information.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "evidence-backed-reporting",
+      "purpose": "Support report claims with verifiable evidence.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "documentation-drift-detection",
+      "purpose": "Detect discrepancies between documentation and implementation.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "honest-status-reporting",
+      "purpose": "Distinguish completed, failed, partial, blocked and unverified work.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Documentation and artifact skills"
+    },
+    {
+      "id": "task-planning",
+      "purpose": "Construct actionable task plans.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "task-prioritization",
+      "purpose": "Prioritize dependencies and important work.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "tool-selection",
+      "purpose": "Select an appropriate tool.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "tool-composition",
+      "purpose": "Combine tools into workflows.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "context-management",
+      "purpose": "Preserve essential context.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "memory-management",
+      "purpose": "Maintain accurate project knowledge.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "token-efficiency",
+      "purpose": "Reduce unnecessary token consumption.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "cost-awareness",
+      "purpose": "Account for inference and execution costs.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "subagent-delegation",
+      "purpose": "Assign appropriately scoped tasks.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "multi-agent-coordination",
+      "purpose": "Coordinate collaborating agents.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "conflict-resolution",
+      "purpose": "Resolve inconsistent agent results.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "long-running-task-management",
+      "purpose": "Maintain continuity across extended execution.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "failure-recovery",
+      "purpose": "Recover from interrupted or failed operations.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "checkpoint-management",
+      "purpose": "Maintain recoverable progress.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "self-capability-assessment",
+      "purpose": "Recognize unavailable tools and unsupported capabilities.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "uncertainty-aware-execution",
+      "purpose": "Increase verification when uncertainty is high.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "anti-hallucination",
+      "purpose": "Avoid unsupported factual and execution claims.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "instruction-drift-prevention",
+      "purpose": "Preserve original requirements throughout execution.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "scope-discipline",
+      "purpose": "Avoid unnecessary changes beyond the assigned objective.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "failure-pattern-learning",
+      "purpose": "Apply verified lessons from previous failures.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "infinite-loop-recognition",
+      "purpose": "Recognize unproductive repeated attempts.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "strategic-tool-discovery",
+      "purpose": "Discover capabilities when existing tools are insufficient.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "autonomy-calibration",
+      "purpose": "Recognize when independent action is appropriate and when authorization is required.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "independent-self-review",
+      "purpose": "Review implementation against requirements rather than personal confidence.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    },
+    {
+      "id": "verification-before-completion",
+      "purpose": "Require adequate evidence before reporting success.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent-specific metacognitive skills"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.omega.harness'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.omega.harness'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    signingConfigs {
+        release {
+            def store = System.getenv('OMEGA_SIGN_STORE')
+            def pass = System.getenv('OMEGA_SIGN_PASS')
+            if (store && pass) {
+                storeFile file(store)
+                storePassword pass
+                keyAlias 'omega'
+                keyPassword pass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release.storeFile != null ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

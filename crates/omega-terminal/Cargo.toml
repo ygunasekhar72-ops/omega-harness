@@ -1,0 +1,17 @@
+[package]
+name = "omega-terminal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cross-platform PTY/ConPTY terminal sessions for OMEGA"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-policy = { workspace = true }
+omega-types = { workspace = true }
+portable-pty = { workspace = true }
+tokio = { workspace = true }

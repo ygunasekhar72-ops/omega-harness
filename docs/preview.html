@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMEGA — capability preview</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --raised: #fbfbfd;
+    --border: #e6e8ee;
+    --text: #2c3038;
+    --muted: #7c8493;
+    --accent: #5b8def;
+    --accent-soft: #edf3ff;
+    --shadow: 0 6px 18px rgba(35, 50, 80, 0.06), 0 1px 3px rgba(35, 50, 80, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Inter, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .shell { max-width: 1080px; margin: 0 auto; }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .brand { font-size: 20px; font-weight: 650; letter-spacing: .02em; color: var(--text); }
+  .brand span { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 12px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 24px 26px;
+    margin-bottom: 18px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 18px; font-weight: 620; }
+  .hero p { margin: 0; color: var(--muted); }
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--raised);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    min-height: 150px;
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 650;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-top: 1px solid var(--border);
+  }
+  .row:first-of-type { border-top: 0; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .dot.done { background: #62b68a; }
+  .row .label { flex: 1; }
+  .row .state { color: var(--muted); font-size: 12px; }
+  .metrics {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .metric {
+    flex: 1;
+    min-width: 150px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+  }
+  .metric strong { display: block; font-size: 22px; font-weight: 650; }
+  .metric span { color: var(--muted); font-size: 12px; }
+  footer { margin-top: 20px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">OMEGA <span>· local harness</span></div>
+    <div class="meta">Session omega-preview · State ready · Windows x86_64</div>
+  </header>
+
+  <section class="hero">
+    <h1>Build a real project with verified tools</h1>
+    <p>Minimal, flat, light claymorphism. Trusted constraints, task state, and evidence remain visible without decorative depth.</p>
+    <div style="margin-top:14px">
+      <span class="pill">468 tools</span>
+      <span class="pill">347 skills</span>
+      <span class="pill">144 tests</span>
+      <span class="pill">all gates pass</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Requirements</h2>
+      <div class="row"><span class="dot done"></span><span class="label">Inspect workspace</span><span class="state">complete</span></div>
+      <div class="row"><span class="dot done"></span><span class="label">Authorized edit with base hash</span><span class="state">complete</span></div>
+      <div class="row"><span class="dot"></span><span class="label">Build and test</span><span class="state">ready</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Tool activity</h2>
+      <div class="row"><span class="dot done"></span><span class="label">file.read notes.txt</span><span class="state">ok</span></div>
+      <div class="row"><span class="dot done"></span><span class="label">file.write notes.txt</span><span class="state">ok</span></div>
+      <div class="row"><span class="dot"></span><span class="label">build_project</span><span class="state">queued</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Plan</h2>
+      <div class="row"><span class="dot done"></span><span class="label">Resolve project context</span><span class="state">done</span></div>
+      <div class="row"><span class="dot"></span><span class="label">Implement verified change</span><span class="state">active</span></div>
+      <div class="row"><span class="dot"></span><span class="label">Verify and report evidence</span><span class="state">pending</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Approvals &amp; improvements</h2>
+      <div class="row"><span class="dot"></span><span class="label">WorkspaceWrite permit</span><span class="state">bound to digest</span></div>
+      <div class="row"><span class="dot"></span><span class="label">Proposal level</span><span class="state">0 — disabled</span></div>
+      <div class="row"><span class="dot"></span><span class="label">Release gate</span><span class="state">user-controlled</span></div>
+    </section>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><strong>468</strong><span>catalogue tools with execution paths</span></div>
+    <div class="metric"><strong>0</strong><span>remaining external / invalid outcomes</span></div>
+    <div class="metric"><strong>144</strong><span>passing tests</span></div>
+  </div>
+
+  <footer>OMEGA 0.1.0 · Apache-2.0 · local-first · authorization required for every action</footer>
+</div>
+</body>
+</html>

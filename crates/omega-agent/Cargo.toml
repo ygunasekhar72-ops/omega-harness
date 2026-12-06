@@ -1,0 +1,25 @@
+[features]
+dev-fixtures = []
+
+[package]
+name = "omega-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Bounded agent runtime with structured actions, authorization, checkpoints and evidence"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-policy = { workspace = true }
+omega-provider = { workspace = true }
+omega-storage = { workspace = true }
+omega-types = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true }

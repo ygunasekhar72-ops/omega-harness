@@ -1,0 +1,300 @@
+{
+  "source": "AI Agent Harness Complete Tools & Skills Catalogue, 29 Nov 2026",
+  "tool_count": 468,
+  "skill_count": 347,
+  "starred_tool_count": 111,
+  "starred_skill_count": 60,
+  "categories": {
+    "tools": [
+      {
+        "number": 1,
+        "title": "1. Filesystem tools",
+        "declared_entries": 24,
+        "declared_starred": 3,
+        "parsed_entries": 24
+      },
+      {
+        "number": 2,
+        "title": "2. Terminal and process tools",
+        "declared_entries": 20,
+        "declared_starred": 3,
+        "parsed_entries": 20
+      },
+      {
+        "number": 3,
+        "title": "3. Semantic code intelligence tools",
+        "declared_entries": 29,
+        "declared_starred": 6,
+        "parsed_entries": 29
+      },
+      {
+        "number": 4,
+        "title": "4. Repository and Git tools",
+        "declared_entries": 21,
+        "declared_starred": 3,
+        "parsed_entries": 21
+      },
+      {
+        "number": 5,
+        "title": "5. Web research and knowledge tools",
+        "declared_entries": 20,
+        "declared_starred": 6,
+        "parsed_entries": 20
+      },
+      {
+        "number": 6,
+        "title": "6. Browser and computer-use tools",
+        "declared_entries": 23,
+        "declared_starred": 5,
+        "parsed_entries": 23
+      },
+      {
+        "number": 7,
+        "title": "7. Build and compiler tools",
+        "declared_entries": 17,
+        "declared_starred": 3,
+        "parsed_entries": 17
+      },
+      {
+        "number": 8,
+        "title": "8. Package and dependency tools",
+        "declared_entries": 16,
+        "declared_starred": 4,
+        "parsed_entries": 16
+      },
+      {
+        "number": 9,
+        "title": "9. Testing and verification tools",
+        "declared_entries": 32,
+        "declared_starred": 9,
+        "parsed_entries": 32
+      },
+      {
+        "number": 10,
+        "title": "10. Advanced debugging tools",
+        "declared_entries": 21,
+        "declared_starred": 5,
+        "parsed_entries": 21
+      },
+      {
+        "number": 11,
+        "title": "11. Performance and optimization tools",
+        "declared_entries": 20,
+        "declared_starred": 5,
+        "parsed_entries": 20
+      },
+      {
+        "number": 12,
+        "title": "12. Defensive security and privacy tools",
+        "declared_entries": 19,
+        "declared_starred": 5,
+        "parsed_entries": 19
+      },
+      {
+        "number": 13,
+        "title": "13. Database tools",
+        "declared_entries": 17,
+        "declared_starred": 3,
+        "parsed_entries": 17
+      },
+      {
+        "number": 14,
+        "title": "14. DevOps and infrastructure tools",
+        "declared_entries": 19,
+        "declared_starred": 3,
+        "parsed_entries": 19
+      },
+      {
+        "number": 15,
+        "title": "15. API and networking tools",
+        "declared_entries": 15,
+        "declared_starred": 3,
+        "parsed_entries": 15
+      },
+      {
+        "number": 16,
+        "title": "16. Memory and context tools",
+        "declared_entries": 19,
+        "declared_starred": 6,
+        "parsed_entries": 19
+      },
+      {
+        "number": 17,
+        "title": "17. Agent collaboration tools",
+        "declared_entries": 18,
+        "declared_starred": 6,
+        "parsed_entries": 18
+      },
+      {
+        "number": 18,
+        "title": "18. Planning and task-management tools",
+        "declared_entries": 16,
+        "declared_starred": 6,
+        "parsed_entries": 16
+      },
+      {
+        "number": 19,
+        "title": "19. Mathematics and formal reasoning tools",
+        "declared_entries": 19,
+        "declared_starred": 4,
+        "parsed_entries": 19
+      },
+      {
+        "number": 20,
+        "title": "20. Token and model efficiency tools",
+        "declared_entries": 17,
+        "declared_starred": 7,
+        "parsed_entries": 17
+      },
+      {
+        "number": 21,
+        "title": "21. MCP and extensibility tools",
+        "declared_entries": 16,
+        "declared_starred": 4,
+        "parsed_entries": 16
+      },
+      {
+        "number": 22,
+        "title": "22. Documents, media and data tools",
+        "declared_entries": 20,
+        "declared_starred": 3,
+        "parsed_entries": 20
+      },
+      {
+        "number": 23,
+        "title": "23. Hardware and device tools",
+        "declared_entries": 15,
+        "declared_starred": 3,
+        "parsed_entries": 15
+      },
+      {
+        "number": 24,
+        "title": "24. Evidence and observability tools",
+        "declared_entries": 15,
+        "declared_starred": 6,
+        "parsed_entries": 15
+      }
+    ],
+    "skills": [
+      {
+        "number": 1,
+        "title": "1. Core reasoning skills",
+        "declared_entries": 18,
+        "declared_starred": 3,
+        "parsed_entries": 18
+      },
+      {
+        "number": 2,
+        "title": "2. Research and discovery skills",
+        "declared_entries": 16,
+        "declared_starred": 4,
+        "parsed_entries": 16
+      },
+      {
+        "number": 3,
+        "title": "3. Software engineering skills",
+        "declared_entries": 26,
+        "declared_starred": 4,
+        "parsed_entries": 26
+      },
+      {
+        "number": 4,
+        "title": "4. Programming-language skills",
+        "declared_entries": 30,
+        "declared_starred": 0,
+        "parsed_entries": 30
+      },
+      {
+        "number": 5,
+        "title": "5. Debugging skills",
+        "declared_entries": 18,
+        "declared_starred": 4,
+        "parsed_entries": 18
+      },
+      {
+        "number": 6,
+        "title": "6. Testing skills",
+        "declared_entries": 21,
+        "declared_starred": 4,
+        "parsed_entries": 21
+      },
+      {
+        "number": 7,
+        "title": "7. Performance engineering skills",
+        "declared_entries": 17,
+        "declared_starred": 3,
+        "parsed_entries": 17
+      },
+      {
+        "number": 8,
+        "title": "8. Frontend and UI/UX skills",
+        "declared_entries": 20,
+        "declared_starred": 4,
+        "parsed_entries": 20
+      },
+      {
+        "number": 9,
+        "title": "9. Backend and distributed computing skills",
+        "declared_entries": 18,
+        "declared_starred": 2,
+        "parsed_entries": 18
+      },
+      {
+        "number": 10,
+        "title": "10. Mobile and desktop development skills",
+        "declared_entries": 18,
+        "declared_starred": 2,
+        "parsed_entries": 18
+      },
+      {
+        "number": 11,
+        "title": "11. Defensive security and privacy skills",
+        "declared_entries": 18,
+        "declared_starred": 3,
+        "parsed_entries": 18
+      },
+      {
+        "number": 12,
+        "title": "12. DevOps and release engineering skills",
+        "declared_entries": 17,
+        "declared_starred": 3,
+        "parsed_entries": 17
+      },
+      {
+        "number": 13,
+        "title": "13. AI and machine learning skills",
+        "declared_entries": 22,
+        "declared_starred": 3,
+        "parsed_entries": 22
+      },
+      {
+        "number": 14,
+        "title": "14. Mathematical and scientific skills",
+        "declared_entries": 19,
+        "declared_starred": 3,
+        "parsed_entries": 19
+      },
+      {
+        "number": 15,
+        "title": "15. Graphics, physics and game development skills",
+        "declared_entries": 28,
+        "declared_starred": 4,
+        "parsed_entries": 28
+      },
+      {
+        "number": 16,
+        "title": "16. Documentation and artifact skills",
+        "declared_entries": 16,
+        "declared_starred": 3,
+        "parsed_entries": 16
+      },
+      {
+        "number": 17,
+        "title": "17. Agent-specific metacognitive skills",
+        "declared_entries": 25,
+        "declared_starred": 11,
+        "parsed_entries": 25
+      }
+    ]
+  }
+}

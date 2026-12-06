@@ -1,0 +1,55 @@
+[package]
+name = "omega-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "OMEGA command-line interface"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-adapters = { workspace = true }
+omega-agent = { workspace = true, features = ["dev-fixtures"] }
+omega-browser = { workspace = true }
+omega-candidate = { workspace = true }
+omega-catalogue = { workspace = true }
+omega-capabilities = { workspace = true }
+omega-config = { workspace = true }
+omega-context = { workspace = true }
+omega-dev = { workspace = true }
+omega-error = { workspace = true }
+omega-evaluation = { workspace = true }
+omega-observability = { workspace = true }
+omega-recursion = { workspace = true }
+omega-events = { workspace = true }
+omega-evolution = { workspace = true }
+omega-execution = { workspace = true }
+omega-mcp = { workspace = true }
+omega-memory = { workspace = true }
+omega-orchestration = { workspace = true }
+omega-plugins = { workspace = true }
+omega-policy = { workspace = true }
+omega-scale = { workspace = true }
+omega-protocol = { workspace = true }
+omega-provider = { workspace = true }
+omega-repository = { workspace = true }
+omega-runtime = { workspace = true }
+omega-skills = { workspace = true }
+omega-terminal = { workspace = true }
+omega-toolkit = { workspace = true }
+omega-toolkit-async = { workspace = true }
+omega-storage = { workspace = true }
+omega-tui = { workspace = true }
+omega-types = { workspace = true }
+omega-update = { workspace = true }
+async-trait = { workspace = true }
+reqwest = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

@@ -1,0 +1,16 @@
+[package]
+name = "omega-events"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Typed event envelopes and bounded in-memory delivery"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

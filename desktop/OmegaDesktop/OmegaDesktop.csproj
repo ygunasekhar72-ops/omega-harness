@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>OMEGA</AssemblyName>
+    <RootNamespace>OmegaDesktop</RootNamespace>
+    <ApplicationIcon>omega.ico</ApplicationIcon>
+    <Version>0.1.0</Version>
+    <Product>OMEGA</Product>
+    <Company>OMEGA</Company>
+    <Description>Local-first OMEGA harness desktop shell</Description>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="omega.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- This shell is WinForms-only. The WebView2 package unconditionally adds
+       its WPF assembly, which conflicts with WindowsBase in the .NET 9
+       reference pack. Drop the reference before assembly resolution rather
+       than muting MSB3277. -->
+  <Target Name="DropUnusedWpfAssembly" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)"
+                 Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

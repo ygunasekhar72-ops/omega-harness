@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMEGA · mobile agent chat</title>
+<style>
+:root{
+ --bg:#f5f6f9;
+ --surface:#ffffff;
+ --raised:#fafbfe;
+ --line:#e7eaf1;
+ --ink:#232934;
+ --muted:#7b8596;
+ --blue:#4f7fe8;
+ --blue-soft:#eef4ff;
+ --green:#2ea279;
+ --shadow:0 8px 24px rgba(28,42,72,.07),0 1px 3px rgba(28,42,72,.05);
+}
+*{box-sizing:border-box}
+html,body{width:100%;margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:0}
+.phone{width:100%;max-width:390px;min-height:844px;margin:0 auto;background:var(--surface);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.top{padding:18px 18px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.brand span{color:var(--blue)}
+.chip{font-size:10px;font-weight:600;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.thread{flex:1;min-width:0;padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.bubble{max-width:88%;min-width:0;padding:11px 13px;border-radius:16px;background:var(--raised);border:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.bubble.user{align-self:flex-end;background:var(--blue-soft);border-color:#dfe9ff;border-bottom-right-radius:5px}
+.bubble.agent{align-self:flex-start;border-bottom-left-radius:5px}
+.who{display:block;font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--muted);margin-bottom:5px;text-transform:uppercase}
+.thinking{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.orb{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 1.2s ease-in-out infinite;flex:none}
+@keyframes pulse{50%{opacity:.2;transform:scale(.7)}}
+.toolrow{display:flex;align-items:center;gap:8px;font-size:12px;min-width:0}
+.tag{background:var(--blue-soft);color:var(--blue);padding:3px 8px;border-radius:999px;font-weight:700;font-size:10.5px;white-space:nowrap}
+.toolrow .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ok{color:var(--green);font-weight:700;font-size:11px;margin-left:auto}
+.caret{display:inline-block;width:2px;height:13px;background:var(--blue);margin-left:2px;vertical-align:-2px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.approval{width:100%;padding:14px;border-radius:15px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.icon{width:22px;height:22px;border-radius:7px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.title{font-weight:700;font-size:13px}
+.prompt{margin:0 0 10px;font-size:13px;font-weight:600;line-height:1.4}
+.options{display:flex;flex-direction:column;gap:6px}
+.option{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--ink);font:500 12.5px inherit;text-align:left;cursor:pointer;transition:.15s}
+.option[aria-checked="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.key{width:19px;height:19px;border-radius:5px;background:#eef0f5;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none}
+.option[aria-checked="true"] .key{background:var(--blue);color:#fff}
+.actions{display:flex;align-items:center;gap:8px;margin-top:12px}
+.step{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:6px;margin-left:auto}
+.pill{border:0;border-radius:999px;padding:7px 13px;font:600 11.5px inherit;cursor:pointer}
+.soft{background:#eef0f5;color:var(--ink)}
+.strong{background:var(--blue);color:#fff}
+.strong:disabled{opacity:.4;cursor:default}
+.result{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:130px;overflow:auto}
+.composer{display:flex;gap:8px;align-items:center;padding:12px 14px 18px;border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 14px;background:var(--raised);color:var(--ink);outline:none;font:13px inherit}
+.composer input:focus{border-color:var(--blue)}
+.composer button{border:0;border-radius:999px;background:var(--blue);color:#fff;padding:11px 16px;font:700 12px inherit;cursor:pointer;flex:none}
+@media(min-width:480px){body{padding:24px}.phone{min-height:calc(100vh - 48px);border-radius:24px;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="brand">OMEGA <span>· agent</span></div>
+    <div class="chip">LOCAL · VERIFIED</div>
+  </div>
+
+  <div class="thread">
+    <div class="bubble user"><span class="who">You</span>Update notes.txt and verify the change.</div>
+
+    <div class="bubble agent">
+      <span class="who">OMEGA</span>
+      <div class="thinking"><span class="orb"></span> Resolving project context…</div>
+    </div>
+
+    <div class="bubble agent">
+      <div class="toolrow"><span class="tag">file.read</span><span class="name">notes.txt</span><span class="ok">OK</span></div>
+    </div>
+
+    <div class="bubble agent">
+      <span class="who">OMEGA</span>
+      I found <code>original</code>. I need approval before writing the updated content.<span class="caret"></span>
+    </div>
+
+    <div class="approval" role="group" aria-label="Approval request">
+      <div class="head"><span class="icon">?</span><span class="title">Approval required</span></div>
+      <p class="prompt" id="prompt"></p>
+      <div class="options" id="options" role="radiogroup"></div>
+      <div class="actions">
+        <span class="step" id="step"></span>
+        <div class="btns">
+          <button class="pill soft" id="skip">Skip</button>
+          <button class="pill strong" id="continue" disabled>Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bubble agent" style="width:100%">
+      <span class="who">Decision</span>
+      <pre class="result" id="result">Awaiting your decision…</pre>
+    </div>
+  </div>
+
+  <div class="composer">
+    <input id="msg" value="Continue" aria-label="Message">
+    <button id="send">Send</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS=[
+ {id:'q1',prompt:'Allow file.write for notes.txt inside this workspace?',options:['Allow once','Allow for this task','Deny']},
+ {id:'q2',prompt:'How should the result be verified?',options:['Re-read file','Run tests','Both']}
+];
+const answers={};let step=0;
+const prompt=document.getElementById('prompt'),options=document.getElementById('options'),
+ stepEl=document.getElementById('step'),cont=document.getElementById('continue'),result=document.getElementById('result');
+function render(){
+ prompt.textContent=QUESTIONS[step].prompt;options.innerHTML='';
+ QUESTIONS[step].options.forEach((opt,i)=>{
+  const b=document.createElement('button');b.className='option';b.setAttribute('role','radio');
+  const chosen=answers[QUESTIONS[step].id]===opt;b.setAttribute('aria-checked',chosen?'true':'false');
+  b.innerHTML=`<span class="key">${String.fromCharCode(65+i)}</span><span>${opt}</span>`;
+  b.onclick=()=>{answers[QUESTIONS[step].id]=opt;render()};options.appendChild(b);
+ });
+ stepEl.textContent=`${step+1} / ${QUESTIONS.length}`;
+ cont.disabled=!QUESTIONS.every(q=>answers[q.id]);
+}
+document.getElementById('skip').onclick=()=>{result.textContent='Approval skipped. No file was written.'};
+cont.onclick=async()=>{
+ const decision=answers.q1==='Deny'?'deny':'allow';
+ const r=await fetch('/api/approval?decision='+decision,{method:'POST'});const j=await r.json();
+ result.textContent=j.ok?JSON.stringify(j.output,null,2):'ERROR '+j.error;
+};
+document.getElementById('send').onclick=async()=>{
+ const text=encodeURIComponent(document.getElementById('msg').value||'hello');
+ const r=await fetch('/api/task?task='+text,{method:'POST'});const j=await r.json();
+ result.textContent=j.ok?j.output:'ERROR '+j.error;
+};
+render();
+</script>
+</body>
+</html>

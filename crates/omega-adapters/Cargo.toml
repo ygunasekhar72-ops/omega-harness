@@ -1,0 +1,22 @@
+[package]
+name = "omega-adapters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Container, service and data adapters for remaining catalogue tools"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-execution = { workspace = true }
+omega-policy = { workspace = true }
+omega-toolkit = { workspace = true }
+omega-types = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }

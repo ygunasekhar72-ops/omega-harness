@@ -1,0 +1,26 @@
+[package]
+name = "omega-integration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cross-subsystem end-to-end, failure-injection and security regression tests"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+omega-agent = { path = "../omega-agent", features = ["dev-fixtures"] }
+omega-capabilities = { path = "../omega-capabilities" }
+omega-evolution = { path = "../omega-evolution" }
+omega-memory = { path = "../omega-memory" }
+omega-policy = { path = "../omega-policy" }
+omega-protocol = { path = "../omega-protocol" }
+omega-provider = { path = "../omega-provider" }
+omega-repository = { path = "../omega-repository" }
+omega-storage = { path = "../omega-storage" }
+omega-types = { path = "../omega-types" }
+omega-update = { path = "../omega-update" }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true }

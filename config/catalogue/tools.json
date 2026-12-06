@@ -1,0 +1,3280 @@
+{
+  "tools": [
+    {
+      "id": "read_file",
+      "purpose": "Read complete or partial files.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "write_file",
+      "purpose": "Create or overwrite files.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "edit_file",
+      "purpose": "Perform targeted modifications.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "multi_edit",
+      "purpose": "Apply coordinated edits across files.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "apply_patch",
+      "purpose": "Apply structured code patches.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "delete_file",
+      "purpose": "Remove authorized files.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "move_file",
+      "purpose": "Move or rename files.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "copy_file",
+      "purpose": "Duplicate files or directories.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "list_directory",
+      "purpose": "Explore directories.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "directory_tree",
+      "purpose": "Generate hierarchical filesystem views.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "glob_search",
+      "purpose": "Find files using patterns.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "grep_search",
+      "purpose": "Search file contents.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "file_metadata",
+      "purpose": "Inspect size, timestamps and permissions.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "file_checksum",
+      "purpose": "Verify file integrity.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "file_diff",
+      "purpose": "Compare file versions.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "archive_manager",
+      "purpose": "Create and extract archives.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "batch_read",
+      "purpose": "Read multiple files efficiently.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "file_history",
+      "purpose": "Retrieve previous file versions.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "atomic_edit",
+      "purpose": "Prevent partially applied modifications.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "filesystem_snapshot",
+      "purpose": "Capture workspace state.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "restore_snapshot",
+      "purpose": "Recover a previous workspace state.",
+      "starred": false,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "structural_edit",
+      "purpose": "Modify syntax-tree nodes instead of raw text.",
+      "starred": true,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "edit_conflict_detector",
+      "purpose": "Detect overlapping or incompatible edits.",
+      "starred": true,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "change_impact_preview",
+      "purpose": "Estimate consequences before modifying files.",
+      "starred": true,
+      "category": 1,
+      "category_title": "1. Filesystem tools"
+    },
+    {
+      "id": "execute_command",
+      "purpose": "Execute shell commands.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "create_terminal",
+      "purpose": "Create persistent terminal sessions.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "terminal_input",
+      "purpose": "Send interactive terminal input.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "terminal_output",
+      "purpose": "Read terminal output.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "interrupt_process",
+      "purpose": "Interrupt running commands.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "list_processes",
+      "purpose": "Inspect active processes.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "terminate_process",
+      "purpose": "Stop authorized processes.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "process_monitor",
+      "purpose": "Monitor process health.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "environment_inspector",
+      "purpose": "Inspect runtime configuration with secret redaction.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "system_information",
+      "purpose": "Retrieve OS and hardware specifications.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "resource_monitor",
+      "purpose": "Monitor CPU, GPU, RAM and storage.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "command_exists",
+      "purpose": "Check executable availability.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "shell_detector",
+      "purpose": "Identify available shells.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "parallel_execute",
+      "purpose": "Execute independent commands concurrently.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "command_output_filter",
+      "purpose": "Extract relevant terminal output.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "command_history",
+      "purpose": "Retrieve previous execution records.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "execution_timeout",
+      "purpose": "Enforce command execution limits.",
+      "starred": false,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "command_effect_preview",
+      "purpose": "Estimate filesystem and environment changes.",
+      "starred": true,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "execution_replay",
+      "purpose": "Reproduce recorded command sequences safely.",
+      "starred": true,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "failure_diagnostics",
+      "purpose": "Collect evidence explaining command failures.",
+      "starred": true,
+      "category": 2,
+      "category_title": "2. Terminal and process tools"
+    },
+    {
+      "id": "parse_ast",
+      "purpose": "Generate abstract syntax trees.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "find_definition",
+      "purpose": "Locate symbol definitions.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "find_references",
+      "purpose": "Locate symbol usages.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "find_implementations",
+      "purpose": "Locate interface implementations.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "find_type_definition",
+      "purpose": "Resolve type declarations.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "symbol_search",
+      "purpose": "Search classes, functions and variables.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "workspace_symbols",
+      "purpose": "Index project symbols.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "document_symbols",
+      "purpose": "Retrieve file-level symbols.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "hover_information",
+      "purpose": "Retrieve semantic documentation.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "type_inspector",
+      "purpose": "Inspect inferred and declared types.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "call_hierarchy",
+      "purpose": "Trace caller\u2013callee relationships.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "type_hierarchy",
+      "purpose": "Analyze inheritance relationships.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "semantic_rename",
+      "purpose": "Rename symbols safely across files.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "code_completion",
+      "purpose": "Retrieve language-server suggestions.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "code_actions",
+      "purpose": "Retrieve available fixes and refactorings.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "get_diagnostics",
+      "purpose": "Retrieve compiler and language-server errors.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "dependency_graph",
+      "purpose": "Map code dependencies.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "control_flow_graph",
+      "purpose": "Analyze execution branches.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "data_flow_graph",
+      "purpose": "Trace data propagation.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "dead_code_detector",
+      "purpose": "Detect unreachable or unused code candidates.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "cyclomatic_complexity",
+      "purpose": "Measure control-flow complexity.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "duplicate_code_detector",
+      "purpose": "Find repeated implementations.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "semantic_code_search",
+      "purpose": "Find code by functionality rather than keywords.",
+      "starred": false,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "cross_language_reference",
+      "purpose": "Trace relationships between different programming languages.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "behavioral_code_search",
+      "purpose": "Find functions performing equivalent operations.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "architectural_violation_detector",
+      "purpose": "Detect violations of declared architecture boundaries.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "semantic_diff",
+      "purpose": "Explain behavioral changes rather than textual differences.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "invariant_extractor",
+      "purpose": "Identify candidate properties that code must preserve.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "contract_extractor",
+      "purpose": "Extract preconditions, postconditions and interface guarantees.",
+      "starred": true,
+      "category": 3,
+      "category_title": "3. Semantic code intelligence tools"
+    },
+    {
+      "id": "repository_map",
+      "purpose": "Generate a compact representation of the repository.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_status",
+      "purpose": "Inspect working-tree changes.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_diff",
+      "purpose": "Inspect staged and unstaged changes.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_log",
+      "purpose": "Retrieve commit history.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_blame",
+      "purpose": "Trace the origin of code changes.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_branch",
+      "purpose": "Manage branches.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_commit",
+      "purpose": "Commit verified changes.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_merge",
+      "purpose": "Merge branches.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_rebase",
+      "purpose": "Reorganize commit history.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_stash",
+      "purpose": "Temporarily preserve changes.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_worktree",
+      "purpose": "Create isolated working directories.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_bisect",
+      "purpose": "Identify regression-introducing commits.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_conflict_resolver",
+      "purpose": "Analyze and resolve merge conflicts.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "git_tag",
+      "purpose": "Manage release tags.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "repository_clone",
+      "purpose": "Clone authorized repositories.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "repository_compare",
+      "purpose": "Compare repository versions.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "pull_request_manager",
+      "purpose": "Create and inspect pull requests.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "issue_manager",
+      "purpose": "Manage repository issues.",
+      "starred": false,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "repository_archaeology",
+      "purpose": "Reconstruct why architectural decisions were made using historical evidence.",
+      "starred": true,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "regression_origin_detector",
+      "purpose": "Identify the change responsible for a behavioral regression.",
+      "starred": true,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "repository_health_audit",
+      "purpose": "Detect accumulated technical debt and structural decay.",
+      "starred": true,
+      "category": 4,
+      "category_title": "4. Repository and Git tools"
+    },
+    {
+      "id": "web_search",
+      "purpose": "Search publicly available information.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "web_fetch",
+      "purpose": "Retrieve webpage content.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "documentation_search",
+      "purpose": "Search official technical documentation.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "documentation_fetch",
+      "purpose": "Retrieve specific documentation sections.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "github_search",
+      "purpose": "Discover public repositories and source code.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "package_search",
+      "purpose": "Discover software packages.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "research_paper_search",
+      "purpose": "Search scientific publications.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "citation_validator",
+      "purpose": "Verify references and citations.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "url_validator",
+      "purpose": "Check URL validity.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "api_documentation_reader",
+      "purpose": "Interpret API specifications.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "openapi_inspector",
+      "purpose": "Analyze OpenAPI documents.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "release_notes_reader",
+      "purpose": "Retrieve software release changes.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "changelog_analyzer",
+      "purpose": "Analyze changes between software versions.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "standard_specification_reader",
+      "purpose": "Retrieve technical specifications.",
+      "starred": false,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "documentation_version_matcher",
+      "purpose": "Retrieve documentation matching the installed package version.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "source_conflict_detector",
+      "purpose": "Identify contradictions between sources.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "technology_existence_checker",
+      "purpose": "Investigate whether a proposed technology already exists.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "claim_verifier",
+      "purpose": "Verify factual assertions against available evidence.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "deprecated_api_detector",
+      "purpose": "Detect outdated APIs and recommended replacements.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "research_gap_finder",
+      "purpose": "Identify questions that existing research has not adequately answered.",
+      "starred": true,
+      "category": 5,
+      "category_title": "5. Web research and knowledge tools"
+    },
+    {
+      "id": "browser_open",
+      "purpose": "Launch a controlled browser session.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_navigate",
+      "purpose": "Navigate to webpages.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_click",
+      "purpose": "Interact with webpage elements.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_type",
+      "purpose": "Enter text.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_scroll",
+      "purpose": "Navigate page content.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_screenshot",
+      "purpose": "Capture visual evidence.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_dom",
+      "purpose": "Inspect document structure.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_accessibility_tree",
+      "purpose": "Inspect semantic UI elements.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_console",
+      "purpose": "Retrieve browser logs and errors.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_network_inspector",
+      "purpose": "Inspect authorized application requests.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_execute_js",
+      "purpose": "Execute JavaScript in an authorized browser environment.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_record",
+      "purpose": "Record application interactions.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "browser_device_emulation",
+      "purpose": "Simulate screen sizes and browser configurations.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "desktop_screenshot",
+      "purpose": "Inspect desktop application state.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "desktop_click",
+      "purpose": "Interact with desktop interfaces.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "desktop_type",
+      "purpose": "Enter text into desktop applications.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "window_manager",
+      "purpose": "Locate and manage application windows.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "ocr_reader",
+      "purpose": "Extract text from screenshots.",
+      "starred": false,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "visual_state_comparator",
+      "purpose": "Compare application states visually.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "interaction_failure_detector",
+      "purpose": "Detect broken or unresponsive interface elements.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "user_journey_executor",
+      "purpose": "Perform complete application workflows.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "visual_quality_inspector",
+      "purpose": "Identify rendering defects, clipping and alignment problems.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "interaction_trace_replayer",
+      "purpose": "Reproduce recorded UI failures.",
+      "starred": true,
+      "category": 6,
+      "category_title": "6. Browser and computer-use tools"
+    },
+    {
+      "id": "build_project",
+      "purpose": "Compile or build software.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "clean_build",
+      "purpose": "Rebuild without existing build artifacts.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "compiler_detector",
+      "purpose": "Discover available compilers.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "compiler_diagnostics",
+      "purpose": "Parse compilation errors.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "build_system_detector",
+      "purpose": "Identify the project's build system.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "build_configuration_validator",
+      "purpose": "Validate build configuration.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "cross_compile",
+      "purpose": "Build for supported alternative architectures.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "artifact_inspector",
+      "purpose": "Examine generated binaries and packages.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "binary_metadata_reader",
+      "purpose": "Inspect executable metadata.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "linker_diagnostics",
+      "purpose": "Investigate linking failures.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "build_dependency_graph",
+      "purpose": "Analyze build dependencies.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "incremental_build_analyzer",
+      "purpose": "Analyze unnecessary rebuilds.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "package_artifact",
+      "purpose": "Produce distributable packages.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "artifact_checksum",
+      "purpose": "Verify build artifact integrity.",
+      "starred": false,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "reproducible_build_verifier",
+      "purpose": "Compare independently produced build outputs.",
+      "starred": true,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "build_bottleneck_detector",
+      "purpose": "Identify expensive build stages.",
+      "starred": true,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "cross_platform_compatibility_checker",
+      "purpose": "Identify platform-dependent implementation problems.",
+      "starred": true,
+      "category": 7,
+      "category_title": "7. Build and compiler tools"
+    },
+    {
+      "id": "package_install",
+      "purpose": "Install approved dependencies.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "package_remove",
+      "purpose": "Remove dependencies.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "package_update",
+      "purpose": "Update packages.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "package_information",
+      "purpose": "Retrieve package metadata.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "dependency_resolver",
+      "purpose": "Resolve version constraints.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "dependency_tree",
+      "purpose": "Map transitive dependencies.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "lockfile_inspector",
+      "purpose": "Analyze dependency lockfiles.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "dependency_conflict_detector",
+      "purpose": "Detect incompatible dependencies.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "unused_dependency_detector",
+      "purpose": "Identify unnecessary dependencies.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "license_checker",
+      "purpose": "Check licensing requirements.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "dependency_vulnerability_check",
+      "purpose": "Identify known dependency vulnerabilities.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "package_integrity_verifier",
+      "purpose": "Validate downloaded packages.",
+      "starred": false,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "dependency_cost_analyzer",
+      "purpose": "Estimate dependency size, maintenance and runtime costs.",
+      "starred": true,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "dependency_alternative_finder",
+      "purpose": "Identify suitable alternatives to existing packages.",
+      "starred": true,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "upgrade_impact_analyzer",
+      "purpose": "Estimate compatibility consequences before upgrades.",
+      "starred": true,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "dependency_necessity_checker",
+      "purpose": "Determine whether a dependency is justified.",
+      "starred": true,
+      "category": 8,
+      "category_title": "8. Package and dependency tools"
+    },
+    {
+      "id": "run_unit_tests",
+      "purpose": "Verify individual software components.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "run_integration_tests",
+      "purpose": "Verify interactions between components.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "run_e2e_tests",
+      "purpose": "Verify complete application workflows.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "run_smoke_tests",
+      "purpose": "Confirm essential functionality.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "run_regression_tests",
+      "purpose": "Detect previously resolved defects.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "run_acceptance_tests",
+      "purpose": "Verify user requirements.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "test_discovery",
+      "purpose": "Locate available tests.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "test_generator",
+      "purpose": "Generate candidate test cases.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "coverage_analyzer",
+      "purpose": "Measure executed code coverage.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "property_based_testing",
+      "purpose": "Verify general behavioral properties across generated inputs.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "mutation_testing",
+      "purpose": "Evaluate whether tests detect deliberate code changes.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "fuzz_testing",
+      "purpose": "Test owned software against varied and malformed inputs.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "differential_testing",
+      "purpose": "Compare multiple implementations of equivalent functionality.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "snapshot_testing",
+      "purpose": "Detect changes against recorded expected outputs.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "contract_testing",
+      "purpose": "Verify service-interface compatibility.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "concurrency_testing",
+      "purpose": "Detect race conditions and synchronization problems.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "load_testing",
+      "purpose": "Measure behavior under authorized workloads.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "stress_testing",
+      "purpose": "Evaluate application resource limits.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "soak_testing",
+      "purpose": "Evaluate long-duration stability.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "fault_injection_testing",
+      "purpose": "Test recovery from controlled failures.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "accessibility_testing",
+      "purpose": "Verify accessibility requirements.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "compatibility_testing",
+      "purpose": "Verify supported platforms and configurations.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "test_result_parser",
+      "purpose": "Convert test outputs into structured results.",
+      "starred": false,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "test_oracle_generator",
+      "purpose": "Construct independently justified expected outcomes.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "false_pass_detector",
+      "purpose": "Identify tests that pass without verifying intended behavior.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "test_integrity_auditor",
+      "purpose": "Detect disabled assertions, skipped checks and weakened tests.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "requirement_coverage_mapper",
+      "purpose": "Map requirements to corresponding tests.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "hidden_failure_detector",
+      "purpose": "Identify problems concealed by error suppression or fallback behavior.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "failure_minimizer",
+      "purpose": "Reduce a failing case to the smallest reproducible example.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "negative_case_generator",
+      "purpose": "Generate overlooked invalid inputs and failure conditions.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "independent_verification_runner",
+      "purpose": "Verify completed work using separately constructed checks.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "completion_claim_validator",
+      "purpose": "Match agent completion claims against execution evidence. These testing approaches are established engineering techniques. The differentiator would be automatically selecting, executing and interpreting them correctly rather than merely exposing them through a terminal.",
+      "starred": true,
+      "category": 9,
+      "category_title": "9. Testing and verification tools"
+    },
+    {
+      "id": "debugger_attach",
+      "purpose": "Attach a debugger to an authorized process.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "set_breakpoint",
+      "purpose": "Pause execution at selected locations.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "conditional_breakpoint",
+      "purpose": "Pause when a condition becomes true.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "step_into",
+      "purpose": "Enter function execution.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "step_over",
+      "purpose": "Execute the next statement.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "step_out",
+      "purpose": "Exit the current function.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "inspect_variables",
+      "purpose": "Inspect runtime values.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "inspect_stack",
+      "purpose": "Inspect call stacks.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "inspect_threads",
+      "purpose": "Examine execution threads.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "exception_analyzer",
+      "purpose": "Investigate exceptions.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "crash_dump_analyzer",
+      "purpose": "Analyze crash information.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "memory_leak_detector",
+      "purpose": "Detect abnormal memory retention.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "race_condition_detector",
+      "purpose": "Detect unsafe concurrent access.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "deadlock_detector",
+      "purpose": "Identify blocked execution cycles.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "log_correlator",
+      "purpose": "Correlate related log events.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "execution_tracer",
+      "purpose": "Trace runtime behavior.",
+      "starred": false,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "root_cause_analyzer",
+      "purpose": "Generate and test hypotheses explaining failures.",
+      "starred": true,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "deterministic_failure_reproducer",
+      "purpose": "Attempt to reproduce nondeterministic defects.",
+      "starred": true,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "causal_execution_graph",
+      "purpose": "Map evidence-supported dependencies between runtime events.",
+      "starred": true,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "counterfactual_debugger",
+      "purpose": "Evaluate whether alternative code changes eliminate observed failures.",
+      "starred": true,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "minimal_fix_validator",
+      "purpose": "Check whether a small fix resolves the defect without unnecessary changes.",
+      "starred": true,
+      "category": 10,
+      "category_title": "10. Advanced debugging tools"
+    },
+    {
+      "id": "cpu_profiler",
+      "purpose": "Measure CPU consumption.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "gpu_profiler",
+      "purpose": "Measure GPU workloads.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "memory_profiler",
+      "purpose": "Analyze memory usage.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "heap_analyzer",
+      "purpose": "Analyze heap allocations.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "allocation_tracker",
+      "purpose": "Track allocation behavior.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "io_profiler",
+      "purpose": "Analyze disk and filesystem operations.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "network_profiler",
+      "purpose": "Measure application network performance.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "latency_analyzer",
+      "purpose": "Measure response latency.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "throughput_analyzer",
+      "purpose": "Measure processing capacity.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "benchmark_runner",
+      "purpose": "Execute repeatable performance benchmarks.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "flamegraph_generator",
+      "purpose": "Visualize expensive execution paths.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "startup_profiler",
+      "purpose": "Analyze application initialization.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "bundle_size_analyzer",
+      "purpose": "Analyze distributable application size.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "cache_efficiency_analyzer",
+      "purpose": "Evaluate cache behavior.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "energy_usage_analyzer",
+      "purpose": "Estimate or measure power consumption where supported.",
+      "starred": false,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "algorithmic_complexity_estimator",
+      "purpose": "Estimate computational and memory complexity.",
+      "starred": true,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "optimization_impact_validator",
+      "purpose": "Verify that optimization produces measurable improvements.",
+      "starred": true,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "performance_regression_detector",
+      "purpose": "Compare benchmarks against established baselines.",
+      "starred": true,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "hardware_aware_optimizer",
+      "purpose": "Recommend optimizations appropriate to available hardware.",
+      "starred": true,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "resource_budget_validator",
+      "purpose": "Check whether software satisfies resource constraints.",
+      "starred": true,
+      "category": 11,
+      "category_title": "11. Performance and optimization tools"
+    },
+    {
+      "id": "static_security_analyzer",
+      "purpose": "Detect insecure code patterns.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "secret_scanner",
+      "purpose": "Identify accidentally exposed credentials with redaction.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "license_compliance_checker",
+      "purpose": "Verify dependency licensing.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "permission_inspector",
+      "purpose": "Inspect application and filesystem permissions.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "sandbox_inspector",
+      "purpose": "Verify execution isolation.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "configuration_security_audit",
+      "purpose": "Identify insecure configurations.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "authentication_audit",
+      "purpose": "Review authentication implementation.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "authorization_audit",
+      "purpose": "Review access-control implementation.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "privacy_audit",
+      "purpose": "Identify unnecessary personal-data collection.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "sbom_generator",
+      "purpose": "Generate a software bill of materials.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "artifact_signature_verifier",
+      "purpose": "Verify software signatures.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "input_validation_auditor",
+      "purpose": "Check application input validation.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "data_exposure_detector",
+      "purpose": "Identify unintended disclosure of sensitive information.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "security_regression_checker",
+      "purpose": "Verify that resolved security defects remain resolved.",
+      "starred": false,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "permission_scope_analyzer",
+      "purpose": "Identify unnecessary agent permissions.",
+      "starred": true,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "tool_call_policy_checker",
+      "purpose": "Validate requested tool actions against permissions.",
+      "starred": true,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "untrusted_instruction_detector",
+      "purpose": "Flag potentially malicious instructions embedded in retrieved content.",
+      "starred": true,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "skill_security_inspector",
+      "purpose": "Inspect third-party skills before activation.",
+      "starred": true,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "data_flow_privacy_mapper",
+      "purpose": "Map where sensitive information is collected, stored and transferred. Existing tools such as CodeQL can supply part of the underlying static-analysis capability.",
+      "starred": true,
+      "category": 12,
+      "category_title": "12. Defensive security and privacy tools"
+    },
+    {
+      "id": "database_connect",
+      "purpose": "Connect to authorized databases.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "database_schema",
+      "purpose": "Retrieve database structure.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "database_query",
+      "purpose": "Execute permitted queries.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "database_explain",
+      "purpose": "Analyze query execution plans.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "database_transaction",
+      "purpose": "Perform controlled transactions.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "database_migration",
+      "purpose": "Execute approved schema migrations.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "migration_validator",
+      "purpose": "Verify migration correctness.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "database_backup",
+      "purpose": "Create authorized backups.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "database_restore",
+      "purpose": "Restore backups.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "index_analyzer",
+      "purpose": "Evaluate database indexes.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "query_profiler",
+      "purpose": "Measure query performance.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "data_integrity_checker",
+      "purpose": "Verify database constraints.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "schema_diff",
+      "purpose": "Compare schema versions.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "synthetic_data_generator",
+      "purpose": "Generate non-sensitive test data.",
+      "starred": false,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "migration_impact_preview",
+      "purpose": "Predict compatibility and data-integrity consequences.",
+      "starred": true,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "data_loss_risk_analyzer",
+      "purpose": "Identify potentially destructive database changes.",
+      "starred": true,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "query_equivalence_checker",
+      "purpose": "Compare whether queries produce equivalent results under defined conditions.",
+      "starred": true,
+      "category": 13,
+      "category_title": "13. Database tools"
+    },
+    {
+      "id": "container_create",
+      "purpose": "Create isolated containers.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "container_execute",
+      "purpose": "Execute commands inside containers.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "container_inspect",
+      "purpose": "Inspect container configuration.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "container_logs",
+      "purpose": "Retrieve container logs.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "container_build",
+      "purpose": "Build container images.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "container_health_check",
+      "purpose": "Verify service health.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "service_manager",
+      "purpose": "Manage authorized services.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "port_inspector",
+      "purpose": "Inspect local service bindings.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "ci_pipeline_inspector",
+      "purpose": "Analyze CI/CD pipelines.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "ci_job_runner",
+      "purpose": "Execute approved CI jobs.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "deployment_preview",
+      "purpose": "Inspect intended deployment changes.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "deployment_validator",
+      "purpose": "Verify deployment configurations.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "infrastructure_diff",
+      "purpose": "Compare infrastructure definitions.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "infrastructure_cost_estimator",
+      "purpose": "Estimate infrastructure costs.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "environment_comparator",
+      "purpose": "Compare development and production environments.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "rollback_executor",
+      "purpose": "Restore an approved previous deployment.",
+      "starred": false,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "environment_drift_detector",
+      "purpose": "Detect differences between declared and observed environments.",
+      "starred": true,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "deployment_readiness_checker",
+      "purpose": "Verify release prerequisites against evidence.",
+      "starred": true,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "failure_recovery_validator",
+      "purpose": "Test whether recovery procedures actually work.",
+      "starred": true,
+      "category": 14,
+      "category_title": "14. DevOps and infrastructure tools"
+    },
+    {
+      "id": "http_request",
+      "purpose": "Make authorized HTTP requests.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "api_endpoint_inspector",
+      "purpose": "Inspect API behavior.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "api_schema_validator",
+      "purpose": "Validate request and response schemas.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "api_test_runner",
+      "purpose": "Test API functionality.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "api_mock_server",
+      "purpose": "Simulate API dependencies.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "websocket_client",
+      "purpose": "Test WebSocket communication.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "grpc_client",
+      "purpose": "Test gRPC services.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "dns_resolver",
+      "purpose": "Resolve domain information.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "tls_certificate_inspector",
+      "purpose": "Inspect certificate validity.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "connection_health_checker",
+      "purpose": "Verify connectivity.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "network_latency_checker",
+      "purpose": "Measure network latency.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "rate_limit_inspector",
+      "purpose": "Inspect documented API rate limits.",
+      "starred": false,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "api_behavior_comparator",
+      "purpose": "Compare expected and actual API behavior.",
+      "starred": true,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "api_breaking_change_detector",
+      "purpose": "Detect incompatible interface changes.",
+      "starred": true,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "distributed_request_tracer",
+      "purpose": "Trace requests across multiple services.",
+      "starred": true,
+      "category": 15,
+      "category_title": "15. API and networking tools"
+    },
+    {
+      "id": "memory_store",
+      "purpose": "Store durable, relevant information.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "memory_retrieve",
+      "purpose": "Retrieve stored information.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "memory_search",
+      "purpose": "Search prior knowledge.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "memory_update",
+      "purpose": "Correct outdated records.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "memory_delete",
+      "purpose": "Remove authorized stored information.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "session_history",
+      "purpose": "Retrieve previous session records.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "context_search",
+      "purpose": "Find task-relevant context.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "context_compress",
+      "purpose": "Compress information while retaining important facts.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "context_snapshot",
+      "purpose": "Preserve current context state.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "context_restore",
+      "purpose": "Restore relevant context.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "knowledge_graph_query",
+      "purpose": "Retrieve connected project knowledge.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "decision_history",
+      "purpose": "Retrieve prior engineering decisions.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "failure_history",
+      "purpose": "Retrieve previously encountered failures.",
+      "starred": false,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "memory_conflict_detector",
+      "purpose": "Identify contradictory stored information.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "memory_freshness_checker",
+      "purpose": "Identify stale project knowledge.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "context_relevance_ranker",
+      "purpose": "Rank information by task relevance.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "context_loss_detector",
+      "purpose": "Identify requirements omitted during context compression.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "experience_retriever",
+      "purpose": "Retrieve applicable lessons from previous tasks.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "knowledge_provenance_tracker",
+      "purpose": "Preserve the origin and evidence behind stored facts.",
+      "starred": true,
+      "category": 16,
+      "category_title": "16. Memory and context tools"
+    },
+    {
+      "id": "spawn_agent",
+      "purpose": "Launch a specialized subagent.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "assign_task",
+      "purpose": "Delegate a defined task.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_status",
+      "purpose": "Retrieve subagent state.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_message",
+      "purpose": "Communicate with another agent.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_result",
+      "purpose": "Retrieve a subagent's output.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "cancel_agent",
+      "purpose": "Cancel delegated execution.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "pause_agent",
+      "purpose": "Pause a delegated task where supported.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "resume_agent",
+      "purpose": "Resume suspended execution.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "list_agents",
+      "purpose": "Discover available agents.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "parallel_tasks",
+      "purpose": "Execute independent assignments.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_artifact_share",
+      "purpose": "Share authorized artifacts.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "task_dependency_query",
+      "purpose": "Retrieve task dependencies.",
+      "starred": false,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_capability_matcher",
+      "purpose": "Match tasks to agents with appropriate capabilities.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_disagreement_analyzer",
+      "purpose": "Analyze conflicting conclusions from different agents.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "duplicate_work_detector",
+      "purpose": "Detect agents performing redundant tasks.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_output_verifier",
+      "purpose": "Independently verify delegated work.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_performance_evaluator",
+      "purpose": "Measure agent performance across comparable tasks.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "agent_conflict_predictor",
+      "purpose": "Identify likely conflicts between concurrent modifications.",
+      "starred": true,
+      "category": 17,
+      "category_title": "17. Agent collaboration tools"
+    },
+    {
+      "id": "create_plan",
+      "purpose": "Record an execution plan.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "update_plan",
+      "purpose": "Revise the plan based on evidence.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "create_task",
+      "purpose": "Create an individual task.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "decompose_task",
+      "purpose": "Break complex tasks into smaller assignments.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "task_status",
+      "purpose": "Retrieve task progress.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "task_dependency_graph",
+      "purpose": "Visualize task dependencies.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "checkpoint_create",
+      "purpose": "Save progress at a recoverable point.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "checkpoint_restore",
+      "purpose": "Resume from a checkpoint.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "requirement_tracker",
+      "purpose": "Track project requirements.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "acceptance_criteria_tracker",
+      "purpose": "Record measurable completion conditions.",
+      "starred": false,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "plan_feasibility_checker",
+      "purpose": "Identify missing prerequisites and unrealistic assumptions.",
+      "starred": true,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "plan_failure_predictor",
+      "purpose": "Identify likely failure points.",
+      "starred": true,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "task_scope_drift_detector",
+      "purpose": "Detect unnecessary expansion beyond requirements.",
+      "starred": true,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "requirement_omission_detector",
+      "purpose": "Detect forgotten requirements.",
+      "starred": true,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "completion_readiness_checker",
+      "purpose": "Identify unfinished or unverified work.",
+      "starred": true,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "contradiction_detector",
+      "purpose": "Identify mutually incompatible requirements.",
+      "starred": true,
+      "category": 18,
+      "category_title": "18. Planning and task-management tools"
+    },
+    {
+      "id": "calculator",
+      "purpose": "Perform accurate numerical calculations.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "symbolic_solver",
+      "purpose": "Manipulate symbolic mathematical expressions.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "equation_solver",
+      "purpose": "Solve equations and systems.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "numerical_solver",
+      "purpose": "Approximate mathematical solutions.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "linear_algebra_solver",
+      "purpose": "Perform matrix and vector calculations.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "optimization_solver",
+      "purpose": "Solve constrained optimization problems.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "constraint_solver",
+      "purpose": "Evaluate logical and mathematical constraints.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "sat_solver",
+      "purpose": "Solve Boolean satisfiability problems.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "smt_solver",
+      "purpose": "Solve constraints involving supported mathematical theories.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "theorem_prover",
+      "purpose": "Verify formally specified mathematical propositions.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "model_checker",
+      "purpose": "Verify properties of formal system models.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "statistics_analyzer",
+      "purpose": "Perform statistical analysis.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "probability_calculator",
+      "purpose": "Evaluate probability distributions.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "simulation_runner",
+      "purpose": "Execute mathematical simulations.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "dimensional_analysis",
+      "purpose": "Verify physical units and dimensions.",
+      "starred": false,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "mathematical_invariant_checker",
+      "purpose": "Verify explicitly specified mathematical invariants.",
+      "starred": true,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "numerical_stability_analyzer",
+      "purpose": "Detect potentially unstable numerical computations.",
+      "starred": true,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "counterexample_generator",
+      "purpose": "Find counterexamples to specified properties.",
+      "starred": true,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "algorithm_correctness_checker",
+      "purpose": "Verify formally specified algorithm properties where feasible.",
+      "starred": true,
+      "category": 19,
+      "category_title": "19. Mathematics and formal reasoning tools"
+    },
+    {
+      "id": "token_counter",
+      "purpose": "Estimate or count tokens.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "context_window_inspector",
+      "purpose": "Monitor available context capacity.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "token_budget_tracker",
+      "purpose": "Monitor task token consumption.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "model_cost_calculator",
+      "purpose": "Estimate inference costs.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "model_capability_inspector",
+      "purpose": "Retrieve supported model capabilities.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "tool_discovery",
+      "purpose": "Retrieve tool definitions only when needed.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "tool_output_compressor",
+      "purpose": "Reduce unnecessarily verbose tool results.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "batch_tool_executor",
+      "purpose": "Combine independent tool operations.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "prompt_cache_inspector",
+      "purpose": "Monitor supported caching behavior.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "response_cache_lookup",
+      "purpose": "Retrieve reusable results where valid.",
+      "starred": false,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "redundant_context_detector",
+      "purpose": "Identify repeated context fragments.",
+      "starred": true,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "redundant_tool_call_detector",
+      "purpose": "Detect unnecessary repeated operations.",
+      "starred": true,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "token_waste_analyzer",
+      "purpose": "Identify avoidable token expenditure.",
+      "starred": true,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "reasoning_budget_estimator",
+      "purpose": "Estimate appropriate inference budgets based on task characteristics.",
+      "starred": true,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "model_task_matcher",
+      "purpose": "Recommend a model based on capability, cost and task difficulty.",
+      "starred": true,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "tool_loop_detector",
+      "purpose": "Detect repeated unsuccessful execution patterns.",
+      "starred": true,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "information_gain_estimator",
+      "purpose": "Estimate whether another retrieval operation would provide useful new evidence.",
+      "starred": true,
+      "category": 20,
+      "category_title": "20. Token and model efficiency tools"
+    },
+    {
+      "id": "mcp_server_list",
+      "purpose": "Discover configured MCP servers.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "mcp_tool_discovery",
+      "purpose": "Discover available external tools.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "mcp_tool_execute",
+      "purpose": "Execute authorized MCP tools.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "mcp_resource_list",
+      "purpose": "Discover MCP resources.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "mcp_resource_read",
+      "purpose": "Read external resources.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "mcp_prompt_get",
+      "purpose": "Retrieve reusable prompts.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "mcp_health_check",
+      "purpose": "Verify server connectivity.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "tool_schema_validator",
+      "purpose": "Validate tool argument and result schemas.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "skill_discovery",
+      "purpose": "Discover available skills.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "skill_load",
+      "purpose": "Load task-relevant skill instructions.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "skill_validate",
+      "purpose": "Validate skill structure.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "plugin_inspect",
+      "purpose": "Inspect plugin metadata and permissions.",
+      "starred": false,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "tool_capability_probe",
+      "purpose": "Test whether a tool functions as advertised.",
+      "starred": true,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "tool_quality_evaluator",
+      "purpose": "Measure tool reliability and output usefulness.",
+      "starred": true,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "skill_conflict_detector",
+      "purpose": "Identify incompatible skill instructions.",
+      "starred": true,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "skill_compatibility_checker",
+      "purpose": "Identify whether skills can run in the current environment.",
+      "starred": true,
+      "category": 21,
+      "category_title": "21. MCP and extensibility tools"
+    },
+    {
+      "id": "pdf_reader",
+      "purpose": "Read PDF documents.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "pdf_generator",
+      "purpose": "Produce PDF reports.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "document_reader",
+      "purpose": "Read formatted documents.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "document_generator",
+      "purpose": "Generate documents.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "spreadsheet_reader",
+      "purpose": "Read spreadsheets.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "spreadsheet_generator",
+      "purpose": "Generate spreadsheets.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "presentation_generator",
+      "purpose": "Generate presentations.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "csv_processor",
+      "purpose": "Process tabular data.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "json_processor",
+      "purpose": "Analyze structured JSON data.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "xml_processor",
+      "purpose": "Analyze XML data.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "image_inspector",
+      "purpose": "Analyze images.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "image_processor",
+      "purpose": "Perform image transformations.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "diagram_generator",
+      "purpose": "Generate technical diagrams.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "chart_generator",
+      "purpose": "Visualize numerical data.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "audio_transcriber",
+      "purpose": "Transcribe authorized audio.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "video_inspector",
+      "purpose": "Analyze video frames and metadata.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "3d_asset_inspector",
+      "purpose": "Analyze 3D asset structure and metadata.",
+      "starred": false,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "document_consistency_checker",
+      "purpose": "Detect contradictions within technical documents.",
+      "starred": true,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "report_evidence_linker",
+      "purpose": "Link report claims to supporting artifacts.",
+      "starred": true,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "artifact_quality_validator",
+      "purpose": "Verify artifact structure, completeness and usability.",
+      "starred": true,
+      "category": 22,
+      "category_title": "22. Documents, media and data tools"
+    },
+    {
+      "id": "hardware_inventory",
+      "purpose": "Discover available hardware.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "cpu_capability_detector",
+      "purpose": "Inspect processor capabilities.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "gpu_capability_detector",
+      "purpose": "Inspect graphics and compute capabilities.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "memory_availability",
+      "purpose": "Inspect available memory.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "storage_availability",
+      "purpose": "Inspect storage capacity.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "thermal_monitor",
+      "purpose": "Inspect available temperature sensors.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "device_discovery",
+      "purpose": "Discover authorized connected devices.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "emulator_manager",
+      "purpose": "Manage development emulators.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "device_log_reader",
+      "purpose": "Retrieve authorized device logs.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "application_installer",
+      "purpose": "Install test applications on authorized devices.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "device_test_runner",
+      "purpose": "Execute device-specific tests.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "hardware_acceleration_detector",
+      "purpose": "Discover supported compute acceleration.",
+      "starred": false,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "runtime_compatibility_probe",
+      "purpose": "Test whether required runtime capabilities actually work.",
+      "starred": true,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "hardware_constraint_analyzer",
+      "purpose": "Identify project limitations imposed by available hardware.",
+      "starred": true,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "cross_device_behavior_comparator",
+      "purpose": "Compare software behavior across supported devices.",
+      "starred": true,
+      "category": 23,
+      "category_title": "23. Hardware and device tools"
+    },
+    {
+      "id": "event_logger",
+      "purpose": "Record structured execution events.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "trace_collector",
+      "purpose": "Collect execution traces.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "metrics_collector",
+      "purpose": "Collect runtime metrics.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "audit_log_reader",
+      "purpose": "Inspect recorded actions.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "artifact_store",
+      "purpose": "Preserve generated artifacts.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "evidence_register",
+      "purpose": "Register verification evidence.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "execution_timeline",
+      "purpose": "Reconstruct task execution chronology.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "error_frequency_analyzer",
+      "purpose": "Identify recurring errors.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "task_metrics",
+      "purpose": "Measure task execution performance.",
+      "starred": false,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "evidence_completeness_checker",
+      "purpose": "Determine whether claims have adequate supporting evidence.",
+      "starred": true,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "unsupported_claim_detector",
+      "purpose": "Flag claims lacking sufficient verification.",
+      "starred": true,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "evidence_freshness_checker",
+      "purpose": "Detect evidence invalidated by subsequent changes.",
+      "starred": true,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "verification_reproducer",
+      "purpose": "Re-execute previous verification procedures.",
+      "starred": true,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "artifact_provenance_tracker",
+      "purpose": "Record how and when artifacts were produced.",
+      "starred": true,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    },
+    {
+      "id": "failure_pattern_miner",
+      "purpose": "Identify recurring failure patterns across sessions. OpenTelemetry is an established foundation for collecting traces, metrics and logs.",
+      "starred": true,
+      "category": 24,
+      "category_title": "24. Evidence and observability tools"
+    }
+  ]
+}

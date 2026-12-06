@@ -1,0 +1,33 @@
+/target/
+/dist/
+
+# Build and tool caches
+*.log
+*.tmp
+.DS_Store
+.vs/
+node_modules/
+
+# .NET desktop shell build output
+desktop/**/bin/
+desktop/**/obj/
+
+# Android / Gradle build output
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+
+# Secrets and credentials never belong in the repository
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+omega-key.txt
+*.pass

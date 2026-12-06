@@ -1,0 +1,21 @@
+[package]
+name = "omega-robustness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Deterministic property, fuzz-style and failure-injection tests for OMEGA"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+omega-agent = { path = "../omega-agent", features = ["dev-fixtures"] }
+omega-config = { path = "../omega-config" }
+omega-context = { path = "../omega-context" }
+omega-error = { path = "../omega-error" }
+omega-policy = { path = "../omega-policy" }
+omega-provider = { path = "../omega-provider" }
+omega-types = { path = "../omega-types" }
+serde_json = { workspace = true }
+tokio = { workspace = true }

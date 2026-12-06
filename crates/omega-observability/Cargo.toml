@@ -1,0 +1,16 @@
+[package]
+name = "omega-observability"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Bounded health checks and status snapshots for the OMEGA harness"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-catalogue = { workspace = true }
+omega-storage = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,17 @@
+[package]
+name = "omega-execution"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Unified controlled subprocess execution for OMEGA"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+omega-policy = { workspace = true }
+omega-types = { workspace = true }
+command-group = { workspace = true }
+tokio = { workspace = true }

@@ -1,0 +1,17 @@
+[package]
+name = "omega-types"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Typed identifiers and domain state machines for OMEGA"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-error = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+sha2 = { workspace = true }

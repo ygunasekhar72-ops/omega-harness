@@ -1,0 +1,18 @@
+[package]
+name = "omega-evolution"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Evidence-backed capability gaps and governed improvement proposals"
+
+[lints]
+workspace = true
+
+[dependencies]
+omega-capabilities = { workspace = true }
+omega-error = { workspace = true }
+omega-policy = { workspace = true }
+omega-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
