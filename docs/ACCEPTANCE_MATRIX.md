@@ -758,6 +758,18 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | P37-08 | `thermal_monitor` probes instead of asserting | VERIFIED PASS | reads `/sys/class/thermal` and queries `MSAcpi_ThermalZoneTemperature`; reports zones or an evidenced negative |
 | P37-09 | One manifest writer | VERIFIED PASS | `release.ps1` delegates to `release_manifest.ps1`; hard-coded `source_commit` removed |
 
+## Phase 38 deliverables — `get_diagnostics` runs the real compiler
+
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| P38-01 | `get_diagnostics` executes a real compiler | VERIFIED PASS | runs `cargo check --message-format=json`; real `E0425` returned with file, line, column |
+| P38-02 | Diagnostics are not synthesised | VERIFIED PASS | only `compiler-message` records are parsed; absent fields stay absent (`missing_optional_fields_stay_absent`) |
+| P38-03 | Severity counts are not truncated with the page | VERIFIED PASS | counts accumulated over all messages; `severity_counts_survive_truncation` (limit 1, 10 errors → 10) |
+| P38-04 | Cargo is found without relying on `PATH` | VERIFIED PASS | `resolve_cargo()` checks `PATH` then `~/.cargo/bin`; audit shows `remaining_external=0` with cargo absent from `PATH` |
+| P38-05 | A timeout does not leak the compiler | VERIFIED PASS | `taskkill /T /F` on Windows, process-group kill on Unix; forced 1s timeout left 0 orphan `rustc`/`cargo` |
+| P38-06 | Non-compiler failure is not reported as clean | VERIFIED PASS | unresolvable dependency → `failure.stderr` populated, summary "failed before compiling" |
+| P38-07 | Preview tools stay honestly labelled | VERIFIED PASS | `structural_edit`, `semantic_rename`, `code_actions` still reported synthetic |
+
 ## Current overall status (consumes all phases)
 
 | Area | Status |
@@ -767,8 +779,8 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Authorization/governance/release | VERIFIED PASS at API layer with persistent ledgers; no adversarial supervisor process |
 | Harness recursion | VERIFIED PASS (HarnessÂ² pattern; live probe rejected a worsening patch) |
 | Subagents | VERIFIED PASS (bounded live parallel execution) |
-| Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes named individually; 7 handlers remain stubs, down from 10) |
-| Full workspace quality gates | VERIFIED PASS (186 tests, cargo audit + deny now genuinely run, fmt/clippy/build) |
+| Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes named individually; 6 handlers remain stubs, down from 10) |
+| Full workspace quality gates | VERIFIED PASS (191 tests, cargo audit + deny now genuinely run, fmt/clippy/build) |
 | Supply chain | PARTIALLY VERIFIED (SBOM signed and reproducible; no SLSA-style build provenance) |
 | Platform compatibility | Windows x86_64 VERIFIED; Linux/macOS/Android BLOCKED |
 | Security completeness | NOT CLAIMED (see threat model) |

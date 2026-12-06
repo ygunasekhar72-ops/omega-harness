@@ -98,7 +98,7 @@ and partial-install recovery are not implemented.
   signed and reproducible; the build itself is not attested.
 - No Linux/macOS/Android build hosts; Windows x86_64 only.
 - No OS-enforced supervisor isolation; security completeness is not claimed.
-- 7 catalogue handlers are stubs and are named by `omega tool-audit
+- 6 catalogue handlers are stubs and are named by `omega tool-audit
   --list-remaining`; 113 more require external integrations.
 - No multi-patch/`k` recursion budgets; no tested failed-startup recovery.
 

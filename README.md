@@ -2,7 +2,7 @@
 
 **Local-first, provider-independent, Rust-first AI software engineering harness with governed capability evolution.**
 
-> Status: Phases 00-28 implemented and verified on Windows x86_64. All 468 catalogue tools have a typed, authorization-gated outcome. `tool-audit` distinguishes substantive outcomes from explicit placeholders rather than claiming all 468 perform real work. 186 tests pass and all quality gates pass. Repository indexing is measured from 10k to 5M LOC; candidate isolation is digest-bound with trusted-only approval. The real agent loop has been executed against a hosted provider, including an authorized file read and a conflict-safe file write. Signed releases, multi-platform builds and an adversarial supervisor still require user-provided access or authority.
+> Status: Phases 00-38 implemented and verified on Windows x86_64. All 468 catalogue tools have a typed, authorization-gated outcome. `tool-audit` distinguishes substantive outcomes from explicit placeholders rather than claiming all 468 perform real work: 313 are substantive and 6 are named stubs. 191 tests pass and all quality gates pass, including `cargo audit` and `cargo deny`. Repository indexing is measured from 10k to 5M LOC; candidate isolation is digest-bound with trusted-only approval. The real agent loop has been executed against a hosted provider, including an authorized file read and a conflict-safe file write. Signed releases, multi-platform builds and an adversarial supervisor still require user-provided access or authority.
 
 ## Quick start
 
