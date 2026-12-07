@@ -181,3 +181,53 @@ jobs:
 
       - name: Tool audit
         run: ./target/release/omega-cli tool-audit --list-remaining
+
+  # A native arm64 runner, not emulation. GitHub offers ubuntu-24.04-arm for
+  # public repositories at no cost, so "ARM64 is unverified" stops being a
+  # statement about the toolchain and becomes a statement about nothing.
+  linux-arm64:
+    name: linux-arm64
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain
+        run: |
+          rustup show active-toolchain
+          rustup component add rustfmt clippy
+
+      - name: Cargo cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: linux-arm64-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: linux-arm64-cargo-
+
+      - name: Report the architecture
+        # If this does not say aarch64, the runner was not what it claimed and
+        # the whole job is meaningless. Assert it rather than assume it.
+        run: |
+          uname -m
+          test "$(uname -m)" = "aarch64" || { echo "expected aarch64, got $(uname -m)"; exit 1; }
+
+      - name: fmt
+        run: cargo fmt --all --check
+
+      - name: check
+        run: cargo check --workspace --all-targets
+
+      - name: test
+        run: cargo test --workspace
+
+      - name: clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: build
+        run: cargo build --release
+
+      - name: Tool audit
+        run: ./target/release/omega-cli tool-audit --list-remaining
