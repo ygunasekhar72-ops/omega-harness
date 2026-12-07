@@ -1,0 +1,23 @@
+# Normalise line endings so a checked-out shell script never carries CRLF.
+#
+# Without this, `core.autocrlf` on Windows rewrites `*.sh` to CRLF and bash
+# fails with "$'\r': command not found". No shell script is tracked yet, but the
+# first one added would break silently, so the rule exists before it is needed.
+
+* text=auto eol=lf
+
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.sh    text eol=lf
+
+# Binary assets: never touched.
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.jks   binary
+*.exe   binary
+*.apk   binary
+*.dll   binary
+*.pdb   binary
+*.dpapi binary

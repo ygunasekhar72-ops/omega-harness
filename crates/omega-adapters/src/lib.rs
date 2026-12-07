@@ -543,14 +543,16 @@ impl HostAdapter for DockerAdapter {
 mod tests {
     use super::*;
     use omega_policy::PolicyFile;
+    use std::path::Path;
+    use std::process::Stdio;
 
     fn policy(docker: &std::path::Path) -> Policy {
         let mut executable = docker.to_path_buf();
         if !executable.exists() {
             executable = std::env::current_exe().expect("current exe");
         }
-        let git = PathBuf::from(r"C:\Program Files\Git\cmd\git.exe");
-        let cargo = PathBuf::from(r"C:\Users\Y Venkatesulu\.cargo\bin\cargo.exe");
+        let git = on_path("git").unwrap_or_else(|| PathBuf::from("git"));
+        let cargo = on_path("cargo").unwrap_or_else(|| PathBuf::from("cargo"));
         let mut executables = vec![executable.to_string_lossy().into_owned()];
         if git.exists() {
             executables.push(git.to_string_lossy().into_owned());
@@ -571,16 +573,79 @@ mod tests {
         .expect("policy")
     }
 
+    /// Resolves an executable from PATH, so tests do not embed one user's
+    /// install locations.
+    fn on_path(name: &str) -> Option<PathBuf> {
+        let path = std::env::var_os("PATH")?;
+        std::env::split_paths(&path)
+            .flat_map(|directory| {
+                let candidate = directory.join(name);
+                let exe = if cfg!(windows) {
+                    directory.join(format!("{name}.exe"))
+                } else {
+                    candidate.clone()
+                };
+                [candidate, exe]
+            })
+            .find(|candidate| candidate.is_file())
+    }
+
+    fn docker_executable() -> Option<PathBuf> {
+        if let Some(explicit) = std::env::var_os("OMEGA_DOCKER") {
+            let candidate = PathBuf::from(explicit);
+            if candidate.is_file() {
+                return Some(candidate);
+            }
+        }
+        if cfg!(windows) {
+            let local = std::env::var_os("LOCALAPPDATA")
+                .map(PathBuf::from)
+                .map(|base| {
+                    base.join("Programs")
+                        .join("DockerDesktop")
+                        .join("resources")
+                        .join("bin")
+                        .join("docker.exe")
+                })
+                .filter(|candidate| candidate.is_file());
+            if let Some(candidate) = local {
+                return Some(candidate);
+            }
+        }
+        on_path("docker")
+    }
+
+    /// True when the Docker *daemon* is reachable, not merely installed.
+    ///
+    /// The previous guard only checked that the binary existed. Docker Desktop
+    /// ships the binary whether or not its engine is running, so the test ran,
+    /// hit a dead named pipe, and failed the whole gate on a host where nothing
+    /// was wrong with OMEGA. Presence and reachability are different facts.
+    fn docker_daemon_reachable(docker: &Path) -> bool {
+        std::process::Command::new(docker)
+            .args(["version", "--format", "{{.Server.Version}}"])
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .map(|status| status.success())
+            .unwrap_or(false)
+    }
+
     #[tokio::test]
     async fn docker_health_check_executes_real_command() {
-        let docker = PathBuf::from(
-            r"C:\Users\Y Venkatesulu\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe",
-        );
-        if !docker.exists() {
+        let Some(docker) = docker_executable() else {
+            eprintln!("skipping: no docker executable on this host");
+            return;
+        };
+        if !docker_daemon_reachable(&docker) {
+            // Installed but not running is an environment fact, not a defect.
+            // Skipping is honest; asserting into a dead pipe is not.
+            eprintln!("skipping: docker is installed but its daemon is not reachable");
             return;
         }
-        let git = PathBuf::from(r"C:\Program Files\Git\cmd\git.exe");
-        let cargo = PathBuf::from(r"C:\Users\Y Venkatesulu\.cargo\bin\cargo.exe");
+        // Unused here, but the executor requires paths for the other adapters.
+        let git = on_path("git").unwrap_or_else(|| PathBuf::from("git"));
+        let cargo = on_path("cargo").unwrap_or_else(|| PathBuf::from("cargo"));
         let executor = AdapterExecutor::new(policy(&docker), docker, git, cargo);
         let permit = executor
             .permit(omega_types::OperationId::new(), "container_health_check")
@@ -602,9 +667,12 @@ mod tests {
     #[tokio::test]
     async fn local_adapter_records_state() {
         let docker = PathBuf::from("docker");
-        let git = PathBuf::from(r"C:\Program Files\Git\cmd\git.exe");
-        let cargo = PathBuf::from(r"C:\Users\Y Venkatesulu\.cargo\bin\cargo.exe");
-        let executor = AdapterExecutor::new(policy(&docker), docker, git, cargo);
+        let executor = AdapterExecutor::new(
+            policy(&docker),
+            docker,
+            PathBuf::from("git"),
+            PathBuf::from("cargo"),
+        );
         let permit = executor
             .permit(omega_types::OperationId::new(), "deployment_preview")
             .expect("permit");

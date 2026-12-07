@@ -287,14 +287,11 @@ enum Command {
         /// Exact Docker executable path.
         #[arg(long)]
         docker: PathBuf,
-        /// Exact Git executable path.
-        #[arg(long, default_value = "C:\\Program Files\\Git\\cmd\\git.exe")]
+        /// Exact Git executable path. Defaults to `git` from PATH.
+        #[arg(long, default_value = "git")]
         git: PathBuf,
-        /// Exact Cargo executable path.
-        #[arg(
-            long,
-            default_value = "C:\\Users\\Y Venkatesulu\\.cargo\\bin\\cargo.exe"
-        )]
+        /// Exact Cargo executable path. Defaults to `cargo` from PATH.
+        #[arg(long, default_value = "cargo")]
         cargo: PathBuf,
     },
     /// Execute one async browser/debugger/profiler tool through CDP.

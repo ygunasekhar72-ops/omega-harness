@@ -1,0 +1,183 @@
+name: gates
+
+# The same gates `scripts/verify.ps1` runs locally, on a host that is not the
+# maintainer's laptop. A green local gate is only meaningful if it reproduces
+# somewhere else.
+on:
+  push:
+    branches: [main]
+    tags: ['omega-*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # Fail on a lockfile that would need updating rather than silently resolving
+  # something the maintainer never tested.
+  CARGO_NET_OFFLINE: 'false'
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: windows-x86_64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain
+        shell: pwsh
+        run: |
+          rustup show active-toolchain
+          rustup component add rustfmt clippy
+
+      - name: Cargo cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      # Installed by name so the supply-chain gate cannot silently skip them.
+      # That skip is exactly the bug recorded in docs/phase-reports/PHASE-37.md.
+      # Versions match the ones the maintainer verified locally; a floating
+      # version would mean CI checks a different tool than the release did.
+      - name: Install supply-chain tools
+        shell: pwsh
+        run: |
+          cargo install cargo-audit --locked --version 0.23.0
+          cargo install cargo-deny --locked --version 0.22.3
+
+      - name: Run the real gate
+        shell: pwsh
+        run: |
+          ./scripts/verify.ps1
+          if ($LASTEXITCODE -ne 0) { throw "verify.ps1 failed with exit $LASTEXITCODE" }
+
+      - name: Assert supply chain actually ran
+        shell: pwsh
+        # A skipped audit is not a pass. Fail if the tools are missing.
+        run: |
+          $audit = Get-Command cargo-audit -ErrorAction SilentlyContinue
+          $deny = Get-Command cargo-deny -ErrorAction SilentlyContinue
+          if (-not $audit) { throw "cargo-audit not on PATH: the supply-chain gate would skip" }
+          if (-not $deny) { throw "cargo-deny not on PATH: the supply-chain gate would skip" }
+
+      - name: Tool audit
+        shell: pwsh
+        # A count that can drift upward unnoticed is not an audit. 6 stubs are
+        # the recorded, documented set; adding another must update this ceiling
+        # deliberately rather than slipping through.
+        run: |
+          $out = ./target/release/omega-cli.exe tool-audit --list-remaining 2>&1
+          $out | Write-Host
+          $line = $out | Select-String 'synthetic_outcomes=(\d+)'
+          if (-not $line) { throw "tool-audit did not report synthetic_outcomes" }
+          $synthetic = [int]$line.Matches[0].Groups[1].Value
+          Write-Host "synthetic_outcomes=$synthetic ceiling=6"
+          if ($synthetic -gt 6) {
+            throw "synthetic handlers increased to $synthetic (ceiling 6); a handler regressed to a stub"
+          }
+
+  linux:
+    name: linux-x86_64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain
+        run: |
+          rustup show active-toolchain
+          rustup component add rustfmt clippy
+
+      - name: Cargo cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      - name: Install supply-chain tools
+        run: |
+          cargo install cargo-audit --locked --version 0.23.0
+          cargo install cargo-deny --locked --version 0.22.3
+
+      # The same five commands as verify.ps1, in the same order, so a Linux
+      # failure means the same thing a Windows failure means.
+      - name: fmt
+        run: cargo fmt --all --check
+
+      - name: check
+        run: cargo check --workspace --all-targets
+
+      - name: test
+        run: cargo test --workspace
+
+      - name: clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: build
+        run: cargo build --release
+
+      - name: cargo audit
+        run: cargo audit
+
+      - name: cargo deny
+        run: cargo deny check
+
+      - name: Tool audit
+        run: ./target/release/omega-cli tool-audit --list-remaining
+
+      - name: SBOM reproducibility
+        # Two runs with the same epoch must produce identical bytes.
+        run: |
+          set -euo pipefail
+          epoch=$(git log -1 --format=%ct)
+          SOURCE_DATE_EPOCH=$epoch python3 scripts/generate_sbom.py --output /tmp/a.json
+          SOURCE_DATE_EPOCH=$epoch python3 scripts/generate_sbom.py --output /tmp/b.json
+          a=$(sha256sum /tmp/a.json | cut -d' ' -f1)
+          b=$(sha256sum /tmp/b.json | cut -d' ' -f1)
+          echo "a=$a b=$b"
+          [ "$a" = "$b" ] || { echo "SBOM is not reproducible"; exit 1; }
+
+  macos:
+    name: macos-arm64
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain
+        run: |
+          rustup show active-toolchain
+          rustup component add rustfmt clippy
+
+      - name: fmt
+        run: cargo fmt --all --check
+
+      - name: check
+        run: cargo check --workspace --all-targets
+
+      - name: test
+        run: cargo test --workspace
+
+      - name: clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: build
+        run: cargo build --release
+
+      - name: Tool audit
+        run: ./target/release/omega-cli tool-audit --list-remaining

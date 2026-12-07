@@ -258,13 +258,28 @@ mod tests {
     async fn loopback_server_answers_real_connection() {
         let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
         let address = listener.local_addr().expect("address");
+        // The port is released here and rebound inside the spawned task, so
+        // nothing guarantees the listener exists when the client connects. The
+        // previous version connected once, immediately; on Windows that usually
+        // won the race, on Linux it reliably lost and failed with
+        // ConnectionRefused. Retrying until a deadline tests connect-after-ready
+        // instead of connect-instantly.
         drop(listener);
         let server = Arc::new(server());
         let task = tokio::spawn(async move { server.serve_loopback(&address.to_string()).await });
 
-        let mut stream = tokio::net::TcpStream::connect(address)
-            .await
-            .expect("connect");
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        let mut stream = loop {
+            match tokio::net::TcpStream::connect(address).await {
+                Ok(stream) => break stream,
+                Err(err) if std::time::Instant::now() >= deadline => {
+                    task.abort();
+                    panic!("loopback server did not accept a connection within 5s: {err}");
+                }
+                Err(_) => tokio::time::sleep(std::time::Duration::from_millis(25)).await,
+            }
+        };
+
         stream
             .write_all(format!("{}\n", request("ping", "local-token", PROTOCOL_VERSION)).as_bytes())
             .await

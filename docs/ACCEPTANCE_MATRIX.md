@@ -770,6 +770,20 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | P38-06 | Non-compiler failure is not reported as clean | VERIFIED PASS | unresolvable dependency → `failure.stderr` populated, summary "failed before compiling" |
 | P38-07 | Preview tools stay honestly labelled | VERIFIED PASS | `structural_edit`, `semantic_rename`, `code_actions` still reported synthetic |
 
+## Phase 39 deliverables — CI workflow and cross-platform defects
+
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| P39-01 | Gate is reproducible off the maintainer's host | PARTIALLY VERIFIED | Linux job reproduced by hand on WSL Ubuntu 26.04 / Rust 1.100.1; no GitHub runner has executed it (no remote) |
+| P39-02 | MCP stdio test is not Windows-only | VERIFIED PASS | `find_python()` replaces `where`; 4/4 pass on Linux in 5.22s with a real round trip |
+| P39-03 | Docker test checks daemon reachability, not binary presence | VERIFIED PASS | `docker_daemon_reachable()`; prints `skipping: ... daemon is not reachable` instead of failing the gate |
+| P39-04 | No user-specific paths compiled into defaults | VERIFIED PASS | CLI defaults are `git`/`cargo` from `PATH`; adapters tests use `on_path()` with `OMEGA_DOCKER` override |
+| P39-05 | Shell scripts cannot arrive with CRLF | VERIFIED PASS | `.gitattributes` sets `eol=lf` for `*.sh`; `git add --renormalize .` changed no existing file |
+| P39-06 | Workflow structure is asserted, not eyeballed | VERIFIED PASS | parsed by script: windows 7 steps, linux 13, macos 8; linux/macos missing gates = none |
+| P39-07 | Supply-chain tools cannot silently skip in CI | VERIFIED PASS | Windows job asserts `cargo-audit`/`cargo-deny` on `PATH` after install; versions pinned to 0.23.0/0.22.3 |
+| P39-08 | SBOM determinism checked in CI | VERIFIED PASS | linux job runs the generator twice with one `SOURCE_DATE_EPOCH` and compares digests |
+| P39-09 | Loopback protocol test is not a race | VERIFIED PASS | retries connect to a 5s deadline instead of connecting once; `ConnectionRefused` on Linux fixed, 4/4 pass |
+
 ## Current overall status (consumes all phases)
 
 | Area | Status |
@@ -779,6 +793,8 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Authorization/governance/release | VERIFIED PASS at API layer with persistent ledgers; no adversarial supervisor process |
 | Harness recursion | VERIFIED PASS (HarnessÂ² pattern; live probe rejected a worsening patch) |
 | Subagents | VERIFIED PASS (bounded live parallel execution) |
+| Cross-platform builds | PARTIALLY VERIFIED (Linux x86_64 compiles, 93 tests pass, clippy clean by hand on WSL; no CI runner has executed; ARM64/macOS unexecuted) |
+| Continuous integration | PARTIALLY VERIFIED (workflow committed, structure asserted; never run — repository has no remote) |
 | Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes named individually; 6 handlers remain stubs, down from 10) |
 | Full workspace quality gates | VERIFIED PASS (191 tests, cargo audit + deny now genuinely run, fmt/clippy/build) |
 | Supply chain | PARTIALLY VERIFIED (SBOM signed and reproducible; no SLSA-style build provenance) |
