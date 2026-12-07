@@ -774,7 +774,7 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 
 | ID | Requirement | Status | Evidence |
 |---|---|---|---|
-| P39-01 | Gate is reproducible off the maintainer's host | VERIFIED PASS | executed by GitHub Actions runs `47738259526` and `47741961529` (main) and `47738259937` (tag): windows 11m-14m, linux 4m42s-6m14s, macos 4m51s-5m16s, all success. 191 tests passed on each host on every run, 0 failed, 0 ignored |
+| P39-01 | Gate is reproducible off the maintainer's host | VERIFIED PASS | executed by GitHub Actions runs `47738259526`, `47741961529`, `47743754332` (main) and `47738259937` (tag): windows 10m35s-18m50s, linux 4m42s-7m24s, macos 2m7s-5m16s. Runs 1-3 all green at 191 tests per host; run 4 exposed a macOS-only fixture race (see P39-10) |
 | P39-02 | MCP stdio test is not Windows-only | VERIFIED PASS | `find_python()` replaces `where`; 4/4 pass on Linux in 5.22s with a real round trip |
 | P39-03 | Docker test checks daemon reachability, not binary presence | VERIFIED PASS | `docker_daemon_reachable()`; prints `skipping: ... daemon is not reachable` instead of failing the gate. On CI the daemon *was* reachable, so the test executed a real container health check on all three runners |
 | P39-04 | No user-specific paths compiled into defaults | VERIFIED PASS | CLI defaults are `git`/`cargo` from `PATH`; adapters tests use `on_path()` with `OMEGA_DOCKER` override |
@@ -783,6 +783,7 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | P39-07 | Supply-chain tools cannot silently skip in CI | VERIFIED PASS | Windows job asserts `cargo-audit`/`cargo-deny` on `PATH` after install; versions pinned to 0.23.0/0.22.3. Runner log confirms `advisories ok, bans ok, licenses ok, sources ok` |
 | P39-08 | SBOM determinism checked in CI | VERIFIED PASS | linux job runs the generator twice with one `SOURCE_DATE_EPOCH` and compares digests; runner shows identical pairs on two separate commits (`0f0f9d01…61af5`, `e369f2cd…347f`), 286 components each time. Digest differs between commits by design, because the SBOM is bound to `SBOM_SOURCE_COMMIT` |
 | P39-09 | Loopback protocol test is not a race | VERIFIED PASS | retries connect to a 5s deadline instead of connecting once; `ConnectionRefused` on Linux fixed, 4/4 pass |
+| P39-10 | Test fixtures cannot collide under parallel execution | VERIFIED PASS | fixture roots are `pid` + atomic counter, not clock-derived. `fixture_roots_are_distinct_across_threads` requests 1024 paths from 16 threads; fails 5/5 against the old helper (`1024 paths produced 1019 distinct names`), passes 10/10 Windows and 8/8 Linux on the fixed one. Found by CI run `47743754332` on macos-arm64 |
 
 ## Current overall status (consumes all phases)
 
@@ -793,10 +794,10 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Authorization/governance/release | VERIFIED PASS at API layer with persistent ledgers; no adversarial supervisor process |
 | Harness recursion | VERIFIED PASS (HarnessÂ² pattern; live probe rejected a worsening patch) |
 | Subagents | VERIFIED PASS (bounded live parallel execution) |
-| Cross-platform builds | VERIFIED PASS (Windows x86_64 locally; Linux x86_64 and macOS arm64 on GitHub-hosted runners, 191 tests each, clippy clean, release build succeeds) |
-| Continuous integration | VERIFIED PASS (public repo; runs `47738259526` and `47741961529` on `main` plus `47738259937` on the release tag all succeeded, 3/3 jobs each, 191 tests per host) |
+| Cross-platform builds | VERIFIED PASS (Windows x86_64 locally; Linux x86_64 and macOS arm64 on GitHub-hosted runners, clippy clean, release build succeeds; 192 tests on each after the P39-10 fix) |
+| Continuous integration | VERIFIED PASS (public repo; runs `47738259526`, `47741961529` and `47743754332` on `main` plus `47738259937` on the release tag. Three green at 191 tests per host; run 4 caught a macOS-only fixture race, now fixed. Re-verified after the fix) |
 | Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes named individually; 6 handlers remain stubs, down from 10) |
-| Full workspace quality gates | VERIFIED PASS (191 tests on Windows, Linux and macOS; cargo audit + deny genuinely run on Windows and Linux; fmt/clippy/build) |
+| Full workspace quality gates | VERIFIED PASS (192 tests on Windows and Linux after the fix; cargo audit + deny genuinely run on Windows and Linux; fmt/clippy/build) |
 | Supply chain | PARTIALLY VERIFIED (SBOM signed and reproducible; no SLSA-style build provenance) |
 | Platform compatibility | Windows x86_64, Linux x86_64 and macOS arm64 VERIFIED in CI; ARM64 Linux and Android BLOCKED |
 | Security completeness | NOT CLAIMED (see threat model) |

@@ -285,13 +285,17 @@ mod tests {
     fn workspace(label: &str) -> PathBuf {
         // Tests in this module run in parallel. A PID-only name made them share
         // one fixture directory, so a sibling's cleanup removed the file this
-        // test was about to write (Os error 5 on Windows).
+        // test was about to write (Os error 5 on Windows). A clock reading alone
+        // is no better: macOS coarsens SystemTime to microseconds, so two
+        // threads can read the same value. The counter is what makes it unique.
+        static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let seq = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let nonce = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             .as_nanos();
         let path = std::env::temp_dir().join(format!(
-            "omega-toolkit-{label}-{}-{nonce}",
+            "omega-toolkit-{label}-{}-{seq}-{nonce}",
             std::process::id()
         ));
         std::fs::create_dir_all(&path).expect("create");

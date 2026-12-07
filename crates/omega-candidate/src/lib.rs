@@ -288,12 +288,17 @@ mod tests {
     use super::*;
 
     fn unique_root(label: &str) -> PathBuf {
+        // A counter, not the clock, guarantees uniqueness. macOS coarsens
+        // SystemTime for unprivileged processes to microseconds, so parallel
+        // tests can read the same value and share a directory.
+        static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let seq = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let nonce = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             .as_nanos();
         std::env::temp_dir().join(format!(
-            "omega-candidate-{label}-{}-{nonce}",
+            "omega-candidate-{label}-{}-{seq}-{nonce}",
             std::process::id()
         ))
     }

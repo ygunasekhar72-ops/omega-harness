@@ -574,12 +574,16 @@ mod tests {
     }
 
     fn fixture(label: &str) -> std::path::PathBuf {
+        // Counter first: see omega-recursion's `root()`. A clock reading is not
+        // unique across threads on macOS, where SystemTime is coarsened.
+        static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let seq = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let nonce = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap_or_default()
             .as_nanos();
         let path = std::env::temp_dir().join(format!(
-            "omega-agent-run-{label}-{}-{nonce}",
+            "omega-agent-run-{label}-{}-{seq}-{nonce}",
             std::process::id()
         ));
         std::fs::create_dir_all(&path).expect("create");

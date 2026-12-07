@@ -24,7 +24,30 @@ completed successfully:
 Test counts were extracted from the run logs, not assumed:
 `grep 'test result: ok. N passed'` summed over all 83 test binaries per job
 yields 191 on each host — identical to the maintainer's laptop. The same holds
-on all three runs.
+on all three runs. (The suite is now 192: run 4 exposed a macOS-only fixture
+race, and the regression guard for it is test 192. See
+`docs/phase-reports/PHASE-39.md` §6.5.)
+
+## Three green runs were not proof of stability
+
+Run 4 ([`47743754332`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47743754332))
+failed on `macos-arm64` in 2m7s — on a documentation-only commit whose code was
+byte-identical to the previous green run.
+
+Two tests in `omega-recursion` panicked on file operations. Their fixture helper
+derived the directory from `process::id()` plus a `SystemTime` reading, and took
+no label at all, so all tests in the module shared one name pattern. macOS
+coarsens that clock to microseconds for unprivileged processes, so two threads
+could read the same value, share a directory, and delete each other's files.
+
+The fix is a process-wide atomic counter, so uniqueness no longer depends on
+clock resolution. The other four helpers with the same shape were fixed too.
+A test now asks for 1024 paths from 16 threads and asserts all are distinct;
+against the old helper it fails 5/5, against the fixed one it passes 10/10 on
+Windows and 8/8 on Linux.
+
+The lesson is recorded because it generalises: a race is sampled, not
+guaranteed, and three passing runs is three samples.
 
 ## What the runners proved that the laptop could not
 

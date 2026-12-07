@@ -1,7 +1,8 @@
 # Phase 39 report — CI workflow, and the cross-platform defects it found
 
 Date: 2026-12-07. Status: workflow written, reproduced by hand on Linux, then
-executed by GitHub Actions on Windows, Linux and macOS — all three green.
+executed by GitHub Actions on Windows, Linux and macOS. Three consecutive runs
+were green; the fourth exposed a macOS-only test race, which is fixed below.
 
 ## 1. Objective
 
@@ -278,6 +279,69 @@ The reason is printed. A reader can see it was skipped and why.
 
 Parsed, not eyeballed; job/step/trigger structure asserted by script as shown in
 §5.
+
+### 6.5 Run 4 failed on macOS: a real test race, found only by repetition
+
+Three green runs is not "stable" — it is three samples. The fourth run
+([`47743754332`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47743754332)),
+on a **documentation-only commit whose code was byte-identical**, failed:
+
+```
+X macos-arm64 in 2m7s
+  ✓ fmt  ✓ check  X test   - clippy  - build  - Tool audit
+  Process completed with exit code 101
+```
+
+```
+thread 'tests::propose_probe_compose_selects_only_improvements'
+  panicked at crates/omega-recursion/src/lib.rs:782:34
+thread 'tests::bounded_cycle_adopts_only_the_helpful_patch'
+  panicked at crates/omega-recursion/src/lib.rs:827:18
+```
+
+Both panics were file operations (`fs::remove_dir_all`, `fs::read_to_string`),
+not assertions. The fixture helper was:
+
+```rust
+fn root() -> PathBuf {
+    let nonce = SystemTime::now().duration_since(UNIX_EPOCH)
+        .unwrap_or_default().as_nanos();
+    std::env::temp_dir().join(format!("omega-recursion-{}-{nonce}", std::process::id()))
+}
+```
+
+**The helper took no label at all**, so every test in the module generated the
+same name pattern, and uniqueness rested entirely on the clock. macOS coarsens
+`SystemTime` for unprivileged processes to microsecond resolution, so two test
+threads starting in the same window read the same value, shared one directory,
+and one test's `remove_dir_all` deleted the other's files mid-read.
+
+That is why it passed on Windows and Linux (windows-x86_64 and linux-x86_64 were
+green in the same run) and on macOS for three runs: it is a genuine race, and
+races are sampled, not guaranteed.
+
+Fixed by taking a label and adding a process-wide atomic counter, so uniqueness
+no longer depends on clock resolution:
+
+```rust
+static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+let seq = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+```
+
+The same latent pattern existed in four more helpers — `omega-candidate`
+(`unique_root`), `omega-agent` (`fixture`, `tools::temp_dir`), `omega-toolkit`
+(`workspace`) and `omega-skills` (`dir`) — all `pid` + clock with no counter.
+They were fixed identically rather than left to flake later.
+
+**A new test guards it.** `fixture_roots_are_distinct_across_threads` asks for
+1024 paths from 16 threads and asserts all are distinct. Its value was verified
+by reverting the helper: against the old code it fails 5/5 with
+`fixture roots collided: 1024 paths produced 1019 distinct names`; against the
+fixed code it passes 10/10 on Windows and 8/8 on Linux.
+
+This is the second time a platform-specific defect was found by a second
+platform, and the first time one was found only because a run was repeated.
+Three green runs had been treated as evidence of stability; they were not.
 
 ## 7. What this does and does not prove
 

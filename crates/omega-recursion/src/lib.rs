@@ -701,12 +701,31 @@ mod tests {
         }
     }
 
-    fn root() -> PathBuf {
+    /// A directory unique to this test, guaranteed distinct even when two
+    /// threads ask within the same clock tick.
+    ///
+    /// The older version used `process::id()` plus `SystemTime::now()` in
+    /// nanoseconds. On macOS that clock is fine-grained but *coarsened* for
+    /// unprivileged processes (microsecond resolution), so two tests starting in
+    /// the same window produced the same path, shared one directory, and one
+    /// test's `remove_dir_all` deleted it while the other was still reading.
+    /// That is what made this module flaky on `macos-arm64` in CI run
+    /// 47743754332 while passing on Windows and Linux.
+    ///
+    /// The counter is what actually guarantees uniqueness; the clock and pid are
+    /// kept only so parallel runs of separate `cargo test` processes do not
+    /// collide.
+    fn root(label: &str) -> PathBuf {
+        static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let seq = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let nonce = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .unwrap_or_default()
             .as_nanos();
-        std::env::temp_dir().join(format!("omega-recursion-{}-{nonce}", std::process::id()))
+        std::env::temp_dir().join(format!(
+            "omega-recursion-{label}-{}-{seq}-{nonce}",
+            std::process::id()
+        ))
     }
 
     #[test]
@@ -734,7 +753,7 @@ mod tests {
 
     #[test]
     fn propose_probe_compose_selects_only_improvements() {
-        let root = root();
+        let root = root("propose-probe");
         fs::create_dir_all(root.join("harness")).expect("dir");
         fs::write(root.join("harness/tools.md"), "no guidance").expect("write");
         let snapshot = HarnessSnapshot::from_root(&root).expect("snapshot");
@@ -784,7 +803,7 @@ mod tests {
 
     #[test]
     fn bounded_cycle_adopts_only_the_helpful_patch() {
-        let root = root();
+        let root = root("bounded-cycle");
         fs::create_dir_all(root.join("harness")).expect("dir");
         fs::write(root.join("harness/tools.md"), "no guidance").expect("write");
         fs::write(
@@ -830,9 +849,41 @@ mod tests {
         fs::remove_dir_all(root).expect("cleanup");
     }
 
+    /// The fixture helper must hand out a distinct path on every call, even when
+    /// several threads call it at once.
+    ///
+    /// This is the regression guard for the macOS CI flake in run 47743754332:
+    /// two tests derived the same directory from `process::id()` plus a clock
+    /// reading that macOS coarsens, so one cleaned up the other's files. A
+    /// counter is what makes uniqueness independent of clock resolution.
+    #[test]
+    fn fixture_roots_are_distinct_across_threads() {
+        let handles: Vec<_> = (0..16)
+            .map(|_| {
+                std::thread::spawn(|| {
+                    (0..64)
+                        .map(|_| root("race").to_string_lossy().into_owned())
+                        .collect::<Vec<_>>()
+                })
+            })
+            .collect();
+        let mut all = Vec::new();
+        for handle in handles {
+            all.extend(handle.join().expect("thread"));
+        }
+        let unique: std::collections::HashSet<_> = all.iter().collect();
+        assert_eq!(
+            unique.len(),
+            all.len(),
+            "fixture roots collided: {} paths produced {} distinct names",
+            all.len(),
+            unique.len()
+        );
+    }
+
     #[test]
     fn improvement_library_persists_lessons() {
-        let root = root();
+        let root = root("library");
         fs::create_dir_all(&root).expect("dir");
         let path = root.join("library.json");
         let mut library = ImprovementLibrary::load(&path).expect("load");
