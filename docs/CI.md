@@ -17,6 +17,7 @@ completed successfully:
 | [`47743754332`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47743754332) | push to `main` (docs-only) | **failed** on `macos-arm64` — fixture race, see §6.5 |
 | [`47749206002`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47749206002) | push to `main` (race fix) | success, all 3 jobs, 192 tests |
 | [`47751636429`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47751636429) | push to `main` (docs) | success, all 3 jobs, 192 tests |
+| [`47781337267`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47781337267) | push to `main` (self-review fix) | success, all 3 jobs, 193 tests |
 
 | Job | Duration (tag run) | Tests |
 |---|---|---|

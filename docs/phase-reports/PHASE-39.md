@@ -360,6 +360,22 @@ Fixed with the same label + counter, and given its own guard. The guard fails
 5/5 against the old code (1019, 1022, 1023, 1020, 1018 distinct out of 1024)
 and passes 10/10 against the fixed one. Suite goes 192 -> 193.
 
+That fix was then confirmed in CI rather than only locally. Run
+[`47781337267`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47781337267):
+
+```
+✓ macos-arm64    6m20s   193 passed
+✓ linux-x86_64   7m7s    193 passed
+✓ windows-x86_64 11m51s  193 passed
+```
+
+and on both macOS and Linux the log shows the new guard twice — once for
+`omega-recursion`, once for `omega-evaluation`:
+
+```
+test tests::fixture_roots_are_distinct_across_threads ... ok
+```
+
 Two things this review established that the docs had overclaimed:
 
 1. **The sweep was remembered, not enumerated.** Five helpers were fixed
