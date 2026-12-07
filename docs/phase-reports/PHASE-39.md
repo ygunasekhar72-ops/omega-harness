@@ -339,6 +339,49 @@ by reverting the helper: against the old code it fails 5/5 with
 `fixture roots collided: 1024 paths produced 1019 distinct names`; against the
 fixed code it passes 10/10 on Windows and 8/8 on Linux.
 
+### 6.7 Self-review found the fix was incomplete
+
+The paragraph above originally claimed the pattern had been swept. It had not.
+Reviewing the commit against every `temp_dir()` call site turned up one helper
+that was still clock-only **and still colliding**:
+
+```
+crates/omega-evaluation/src/lib.rs:119   fn unique_root()          (no label)
+```
+
+It took no label argument at all — exactly the shape that made
+`omega-recursion::root` flake. It has two live callers, `run_suite` and
+`failure_is_detected_when_expectation_is_wrong`, and `cargo test` runs them
+concurrently. Measured directly: **1024 paths from 16 threads produced 1017
+distinct names.** It had not failed yet for the same reason the original one
+had not failed in three runs: a race is sampled.
+
+Fixed with the same label + counter, and given its own guard. The guard fails
+5/5 against the old code (1019, 1022, 1023, 1020, 1018 distinct out of 1024)
+and passes 10/10 against the fixed one. Suite goes 192 -> 193.
+
+Two things this review established that the docs had overclaimed:
+
+1. **The sweep was remembered, not enumerated.** Five helpers were fixed
+   because they were noticed; the sixth was found by scanning. The claim "the
+   same latent pattern existed in four more helpers" was true but incomplete,
+   and the difference between the two is the whole defect.
+2. **Thirteen other `temp_dir()` sites were checked and are not at risk** — six
+   are labelled helpers whose labels are distinct per test
+   (`omega-update`, `omega-repository`, `omega-integration`, `omega-dev`), four
+   are CLI commands that run once per process, and three pass `temp_dir()`
+   itself as a workspace with no name derived from a clock. That distinction is
+   now written down so the next sweep does not have to re-derive it.
+
+One production-shaped issue the review also surfaced, recorded rather than
+silently fixed: `omega-cli`'s `candidate-stage` uses
+`temp_dir()/omega-candidates-<pid>`, a fixed per-process path that
+`CandidateManager::new` only creates, never clears. Two concurrent
+`candidate-stage` runs in the same process share a root. It cannot collide in
+practice — each `stage` allocates a fresh `CandidateId` subdirectory — but the
+root is not private. Left unchanged pending a decision on whether staged
+candidate workspaces should be discardable scratch or durable state.
+
 This is the second time a platform-specific defect was found by a second
 platform, and the first time one was found only because a run was repeated.
 Three green runs had been treated as evidence of stability; they were not.

@@ -16,6 +16,7 @@ completed successfully:
 | [`47741961529`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47741961529) | push to `main` (docs-only) | success, all 3 jobs, 191 tests |
 | [`47743754332`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47743754332) | push to `main` (docs-only) | **failed** on `macos-arm64` — fixture race, see §6.5 |
 | [`47749206002`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47749206002) | push to `main` (race fix) | success, all 3 jobs, 192 tests |
+| [`47751636429`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47751636429) | push to `main` (docs) | success, all 3 jobs, 192 tests |
 
 | Job | Duration (tag run) | Tests |
 |---|---|---|
@@ -32,9 +33,10 @@ green at 192 as well.
 Test counts were extracted from the run logs, not assumed:
 `grep 'test result: ok. N passed'` summed over all 83 test binaries per job
 yields 191 on each host — identical to the maintainer's laptop. The same holds
-on all three runs. (The suite is now 192: run 4 exposed a macOS-only fixture
-race, and the regression guard for it is test 192. See
-`docs/phase-reports/PHASE-39.md` §6.5.)
+on all three runs. (The suite is now 193: run 4 exposed a macOS-only fixture
+race, the regression guard for it was test 192, and a self-review of that fix
+found one helper still clock-only and still colliding — test 193. See
+`docs/phase-reports/PHASE-39.md` §6.5 and §6.7.)
 
 ## Three green runs were not proof of stability
 
