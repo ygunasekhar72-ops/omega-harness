@@ -22,6 +22,26 @@ completed successfully:
 | [`47790299574`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47790299574) | push to `main` (serde_json 1.0.157) | success, all 3 jobs, 193 tests; audit clean |
 | [`47793471780`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47793471780) | push to `main` (docs) | success, all 3 jobs, 193 tests; audit clean |
 | [`47796500959`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47796500959) | push to `main` (docs) | success, all 3 jobs, 193 tests; audit clean |
+| [`47799310768`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47799310768) | push to `main` (docs) | **failed** on `macos-arm64` — runner not acquired, see below; passed on re-run |
+| [`47821311457`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47821311457) | push to `main` (ARM64 job) | success, **4 jobs**, 193 tests on each |
+
+### A failure that was not a failure: runner acquisition
+
+Run [`47799310768`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47799310768)
+showed `macos-arm64` as failed in 15m1s. The log contained no test output:
+
+```
+This job was not acquired by Runner of type hosted even after multiple attempts
+```
+
+That is GitHub failing to supply a macOS runner, not a defect. Re-running only
+that job (`gh run rerun --job=`) turned it green in 6m12s with the same commit
+and the same tree.
+
+Recorded because it is easy to misread: a red node in the matrix is a claim about
+the code only if the job actually ran. Differentiating "the tests failed" from
+"the job never started" is the first thing to check, and the giveaway here was
+15 minutes of wall time with zero test output.
 
 | Job | Duration (tag run) | Tests |
 |---|---|---|
@@ -92,7 +112,38 @@ describes exactly one revision. Determinism means "same commit, same bytes", not
 |---|---|---|
 | `windows` | `windows-latest` | `scripts/verify.ps1` verbatim, then asserts `cargo-audit`/`cargo-deny` are on `PATH`, then `tool-audit` with a stub ceiling |
 | `linux` | `ubuntu-latest` | fmt, check, test, clippy `-D warnings`, release build, `cargo audit`, `cargo deny`, `tool-audit`, SBOM reproducibility |
+| `linux-arm64` | `ubuntu-24.04-arm` | fmt, check, test, clippy `-D warnings`, release build, `tool-audit` |
 | `macos` | `macos-latest` | fmt, check, test, clippy `-D warnings`, release build, `tool-audit` |
+
+### ARM64 Linux is verified on real hardware
+
+`linux-arm64` runs on a native arm64 hosted runner, not under emulation and not
+cross-compiled. It asserts its own architecture before doing anything:
+
+```
+$ uname -m
+aarch64
+$ test "$(uname -m)" = "aarch64" || { echo "expected aarch64, got $(uname -m)"; exit 1; }
+```
+
+The assertion exists because a mislabelled or silently-substituted x86_64 runner
+would otherwise produce a green "arm64" job that never ran on arm64. If the
+runner is wrong, the job fails loudly instead.
+
+First run, [`47821311457`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47821311457):
+
+```
+✓ windows-x86_64 8m48s
+✓ linux-arm64    2m21s    193 passed
+✓ linux-x86_64   6m7s     193 passed
+✓ macos-arm64    5m45s    193 passed
+```
+
+The toolchain resolved as `1.100.1-aarch64-unknown-linux-gnu` and `tool-audit`
+printed `total=468 ... synthetic_outcomes=6 substantive_outcomes=313` on arm64,
+identical to x86_64. Cross-compiling from Windows was the wrong approach: it
+needed an `aarch64-linux-gnu` toolchain that is not installed, and it would have
+proved compilation rather than behaviour.
 
 The pipeline deliberately does **not** reimplement the gate on Windows. It calls
 `verify.ps1`, so CI and the laptop cannot drift apart. Linux and macOS spell the
@@ -205,8 +256,10 @@ it, Windows checkout rewrites shell scripts to CRLF and bash fails with
   repository.
 - No signing job. `scripts/maintainer_signing.ps1` needs the DPAPI-protected
   private key, which cannot be unsealed on a runner and must not be.
-- No ARM64 Linux job. `ubuntu-latest` is x86_64; ARM64 needs a cross toolchain or
-  a native runner, neither of which has been tested.
+- No ARM64 Linux job ~~`ubuntu-latest` is x86_64; ARM64 needs a cross toolchain or
+  a native runner, neither of which has been tested.~~ **Now covered.** See
+  "ARM64 Linux is verified on real hardware" above; the job runs on
+  `ubuntu-24.04-arm` and has been green.
 - No release publishing. Nothing is uploaded anywhere. The tag build compiles
   and tests; it does not attach binaries to a GitHub Release.
 

@@ -794,12 +794,12 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Authorization/governance/release | VERIFIED PASS at API layer with persistent ledgers; no adversarial supervisor process |
 | Harness recursion | VERIFIED PASS (HarnessÂ² pattern; live probe rejected a worsening patch) |
 | Subagents | VERIFIED PASS (bounded live parallel execution) |
-| Cross-platform builds | VERIFIED PASS (Windows x86_64 locally; Linux x86_64 and macOS arm64 on GitHub-hosted runners, clippy clean, release build succeeds; 193 tests on each after the P39-10 fixes, confirmed in run `47781337267`) |
+| Cross-platform builds | VERIFIED PASS (Windows x86_64, Linux x86_64, **Linux aarch64** and macOS arm64 on GitHub-hosted runners, clippy clean, release build succeeds; 193 tests on each. ARM64 is a native `ubuntu-24.04-arm` runner that asserts `uname -m` = `aarch64` before running, confirmed in run `47821311457`) |
 | Continuous integration | VERIFIED PASS (public repo. Runs `47738259526`, `47741961529`, `47743754332`, `47749206002`, `47751636429` and `47781337267` on `main` plus `47738259937` on the tag. Run 4 caught a macOS-only fixture race; run 5 fixed it at 192 tests; run 7 confirmed the self-review fix at 193 tests on all three hosts, with both guards passing) |
 | Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes named individually; 6 handlers remain stubs, down from 10) |
 | Full workspace quality gates | VERIFIED PASS (192 tests on Windows, Linux and macOS; cargo audit + deny genuinely run on Windows and Linux; fmt/clippy/build) |
 | Supply chain | PARTIALLY VERIFIED (SBOM signed and reproducible; no SLSA-style build provenance) |
-| Platform compatibility | Windows x86_64, Linux x86_64 and macOS arm64 VERIFIED in CI; ARM64 Linux and Android BLOCKED |
+| Platform compatibility | Windows x86_64, Linux x86_64, Linux aarch64 and macOS arm64 VERIFIED in CI (run `47821311457`, four jobs, 193 tests each); Android BLOCKED |
 | Security completeness | NOT CLAIMED (see threat model) |
 | Release packaging | VERIFIED PASS for Developer Preview (fresh manifest, artifact hashes, maintainer signature) |
 | Desktop app | VERIFIED PASS (native `OMEGA.exe`, per-user install, supervises its own service) |

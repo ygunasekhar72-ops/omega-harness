@@ -437,12 +437,14 @@ helper (5/5), so it is not a probabilistic assertion.
 runners, 191 tests each, with clippy `-D warnings` clean and the release binary
 building on all three. `cargo audit` and `cargo deny` genuinely ran on Windows
 and Linux. The SBOM is byte-identical across two runs on a clean Linux host. A
-real Docker health check executed on all three.
+real Docker health check executed on all three. (Counts rose to 193 later; see
+§6.7 and §9.)
 
-**Not proved:** ARM64 Linux (no job exists), Android packaging on a runner (needs
-the keystore), and anything about release publishing — the tag build compiles and
-tests but uploads nothing. The macOS job proves the code builds and tests on
-arm64; it does not produce a distributable macOS artifact.
+**Not proved:** Android packaging on a runner (needs the keystore), and anything
+about release publishing — the tag build compiles and tests but uploads nothing.
+The macOS job proves the code builds and tests on arm64; it does not produce a
+distributable macOS artifact. (ARM64 **Linux** was still unproved at this point
+and is no longer; see §9.)
 
 The first remote run found no new defects, which is itself evidence: the four
 defects found by hand on WSL were the real cross-platform problems, and the fixes
@@ -451,10 +453,52 @@ were sufficient.
 ## 8. Still open
 
 - SLSA-style build provenance.
-- ARM64 Linux builds; no job exists.
-- macOS/Android distributable artifacts from CI.
+- macOS/Android distributable artifacts from CI. (ARM64 Linux builds are now
+  verified on a native runner — see §9 — but nothing is uploaded anywhere.)
 - OS-enforced supervisor isolation; the boundary is still in-process.
 - Independent security review.
 - 6 catalogue handlers are stubs: `structural_edit`, `semantic_rename`,
   `code_actions`, `repository_clone`, `pull_request_manager`, `issue_manager`.
 - Publishing the signing fingerprints out of band remains a user action.
+
+## 9. ARM64 Linux: from unverified to verified
+
+Every earlier version of this section listed ARM64 Linux as a blocker. It was
+blocked on the belief that verifying arm64 required cross-compiling from
+Windows, which needs an `aarch64-linux-gnu` toolchain that is not installed.
+
+That was the wrong problem. GitHub offers `ubuntu-24.04-arm` as a hosted runner
+for public repositories at no cost, so arm64 can be tested *natively* instead of
+cross-compiled. Cross-compiling would have proved the code compiles for arm64,
+not that it passes there — a weaker claim that costs more to obtain.
+
+The `linux-arm64` job runs fmt, check, test, clippy `-D warnings`, release build
+and `tool-audit` on the native runner. It asserts its own architecture first:
+
+```
+$ uname -m
+aarch64
+```
+
+If a mislabelled or substituted x86_64 runner were handed to the job, that
+assertion fails rather than producing a green "arm64" result that never touched
+arm64.
+
+Run [`47821311457`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47821311457),
+the first with four jobs:
+
+```
+✓ windows-x86_64 8m48s
+✓ linux-arm64    2m21s   193 passed
+✓ linux-x86_64   6m7s    193 passed
+✓ macos-arm64    5m45s   193 passed
+```
+
+The toolchain resolved as `1.100.1-aarch64-unknown-linux-gnu`, and `tool-audit`
+on arm64 printed `total=468 ... synthetic_outcomes=6 substantive_outcomes=313`,
+identical to x86_64.
+
+The same run also produced a failure worth recording: `macos-arm64` was marked
+red after 15m1s with zero test output, because GitHub could not acquire a hosted
+runner. Re-running that one job turned it green in 6m12s on the same commit. A
+red node is a claim about the code only if the job actually ran.

@@ -96,8 +96,11 @@ and partial-install recovery are not implemented.
 
 - No published fingerprint and no SLSA-style build provenance. The SBOM is
   signed and reproducible; the build itself is not attested.
-- No ARM64 Linux artifacts. CI runs `macos-arm64` and `linux-x86_64`; there is no
-  ARM64 Linux job, and the tag build uploads nothing.
+- No ARM64 Linux artifacts. CI now *verifies* ARM64 Linux on a native
+  `ubuntu-24.04-arm` runner (`linux-arm64` job, 193 tests, green in run
+  `47821311457`), but the tag build still uploads nothing, so no ARM64 binary is
+  distributed. The gap has moved from "unverified platform" to "no published
+  artifact".
 - No OS-enforced supervisor isolation; security completeness is not claimed.
 - 6 catalogue handlers are stubs and are named by `omega tool-audit
   --list-remaining`; 113 more require external integrations.
