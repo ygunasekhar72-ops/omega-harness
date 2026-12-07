@@ -460,6 +460,11 @@ were sufficient.
 - 6 catalogue handlers are stubs: `structural_edit`, `semantic_rename`,
   `code_actions`, `repository_clone`, `pull_request_manager`, `issue_manager`.
 - Publishing the signing fingerprints out of band remains a user action.
+- The four search handlers still make live network calls when egress permits
+  it, so a full audit is reproducible only while the network is reachable or
+  denied. They are now policy-gated and their failures are no longer miscounted,
+  but the audit still depends on the network for 4 of 468 tools. A fully offline
+  audit needs a deterministic fixture for those handlers; not done here.
 
 ## 9. ARM64 Linux: from unverified to verified
 
@@ -502,3 +507,65 @@ The same run also produced a failure worth recording: `macos-arm64` was marked
 red after 15m1s with zero test output, because GitHub could not acquire a hosted
 runner. Re-running that one job turned it green in 6m12s on the same commit. A
 red node is a claim about the code only if the job actually ran.
+
+## 10. The audit disagreed with itself
+
+Section 9 recorded run `47821311457` as four green jobs at 193 tests each. All
+four were green, and the test counts did match. The audit numbers did not.
+
+```
+windows-x86_64  typed_outcomes=319  invalid_arguments=0
+linux-arm64     typed_outcomes=319  invalid_arguments=0
+macos-arm64     typed_outcomes=319  invalid_arguments=0
+linux-x86_64    typed_outcomes=318  invalid_arguments=1
+```
+
+Same commit. Four nodes, two answers. Nothing in the workflow compared them, so
+the disagreement passed the gate.
+
+The odd tool out was `research_paper_search`. Run `47821311457` logged
+`invalid research_paper_search: toolkit.http_failed`, and because the audit
+bucket for "an error that was not `external_dependency_required`" was called
+`invalid_arguments`, a transient DNS or connection failure was reported as an
+argument defect. The name of the bucket was the defect: it asserted a cause
+the audit had not established.
+
+Chasing why that handler was making a request at all found the more serious
+problem. `github_search`, `package_search`, `research_paper_search` and
+`web_search` build their URL from the query argument rather than from a `url`
+argument, so they never passed through `url()`, which is where the egress policy
+was applied. `fetch` itself called no policy check. `OMEGA_NETWORK_DENY` had no
+effect on any of those four handlers, and the audit dutifully exercised them
+against the real internet on every CI run.
+
+Both are fixed at the level that makes them not recur rather than at the
+individual handler:
+
+- `fetch` calls `policy.check` before building a client, so *any* future
+  URL-building handler inherits the check instead of having to remember it.
+- Errors carry a category and retryability already; `is_transport_failure` uses
+  them, so a provider or resource failure is `transport_failures` while a
+  policy denial and an argument error stay `invalid_arguments`.
+- The audit asserts `typed + external + invalid + transport + unauthorized`
+  equals the catalogue size and exits non-zero otherwise. An audit whose parts
+  do not sum to its whole cannot be evidence: one lost entry is
+  indistinguishable from one changed codebase.
+
+Three guards now protect this, each proved against the pre-fix code:
+
+| guard | fails against the bug because |
+|---|---|
+| `search_handlers_honour_the_deny_list` | calls the real `fetch_with_policy`; against the pre-fix code it received `HTTP 200` from `api.crossref.org` after a 10 s timeout |
+| `transport_failures_are_not_counted_as_argument_errors` | against a classifier that returns `false`, it fails on `is_transport_failure(&flaky)` |
+| bucket-sum invariant | an injected off-by-one printed `[audit.buckets_do_not_sum] ... 469 but ... 468 tools`, exit 1 |
+
+The first guard is asserted on the fetch path, not on `EgressPolicy::check`
+directly, for the same reason as the fixture guards: calling `check` in the test
+passes whether or not `fetch` remembers to call it, which is precisely the
+regression being guarded.
+
+A methodological note, because it cost time. Restoring the file with
+`shutil.move` preserved the backup's older mtime, so cargo reused the cached
+build of the *broken* source and the guard appeared to fail after being fixed.
+The test was honest both times; the binary under test was stale. Touching the
+file's mtime and rebuilding resolved it.

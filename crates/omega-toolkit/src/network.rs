@@ -173,6 +173,21 @@ fn url(request: &ToolRequest) -> Result<String> {
 }
 
 fn fetch(target: &str) -> Result<(String, String)> {
+    fetch_with_policy(target, &EgressPolicy::from_env())
+}
+
+/// The same fetch, with the policy supplied rather than read from the
+/// environment. `fetch` is the production entry point; this split exists so a
+/// test can prove the check runs, without mutating process environment.
+fn fetch_with_policy(target: &str, policy: &EgressPolicy) -> Result<(String, String)> {
+    // Every outbound request must pass the same policy check, whatever built
+    // the URL. `url()` already checks caller-supplied URLs, but the search
+    // handlers synthesise their own targets from a query string and previously
+    // reached the network without any policy evaluation at all: `OMEGA_NETWORK_DENY`
+    // had no effect on `github_search`, `package_search`, `research_paper_search`
+    // or `web_search`. Checking here is the single choke point that cannot be
+    // bypassed by adding another URL-building handler later.
+    policy.check(target)?;
     let client = reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(10))
         .redirect(reqwest::redirect::Policy::none())
@@ -345,6 +360,33 @@ mod tests {
                 .code(),
             "network.egress_denied"
         );
+    }
+
+    #[test]
+    fn search_handlers_honour_the_deny_list() {
+        // These handlers synthesise their own URL from a query string, so they
+        // never passed through `url()` and reached the network with no policy
+        // evaluation at all. `fetch_with_policy` now checks before connecting.
+        //
+        // The assertion is on `fetch_with_policy`, not on `EgressPolicy::check`
+        // directly: calling `check` in the test would pass even if `fetch` had
+        // forgotten to call it, which is exactly the regression being guarded.
+        let policy = EgressPolicy {
+            deny: vec!["api.crossref.org".to_owned()],
+            ..Default::default()
+        };
+        assert_eq!(
+            fetch_with_policy("https://api.crossref.org/works?query.title=x", &policy)
+                .expect_err("denied before any socket is opened")
+                .code(),
+            "network.egress_denied"
+        );
+        // A denial must be a policy error, not a transport failure: the audit
+        // treats the two differently and a denial is a real finding.
+        let err = fetch_with_policy("https://api.crossref.org/works?query.title=x", &policy)
+            .expect_err("denied");
+        assert_eq!(err.category(), ErrorCategory::Authorization);
+        assert_eq!(err.retryable(), Retryability::Never);
     }
 
     #[test]

@@ -532,7 +532,7 @@ Evidence: `docs/phase-reports/PHASE-20.md`, `docs/ADAPTERS.md`.
 |---|---|---|---|
 | P20-01 | 22 adapter tools wired | VERIFIED PASS | `omega-adapters` tests + CLI |
 | P20-02 | Docker CLI via authorization | VERIFIED PASS | real command, exit status and stderr captured |
-| P20-03 | invalid_arguments zero | VERIFIED PASS | `tool-audit` output |
+| P20-03 | invalid_arguments zero | VERIFIED PASS (offline handlers) | `tool-audit` output. **Caveat added in P39-12:** the audit dispatches network search handlers live, so a transport failure used to land here; it is now counted separately as `transport_failures` |
 | P20-04 | Docker daemon available | BLOCKED | user must start Docker Desktop daemon |
 | P20-05 | Native debuggers/devices/hosted APIs | BLOCKED | user-provided adapters/credentials |
 | P20-06 | All gates | VERIFIED PASS | verify.ps1 exit 0 |
@@ -546,7 +546,7 @@ Evidence: `docs/phase-reports/PHASE-21.md`.
 | ID | Requirement | Status | Evidence |
 |---|---|---|---|
 | P21-01 | All 468 tools produce typed outcomes | VERIFIED PASS | PHASE-27: tool-audit distinguishes synthetic and substantive outcomes |
-| P21-02 | No invalid audit arguments | VERIFIED PASS | invalid_arguments=0 |
+| P21-02 | No invalid audit arguments | VERIFIED PASS | `invalid_arguments=0`. See P39-12: this is now asserted in CI and separated from transient network failures, which previously inflated this counter |
 | P21-03 | Database/code/hardware/network/agent/MCP paths | PARTIALLY VERIFIED | some handlers are explicit placeholders; see PHASE-27 audit |
 | P21-04 | Git/Cargo commands behind confirmation | VERIFIED PASS | adapter dispatch |
 | P21-05 | All quality gates | VERIFIED PASS | verify.ps1 exit 0, 144 tests |
@@ -784,6 +784,8 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | P39-08 | SBOM determinism checked in CI | VERIFIED PASS | linux job runs the generator twice with one `SOURCE_DATE_EPOCH` and compares digests; runner shows identical pairs on two separate commits (`0f0f9d01…61af5`, `e369f2cd…347f`), 286 components each time. Digest differs between commits by design, because the SBOM is bound to `SBOM_SOURCE_COMMIT` |
 | P39-09 | Loopback protocol test is not a race | VERIFIED PASS | retries connect to a 5s deadline instead of connecting once; `ConnectionRefused` on Linux fixed, 4/4 pass |
 | P39-10 | Test fixtures cannot collide under parallel execution | VERIFIED PASS | fixture roots are `pid` + label + atomic counter, not clock-derived. `omega-recursion` and `omega-evaluation` each carry a `fixture_roots_are_distinct_across_threads` guard asking 1024 paths from 16 threads; both fail 5/5 against the old clock-only helpers (`1019` and `1017` distinct names respectively) and pass 10/10 against the fixed ones. `omega-recursion`'s guard confirmed on `macos-arm64` in run `47749206002`. A self-review found `omega-evaluation::unique_root` still clock-only after the first fix — see PHASE-39 §6.7 |
+| P39-11 | Search handlers honour the egress deny list | VERIFIED PASS | `fetch` never called `check_egress`, so `github_search`, `package_search`, `research_paper_search` and `web_search` synthesised their own URL and reached the network with no policy evaluation at all: `OMEGA_NETWORK_DENY` had no effect on them. `fetch_with_policy` now checks at the single choke point. `search_handlers_honour_the_deny_list` asserts on the real fetch path (not on `EgressPolicy::check` directly, which would pass even if `fetch` forgot the check); it fails against the pre-fix code with a genuine HTTP 200 from `api.crossref.org` after 10s, and passes with the fix |
+| P39-12 | `tool-audit` is reproducible and its buckets sum to the catalogue | VERIFIED PASS | Run `47821311457` printed `typed_outcomes=319 invalid_arguments=0` on Windows, macOS and arm64 but `318`/`1` on `linux-x86_64`, same commit: one crossref request failed and every non-`external_dependency_required` error was counted as `invalid_arguments`. A transient provider failure is now `transport_failures` and listed by `--list-remaining`. The audit asserts `typed+external+invalid+transport+unauthorized == catalogue size` and exits non-zero otherwise (proved: an injected off-by-one prints `[audit.buckets_do_not_sum] ... 469 but ... 468 tools`, exit 1). CI runs the audit twice and fails if the `total=` lines differ |
 
 ## Current overall status (consumes all phases)
 
@@ -794,10 +796,10 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Authorization/governance/release | VERIFIED PASS at API layer with persistent ledgers; no adversarial supervisor process |
 | Harness recursion | VERIFIED PASS (HarnessÂ² pattern; live probe rejected a worsening patch) |
 | Subagents | VERIFIED PASS (bounded live parallel execution) |
-| Cross-platform builds | VERIFIED PASS (Windows x86_64, Linux x86_64, **Linux aarch64** and macOS arm64 on GitHub-hosted runners, clippy clean, release build succeeds; 193 tests on each. ARM64 is a native `ubuntu-24.04-arm` runner that asserts `uname -m` = `aarch64` before running, confirmed in run `47821311457`) |
+| Cross-platform builds | VERIFIED PASS (Windows x86_64, Linux x86_64, **Linux aarch64** and macOS arm64 on GitHub-hosted runners, clippy clean, release build succeeds; 195 tests locally. ARM64 is a native `ubuntu-24.04-arm` runner that asserts `uname -m` = `aarch64` before running, confirmed in run `47821311457` at 193 tests, before the P39-11/P39-12 guards were added) |
 | Continuous integration | VERIFIED PASS (public repo. Runs `47738259526`, `47741961529`, `47743754332`, `47749206002`, `47751636429` and `47781337267` on `main` plus `47738259937` on the tag. Run 4 caught a macOS-only fixture race; run 5 fixed it at 192 tests; run 7 confirmed the self-review fix at 193 tests on all three hosts, with both guards passing) |
 | Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes named individually; 6 handlers remain stubs, down from 10) |
-| Full workspace quality gates | VERIFIED PASS (192 tests on Windows, Linux and macOS; cargo audit + deny genuinely run on Windows and Linux; fmt/clippy/build) |
+| Full workspace quality gates | VERIFIED PASS (195 tests locally on Windows; CI ran 193 on all four jobs before the P39-11/P39-12 guards; cargo audit + deny genuinely run on Windows and Linux; fmt/clippy/build) |
 | Supply chain | PARTIALLY VERIFIED (SBOM signed and reproducible; no SLSA-style build provenance) |
 | Platform compatibility | Windows x86_64, Linux x86_64, Linux aarch64 and macOS arm64 VERIFIED in CI (run `47821311457`, four jobs, 193 tests each); Android BLOCKED |
 | Security completeness | NOT CLAIMED (see threat model) |

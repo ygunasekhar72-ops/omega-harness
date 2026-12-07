@@ -923,6 +923,18 @@ fn synthetic_outcome(output: &ToolOutput) -> bool {
         || value.get("result").and_then(Value::as_str) == Some("authorized placeholder")
 }
 
+/// Distinguishes "the tool could not be reached" from "the arguments were
+/// wrong". A DNS failure, a refused connection or a timeout says nothing about
+/// the request shape, but the audit previously attributed all of them to
+/// `invalid_arguments`, which turned ordinary network flakiness into a
+/// reported defect.
+fn is_transport_failure(err: &OmegaError) -> bool {
+    matches!(
+        err.category(),
+        ErrorCategory::Provider | ErrorCategory::Resource
+    ) || err.retryable() == Retryability::Transient
+}
+
 /// Rejects endpoint URLs that could carry or leak a credential.
 fn validate_endpoint(url: &str) -> Result<()> {
     let invalid = |code: &'static str, message: &'static str| {
@@ -1766,9 +1778,11 @@ async fn run(cli: Cli) -> Result<()> {
             let mut synthetic = 0usize;
             let mut external = 0usize;
             let mut invalid = 0usize;
+            let mut transport = 0usize;
             let mut unauthorized = 0usize;
             let mut remaining_ids = Vec::new();
             let mut synthetic_ids: Vec<String> = Vec::new();
+            let mut transport_ids: Vec<String> = Vec::new();
             for entry in executor.catalogue().tools() {
                 // Restore the benign fixture in case a mutating tool ran.
                 std::fs::write(audit_root.join("README.md"), b"omega tool audit fixture")
@@ -1845,6 +1859,17 @@ async fn run(cli: Cli) -> Result<()> {
                         external += 1;
                         remaining_ids.push(entry.id.clone());
                     }
+                    // A handler that reached its dependency and failed there is
+                    // not an argument error. The earlier version counted every
+                    // non-`external_dependency_required` error as
+                    // `invalid_arguments`, so one transient DNS or connection
+                    // failure in `research_paper_search` reported
+                    // `invalid_arguments=1` and silently changed
+                    // `typed_outcomes` between otherwise identical runs.
+                    Err(err) if is_transport_failure(&err) => {
+                        transport += 1;
+                        transport_ids.push(entry.id.clone());
+                    }
                     Err(err) => {
                         invalid += 1;
                         if invalid <= 12 {
@@ -1870,9 +1895,27 @@ async fn run(cli: Cli) -> Result<()> {
                 .iter()
                 .filter(|id| !wired.contains(id.as_str()))
                 .count();
+            // Every tool must land in exactly one bucket. The earlier version
+            // had no such check, so when one handler flipped from `Ok` to a
+            // transient `Err` the totals moved (319 -> 318) and nothing said
+            // so. An audit whose parts do not sum to its whole cannot be used
+            // as evidence, because a lost entry is indistinguishable from a
+            // changing codebase.
+            let total_tools = executor.catalogue().tools().len();
+            let accounted = typed_outcomes + external + invalid + transport + unauthorized;
+            if accounted != total_tools {
+                return Err(OmegaError::new(
+                    "audit.buckets_do_not_sum",
+                    ErrorCategory::Internal,
+                    Retryability::Never,
+                    format!(
+                        "audit buckets sum to {accounted} but the catalogue has {total_tools} tools"
+                    ),
+                ));
+            }
             println!(
-                "total={} typed_outcomes={typed_outcomes} synthetic_outcomes={synthetic} substantive_outcomes={} async_wired={async_wired} adapter_wired={adapter_wired} remaining_external={remaining} external_dependency={external} unauthorized={unauthorized} invalid_arguments={invalid}",
-                executor.catalogue().tools().len(),
+                "total={} typed_outcomes={typed_outcomes} synthetic_outcomes={synthetic} substantive_outcomes={} async_wired={async_wired} adapter_wired={adapter_wired} remaining_external={remaining} external_dependency={external} unauthorized={unauthorized} invalid_arguments={invalid} transport_failures={transport}",
+                total_tools,
                 typed_outcomes.saturating_sub(synthetic),
             );
             if list_remaining {
@@ -1881,6 +1924,12 @@ async fn run(cli: Cli) -> Result<()> {
                     .filter(|id| !wired.contains(id.as_str()))
                 {
                     println!("remaining {id}");
+                }
+                // A transient network failure is reported, not swallowed: it
+                // means this run did not establish an outcome for the tool, so
+                // the run is not evidence about that handler either way.
+                for id in &transport_ids {
+                    println!("transport {id}");
                 }
                 // The count alone is not actionable: a reviewer needs the names
                 // to decide whether a handler is a stub or a deliberate no-op.
@@ -3204,5 +3253,51 @@ mod tests {
     #[test]
     fn unknown_subcommand_is_rejected() {
         assert!(Cli::try_parse_from(["omega", "destroy-everything"]).is_err());
+    }
+
+    #[test]
+    fn transport_failures_are_not_counted_as_argument_errors() {
+        // The audit counted every error that was not
+        // `toolkit.external_dependency_required` as `invalid_arguments`. A
+        // transient DNS or connection failure in a search handler therefore
+        // reported `invalid_arguments=1`, which reads as "a tool was called
+        // wrongly" when nothing about the call was wrong.
+        let flaky = OmegaError::new(
+            "toolkit.http_failed",
+            ErrorCategory::Provider,
+            Retryability::Transient,
+            "authorized HTTP request failed",
+        );
+        assert!(is_transport_failure(&flaky));
+
+        let raced = OmegaError::new(
+            "toolkit.http_too_large",
+            ErrorCategory::Resource,
+            Retryability::Never,
+            "response exceeds the configured byte limit",
+        );
+        assert!(is_transport_failure(&raced));
+
+        let denied = OmegaError::new(
+            "network.egress_denied",
+            ErrorCategory::Authorization,
+            Retryability::Never,
+            "destination is not permitted by the network policy",
+        );
+        assert!(
+            !is_transport_failure(&denied),
+            "a policy denial is a real finding, not flakiness"
+        );
+
+        let wrong_args = OmegaError::new(
+            "toolkit.invalid_arguments",
+            ErrorCategory::Validation,
+            Retryability::Never,
+            "tool arguments are invalid",
+        );
+        assert!(
+            !is_transport_failure(&wrong_args),
+            "an argument error must still count as invalid_arguments"
+        );
     }
 }

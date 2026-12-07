@@ -77,15 +77,36 @@ jobs:
         # A count that can drift upward unnoticed is not an audit. 6 stubs are
         # the recorded, documented set; adding another must update this ceiling
         # deliberately rather than slipping through.
+        #
+        # The audit makes real outbound requests for the search handlers, so it
+        # is only trustworthy if it is stable: two consecutive runs must agree
+        # on every counter. On run 47821311457 the same commit printed
+        # typed_outcomes=319 on three runners and 318 on linux-x86_64 because
+        # one crossref request failed and was counted as an argument error.
         run: |
-          $out = ./target/release/omega-cli.exe tool-audit --list-remaining 2>&1
-          $out | Write-Host
-          $line = $out | Select-String 'synthetic_outcomes=(\d+)'
+          $first = ./target/release/omega-cli.exe tool-audit --list-remaining 2>&1
+          $first | Write-Host
+          $second = ./target/release/omega-cli.exe tool-audit --list-remaining 2>&1
+
+          $line = $first | Select-String 'synthetic_outcomes=(\d+)'
           if (-not $line) { throw "tool-audit did not report synthetic_outcomes" }
           $synthetic = [int]$line.Matches[0].Groups[1].Value
           Write-Host "synthetic_outcomes=$synthetic ceiling=6"
           if ($synthetic -gt 6) {
             throw "synthetic handlers increased to $synthetic (ceiling 6); a handler regressed to a stub"
+          }
+
+          $a = $first | Select-String '^total='
+          $b = $second | Select-String '^total='
+          if (-not $a -or -not $b) { throw "tool-audit did not print a total= line" }
+          if ($a.Line.Trim() -ne $b.Line.Trim()) {
+            throw "tool-audit is not reproducible: run 1 '$($a.Line.Trim())' vs run 2 '$($b.Line.Trim())'"
+          }
+
+          $invalid = if ($a.Line -match 'invalid_arguments=(\d+)') { [int]$Matches[1] } else { -1 }
+          Write-Host "invalid_arguments=$invalid"
+          if ($invalid -ne 0) {
+            throw "tool-audit reported $invalid invalid-argument outcome(s); audit fixture calls are wrong"
           }
 
   linux:

@@ -25,6 +25,62 @@ completed successfully:
 | [`47799310768`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47799310768) | push to `main` (docs) | **failed** on `macos-arm64` — runner not acquired, see below; passed on re-run |
 | [`47821311457`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47821311457) | push to `main` (ARM64 job) | success, **4 jobs**, 193 tests on each |
 
+### The same commit disagreed with itself
+
+Recording the run above was the easy part. Checking it revealed something worse:
+on run `47821311457` the four runners did not print the same audit.
+
+```
+windows-x86_64  total=468 typed_outcomes=319 ... invalid_arguments=0
+linux-arm64     total=468 typed_outcomes=319 ... invalid_arguments=0
+macos-arm64     total=468 typed_outcomes=319 ... invalid_arguments=0
+linux-x86_64    total=468 typed_outcomes=318 ... invalid_arguments=1
+```
+
+All four jobs were green. Nothing failed. The audit had simply reported a
+different answer on one runner, and the gate was written to look only at
+`synthetic_outcomes`, so the disagreement passed through unnoticed.
+
+Two defects sat behind that.
+
+**1. A transient network failure was counted as an argument error.** The
+non-matching tool was `research_paper_search`, which queries
+`api.crossref.org`. That run logged
+`invalid research_paper_search: toolkit.http_failed`. Every error that was not
+`toolkit.external_dependency_required` fell into the `invalid_arguments` bucket,
+so a DNS blip became "a tool was called wrongly" — a claim about the fixture,
+when nothing about the fixture was wrong. Now an error with category
+`Provider`/`Resource` or retryability `Transient` is counted as
+`transport_failures` and named by `--list-remaining`. A policy denial is
+deliberately *not* transport: it is a real finding.
+
+**2. `tool-audit` made live network calls at all.** Four handlers
+(`github_search`, `package_search`, `research_paper_search`, `web_search`)
+synthesise their own URL from a query string. They never went through `url()`,
+which is where output used to be policy-checked, so `fetch` reached the network
+with no `check_egress` call at all: `OMEGA_NETWORK_DENY` had no effect on any
+of them. That is both why the audit was non-deterministic and a policy bypass in
+its own right. `fetch` now checks at the single choke point, so any future
+URL-building handler inherits the check instead of having to remember it.
+
+The audit is now self-validating. It asserts that its buckets sum to the
+catalogue size and exits non-zero if they do not — an audit whose parts do not
+sum to its whole cannot be evidence, because a lost entry looks exactly like a
+changed codebase. The CI step runs it twice and fails if the `total=` lines
+differ.
+
+Both guards were proved load-bearing the way the fixture guards were: against
+the pre-fix code the policy test fails with a real `HTTP 200` from
+`api.crossref.org` after a 10s timeout, the classifier test fails on
+`is_transport_failure(&flaky)`, and an injected off-by-one in the bucket sum
+printed
+
+```
+error: [audit.buckets_do_not_sum] audit buckets sum to 469 but the catalogue has 468 tools
+```
+
+with exit code 1.
+
 ### A failure that was not a failure: runner acquisition
 
 Run [`47799310768`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47799310768)
@@ -112,7 +168,7 @@ describes exactly one revision. Determinism means "same commit, same bytes", not
 |---|---|---|
 | `windows` | `windows-latest` | `scripts/verify.ps1` verbatim, then asserts `cargo-audit`/`cargo-deny` are on `PATH`, then `tool-audit` with a stub ceiling |
 | `linux` | `ubuntu-latest` | fmt, check, test, clippy `-D warnings`, release build, `cargo audit`, `cargo deny`, `tool-audit`, SBOM reproducibility |
-| `linux-arm64` | `ubuntu-24.04-arm` | fmt, check, test, clippy `-D warnings`, release build, `tool-audit` |
+| `linux-arm64` | `ubuntu-24.04-arm` | asserts `uname -m` = `aarch64`, then fmt, check, test, clippy `-D warnings`, release build, `tool-audit` |
 | `macos` | `macos-latest` | fmt, check, test, clippy `-D warnings`, release build, `tool-audit` |
 
 ### ARM64 Linux is verified on real hardware
