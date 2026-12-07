@@ -656,7 +656,7 @@ Evidence: `docs/phase-reports/PHASE-28.md`.
 | P28-06 | Verification evidence records | VERIFIED PASS | incoherent claim rejected |
 | P28-07 | Supervisor API boundary | PARTIALLY VERIFIED | in-process only; no OS isolation |
 | P28-08 | 20-task evaluation suite | VERIFIED PASS | `omega evaluate` 20/20 (fixture proxies) |
-| P28-09 | Supply-chain checks | VERIFIED PASS | `deny.toml`, `cargo audit`, `cargo deny`, `cargo update` |
+| P28-09 | Supply-chain checks | VERIFIED PASS | `deny.toml`, `cargo audit`, `cargo deny`, `cargo update`. Proven live: advisory `RUSTSEC-2026-0649` was published 2026-12-06 and run `47786123681` failed on it the next day; `serde_json` 1.0.154 -> 1.0.157 fixed it in `0541e88` |
 | P28-10 | Quality gates | VERIFIED PASS | 180 tests, fmt/clippy clean |
 
 ## Phase 29 additions (recorded 2026-12-06)

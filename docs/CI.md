@@ -18,6 +18,8 @@ completed successfully:
 | [`47749206002`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47749206002) | push to `main` (race fix) | success, all 3 jobs, 192 tests |
 | [`47751636429`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47751636429) | push to `main` (docs) | success, all 3 jobs, 192 tests |
 | [`47781337267`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47781337267) | push to `main` (self-review fix) | success, all 3 jobs, 193 tests |
+| [`47786123681`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47786123681) | push to `main` (docs) | **failed** on `linux-x86_64` + `windows-x86_64` — new advisory `RUSTSEC-2026-0649`, see below |
+| [`47790299574`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47790299574) | push to `main` (serde_json 1.0.157) | success, all 3 jobs, 193 tests; audit clean |
 
 | Job | Duration (tag run) | Tests |
 |---|---|---|
@@ -112,6 +114,59 @@ silently became "now" would break the comparison instead of going unnoticed.
 **The stub ceiling.** The Windows job fails if `synthetic_outcomes` exceeds 6.
 A handler that regressed to a stub would raise the count and fail the build
 instead of quietly shipping.
+
+## A new advisory turned the gate red overnight
+
+Run [`47786123681`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47786123681)
+failed on `linux-x86_64` and `windows-x86_64` — on a documentation-only commit
+whose code was identical to the green run before it:
+
+```
+error: 1 vulnerability found!
+Crate:    serde_json
+Version:  1.0.154
+Title:    Deserializing RawValue from Map skips JSON validation
+Date:     2026-12-06
+ID:       RUSTSEC-2026-0649
+Solution: Upgrade to >=1.0.157 (patched)
+```
+
+The advisory was published the day before the run. Nothing in the repository
+changed to cause this; the world did. That is the point of running `cargo audit`
+in CI instead of once at release time — a dependency that was safe yesterday is
+not automatically safe today.
+
+Two things this exposed that are worth keeping:
+
+1. **A green node is not a green audit.** `macos-arm64` passed in the same run
+   because the macOS job does not run `cargo audit` or `cargo deny`; those live
+   on linux and windows only. "All three green" would have been reported by a
+   reader who only looked at the summary, while the audit had in fact failed.
+2. **A caret range is enough to make this cheap.** `Cargo.toml` declares
+   `serde_json = "1"`, so the fix was `cargo update -p serde_json`, moving one
+   crate in `Cargo.lock` with no manifest edit and no code change. An `=` pin
+   would have required a manifest change to take a security patch.
+
+Fixed in `0541e88` (`1.0.154` -> `1.0.157`, the newest stable). Local
+verification: `cargo audit` reports 0 vulnerabilities, `cargo deny check` prints
+`advisories ok, bans ok, licenses ok, sources ok`, and `verify.ps1` exits 0 with
+`ALL GATES PASSED`.
+
+Confirmed in the environment where it failed, run
+[`47790299574`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47790299574):
+
+```
+✓ linux-x86_64   7m6s    193 passed
+✓ macos-arm64    2m2s    193 passed
+✓ windows-x86_64 13m42s  193 passed
+```
+
+Both auditor jobs compiled `serde_json v1.0.157` and the advisory count under
+"vulnerability found" is **0** on each. `windows-x86_64` printed
+`SUPPLY_CHAIN CHECKS COMPLETE` and `ALL GATES PASSED`, and the linux SBOM
+reproducibility check passed with identical digests on both generations. The
+advisory database grew from 1618 to 1626 entries between the two runs, so the
+auditor was reading a *newer* database and still found nothing.
 
 ## Pinned versions
 
