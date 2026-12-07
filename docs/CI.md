@@ -24,6 +24,8 @@ completed successfully:
 | [`47796500959`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47796500959) | push to `main` (docs) | success, all 3 jobs, 193 tests; audit clean |
 | [`47799310768`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47799310768) | push to `main` (docs) | **failed** on `macos-arm64` — runner not acquired, see below; passed on re-run |
 | [`47821311457`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47821311457) | push to `main` (ARM64 job) | success, **4 jobs**, 193 tests on each |
+| [`47826460421`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47826460421) | push to `main` (docs) | success, 4 jobs |
+| [`47840103779`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47840103779) | push to `main` (P39-11/P39-12) | success, 4 jobs, **195 tests each**; all four printed byte-identical audit lines — see "The same commit disagreed with itself" |
 
 ### The same commit disagreed with itself
 

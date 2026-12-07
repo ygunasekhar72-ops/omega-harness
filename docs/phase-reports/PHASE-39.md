@@ -569,3 +569,13 @@ A methodological note, because it cost time. Restoring the file with
 build of the *broken* source and the guard appeared to fail after being fixed.
 The test was honest both times; the binary under test was stale. Touching the
 file's mtime and rebuilding resolved it.
+
+Confirmed on CI, run [`47840103779`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47840103779),
+all four jobs green at 195 tests, and every runner printed the same line:
+
+```
+total=468 typed_outcomes=319 synthetic_outcomes=6 substantive_outcomes=313 async_wired=64 adapter_wired=53 remaining_external=0 external_dependency=113 unauthorized=36 invalid_arguments=0 transport_failures=0
+```
+
+The Windows job also logged `synthetic_outcomes=6 ceiling=6` and
+`invalid_arguments=0`, so the new assertions ran rather than being skipped.
