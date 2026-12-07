@@ -343,6 +343,35 @@ This is the second time a platform-specific defect was found by a second
 platform, and the first time one was found only because a run was repeated.
 Three green runs had been treated as evidence of stability; they were not.
 
+### 6.6 The fix, confirmed on the platform that failed
+
+Run [`47749206002`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47749206002)
+re-ran the same gates after the fix:
+
+```
+✓ linux-x86_64   5m21s   192 passed
+✓ macos-arm64    5m26s   192 passed
+✓ windows-x86_64 13m27s  192 passed
+```
+
+On the macOS runner, the three tests that matter:
+
+```
+test tests::fixture_roots_are_distinct_across_threads ... ok
+test tests::bounded_cycle_adopts_only_the_helpful_patch ... ok
+test tests::propose_probe_compose_selects_only_improvements ... ok
+```
+
+The two that panicked in run 4 pass, and the guard that would catch a
+regression passes on the platform where the bug lived. `windows-x86_64` still
+printed `ALL GATES PASSED` with `SUPPLY_CHAIN CHECKS COMPLETE`.
+
+One caveat worth stating plainly: a single green run after a fix is also a
+sample. What makes this stronger than the original three is that the mechanism
+is understood and encoded — the counter removes the dependency on clock
+resolution entirely, and the guard fails deterministically against the old
+helper (5/5), so it is not a probabilistic assertion.
+
 ## 7. What this does and does not prove
 
 **Proved:** the full suite passes on Windows, Linux and macOS on GitHub-hosted

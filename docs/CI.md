@@ -11,15 +11,23 @@ completed successfully:
 
 | Run | Trigger | Result |
 |---|---|---|
-| [`47738259526`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47738259526) | push to `main` | success, all 3 jobs |
-| [`47738259937`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47738259937) | tag `omega-desktop-v0.1.0` | success, all 3 jobs |
-| [`47741961529`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47741961529) | push to `main` (docs-only commit) | success, all 3 jobs |
+| [`47738259526`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47738259526) | push to `main` | success, all 3 jobs, 191 tests |
+| [`47738259937`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47738259937) | tag `omega-desktop-v0.1.0` | success, all 3 jobs, 191 tests |
+| [`47741961529`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47741961529) | push to `main` (docs-only) | success, all 3 jobs, 191 tests |
+| [`47743754332`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47743754332) | push to `main` (docs-only) | **failed** on `macos-arm64` — fixture race, see §6.5 |
+| [`47749206002`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47749206002) | push to `main` (race fix) | success, all 3 jobs, 192 tests |
 
 | Job | Duration (tag run) | Tests |
 |---|---|---|
 | `linux-x86_64` | 6m14s | 191 passed, 0 failed, 0 ignored |
 | `macos-arm64` | 4m51s | 191 passed, 0 failed, 0 ignored |
 | `windows-x86_64` | 14m01s | 191 passed, 0 failed, 0 ignored |
+
+The fixing run `47749206002` is the one that matters for the macOS flake:
+`macos-arm64` passed in 5m26s with 192 tests, including
+`fixture_roots_are_distinct_across_threads ... ok` and both tests that had
+panicked in run 4. `windows-x86_64` (13m27s) and `linux-x86_64` (5m21s) were
+green at 192 as well.
 
 Test counts were extracted from the run logs, not assumed:
 `grep 'test result: ok. N passed'` summed over all 83 test binaries per job
