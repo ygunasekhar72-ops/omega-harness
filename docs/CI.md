@@ -20,6 +20,7 @@ completed successfully:
 | [`47781337267`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47781337267) | push to `main` (self-review fix) | success, all 3 jobs, 193 tests |
 | [`47786123681`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47786123681) | push to `main` (docs) | **failed** on `linux-x86_64` + `windows-x86_64` — new advisory `RUSTSEC-2026-0649`, see below |
 | [`47790299574`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47790299574) | push to `main` (serde_json 1.0.157) | success, all 3 jobs, 193 tests; audit clean |
+| [`47793471780`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47793471780) | push to `main` (docs) | success, all 3 jobs, 193 tests; audit clean |
 
 | Job | Duration (tag run) | Tests |
 |---|---|---|
@@ -167,6 +168,14 @@ Both auditor jobs compiled `serde_json v1.0.157` and the advisory count under
 reproducibility check passed with identical digests on both generations. The
 advisory database grew from 1618 to 1626 entries between the two runs, so the
 auditor was reading a *newer* database and still found nothing.
+
+A second run, [`47793471780`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47793471780),
+repeated the result on a docs-only commit: all three hosts green at 193 tests,
+`ALL GATES PASSED` on windows, `advisories ok, bans ok, licenses ok, sources ok`,
+and the linux SBOM reproducibility check passing with identical digests. So the
+dependency fix holds on a repeat, not just on its first run — which is the same
+lesson as §"Three green runs were not proof of stability", applied in the
+direction that favours the change.
 
 ## Pinned versions
 
