@@ -37,6 +37,7 @@ git push origin omega-desktop-v0.1.0
 |---|---|---|
 | `47738259526` | push to `main` | success — 3/3 jobs |
 | `47738259937` | tag `omega-desktop-v0.1.0` | success — 3/3 jobs |
+| `47741961529` | push to `main` (docs-only) | success — 3/3 jobs |
 
 | Job | Duration (tag run) | Tests |
 |---|---|---|
@@ -46,7 +47,8 @@ git push origin omega-desktop-v0.1.0
 
 Test counts were parsed out of the logs (`test result: ok. N passed`, summed over
 83 test binaries per job), not assumed. All three hosts agree with the laptop at
-191.
+191, and the third run reproduced the same counts, so the result is stable rather
+than a one-off.
 
 Two things the runners proved that the laptop could not:
 

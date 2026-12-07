@@ -13,6 +13,7 @@ completed successfully:
 |---|---|---|
 | [`47738259526`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47738259526) | push to `main` | success, all 3 jobs |
 | [`47738259937`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47738259937) | tag `omega-desktop-v0.1.0` | success, all 3 jobs |
+| [`47741961529`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47741961529) | push to `main` (docs-only commit) | success, all 3 jobs |
 
 | Job | Duration (tag run) | Tests |
 |---|---|---|
@@ -22,7 +23,8 @@ completed successfully:
 
 Test counts were extracted from the run logs, not assumed:
 `grep 'test result: ok. N passed'` summed over all 83 test binaries per job
-yields 191 on each host — identical to the maintainer's laptop.
+yields 191 on each host — identical to the maintainer's laptop. The same holds
+on all three runs.
 
 ## What the runners proved that the laptop could not
 
@@ -38,7 +40,13 @@ evidenced.
 `SUPPLY_CHAIN CHECKS COMPLETE (skips are explicitly not passes)`.
 
 **The SBOM is byte-identical across two runs on a clean host.** The Linux job
-produced `SBOM_SHA256=0f0f9d01…61af5` twice with one `SOURCE_DATE_EPOCH`.
+produced matching digests twice from one `SOURCE_DATE_EPOCH`
+(`0f0f9d01…61af5` on the tag run, `e369f2cd…347f` on the later commit).
+
+The digest **changes between commits**, by design: the generator sets
+`SBOM_SOURCE_COMMIT` and derives its timestamp from that commit, so the SBOM
+describes exactly one revision. Determinism means "same commit, same bytes", not
+"same bytes forever". The check compares the two in-run outputs for this reason.
 
 ## What runs
 
