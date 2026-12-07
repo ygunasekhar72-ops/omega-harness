@@ -3,26 +3,48 @@
 `.github/workflows/gates.yml` runs the same gates as `scripts/verify.ps1` on
 hosts that are not the maintainer's laptop.
 
-## Status: written, not yet executed by a runner
+## Status: executed, green on three platforms
 
-The file is committed and its structure is asserted by script. It has **never
-run**, because this repository has no Git remote and no GitHub Actions runner has
-ever started it. A CI badge that has never gone green is not evidence of
-anything, so no badge is shown.
+The repository is public at
+<https://github.com/ygunasekhar72-ops/omega-harness>. Both triggering runs
+completed successfully:
 
-What *was* done instead, because it is real evidence: the Linux job was run by
-hand on WSL Ubuntu 26.04 x86_64 with Rust 1.100.1, the pinned toolchain. That is
-not a GitHub runner, but it is the same compiler and the same five commands.
-Results are in `docs/phase-reports/PHASE-39.md`.
+| Run | Trigger | Result |
+|---|---|---|
+| [`47738259526`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47738259526) | push to `main` | success, all 3 jobs |
+| [`47738259937`](https://github.com/ygunasekhar72-ops/omega-harness/actions/runs/47738259937) | tag `omega-desktop-v0.1.0` | success, all 3 jobs |
 
-That exercise found a genuine cross-platform defect on its first run (see
-below), which is the argument for the workflow existing at all.
+| Job | Duration (tag run) | Tests |
+|---|---|---|
+| `linux-x86_64` | 6m14s | 191 passed, 0 failed, 0 ignored |
+| `macos-arm64` | 4m51s | 191 passed, 0 failed, 0 ignored |
+| `windows-x86_64` | 14m01s | 191 passed, 0 failed, 0 ignored |
+
+Test counts were extracted from the run logs, not assumed:
+`grep 'test result: ok. N passed'` summed over all 83 test binaries per job
+yields 191 on each host — identical to the maintainer's laptop.
+
+## What the runners proved that the laptop could not
+
+**The Docker adapter test actually ran.** On this host the Docker daemon is not
+running, so the test takes its skip path. All three runners have a reachable
+daemon, so `docker_health_check_executes_real_command` executed a real container
+health check and asserted `exit_code == 0` with non-empty stdout. The skip path
+was exercised locally; the execution path was exercised on CI. Both are now
+evidenced.
+
+**`cargo deny` genuinely ran on Windows.** The log shows
+`advisories ok, bans ok, licenses ok, sources ok` followed by
+`SUPPLY_CHAIN CHECKS COMPLETE (skips are explicitly not passes)`.
+
+**The SBOM is byte-identical across two runs on a clean host.** The Linux job
+produced `SBOM_SHA256=0f0f9d01…61af5` twice with one `SOURCE_DATE_EPOCH`.
 
 ## What runs
 
 | Job | Host | Gates |
 |---|---|---|
-| `windows` | `windows-latest` | `scripts/verify.ps1` verbatim, then asserts `cargo-audit`/`cargo-deny` are on `PATH`, then `tool-audit` |
+| `windows` | `windows-latest` | `scripts/verify.ps1` verbatim, then asserts `cargo-audit`/`cargo-deny` are on `PATH`, then `tool-audit` with a stub ceiling |
 | `linux` | `ubuntu-latest` | fmt, check, test, clippy `-D warnings`, release build, `cargo audit`, `cargo deny`, `tool-audit`, SBOM reproducibility |
 | `macos` | `macos-latest` | fmt, check, test, clippy `-D warnings`, release build, `tool-audit` |
 
@@ -45,6 +67,10 @@ silent skip cannot pass as green.
 CI runs it twice with the same epoch and compares digests. A timestamp that
 silently became "now" would break the comparison instead of going unnoticed.
 
+**The stub ceiling.** The Windows job fails if `synthetic_outcomes` exceeds 6.
+A handler that regressed to a stub would raise the count and fail the build
+instead of quietly shipping.
+
 ## Pinned versions
 
 | Component | Version | Why |
@@ -54,7 +80,9 @@ silently became "now" would break the comparison instead of going unnoticed.
 | `cargo-deny` | 0.22.3 | same |
 
 A floating version would mean CI checks with a different tool than the release
-used, so advisory behaviour could differ from what was reported.
+used, so advisory behaviour could differ from what was reported. The Windows job
+spent ~7 of its 14 minutes compiling these two tools from source; that is the
+cost of pinning, and it is cached on subsequent runs.
 
 ## Line endings
 
@@ -70,15 +98,13 @@ it, Windows checkout rewrites shell scripts to CRLF and bash fails with
 - No signing job. `scripts/maintainer_signing.ps1` needs the DPAPI-protected
   private key, which cannot be unsealed on a runner and must not be.
 - No ARM64 Linux job. `ubuntu-latest` is x86_64; ARM64 needs a cross toolchain or
-  a native runner, neither of which has been tested here.
-- No release publishing. Nothing is uploaded anywhere.
+  a native runner, neither of which has been tested.
+- No release publishing. Nothing is uploaded anywhere. The tag build compiles
+  and tests; it does not attach binaries to a GitHub Release.
 
-## Enabling it
+## Known warnings
 
-```bash
-git remote add origin <url>
-git push -u origin main
-```
-
-The workflow then runs on push and on pull requests. On a private repository,
-three jobs consume Actions minutes per push.
+Every job emits a non-fatal `Node.js 20 is deprecated` annotation for
+`actions/checkout@v4` and `actions/cache@v4`. These are GitHub's own actions,
+forced onto Node 24 by the runner. Upgrading to `@v5` would silence it; the
+warning does not affect the gate result.

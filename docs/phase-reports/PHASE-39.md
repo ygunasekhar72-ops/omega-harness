@@ -1,7 +1,7 @@
 # Phase 39 report — CI workflow, and the cross-platform defects it found
 
-Date: 2026-12-07. Status: workflow written and locally reproduced on Linux;
-not yet executed by a CI runner (no remote exists).
+Date: 2026-12-07. Status: workflow written, reproduced by hand on Linux, then
+executed by GitHub Actions on Windows, Linux and macOS — all three green.
 
 ## 1. Objective
 
@@ -9,19 +9,58 @@ Phase 38's "still open" list included "no CI config exists". `verify.ps1` only
 runs on the maintainer's Windows machine, so every green gate was a statement
 about one host. The goal was a pipeline that runs the same gates somewhere else.
 
-## 2. The first honest problem: there is no remote
+## 2. The first honest problem: there was no remote
 
 ```
 git remote -v      (empty)
 git branch -a      * main
 ```
 
-`git init` created a local repository and nothing was ever pushed. A workflow
-file in `.github/workflows/` therefore has never run and cannot run until a
-remote exists. Writing the file is useful; claiming CI is "green" would not be.
+`git init` created a local repository and nothing had been pushed. A workflow
+file in `.github/workflows/` therefore had never run and could not run until a
+remote existed. Writing the file is useful; claiming CI is "green" would not be.
 
 So the file was written, but the real work became: **run the Linux gate by hand
 and see whether the claims survive a second platform.**
+
+### 2.1 The remote was then created, and CI ran
+
+The repository was published as a public repository and both triggers executed:
+
+```
+gh repo create omega-harness --public --source=. --remote=origin
+git push -u origin main
+git push origin omega-desktop-v0.1.0
+```
+
+| Run | Trigger | Result |
+|---|---|---|
+| `47738259526` | push to `main` | success — 3/3 jobs |
+| `47738259937` | tag `omega-desktop-v0.1.0` | success — 3/3 jobs |
+
+| Job | Duration (tag run) | Tests |
+|---|---|---|
+| `linux-x86_64` | 6m14s | 191 passed, 0 failed, 0 ignored |
+| `macos-arm64` | 4m51s | 191 passed, 0 failed, 0 ignored |
+| `windows-x86_64` | 14m01s | 191 passed, 0 failed, 0 ignored |
+
+Test counts were parsed out of the logs (`test result: ok. N passed`, summed over
+83 test binaries per job), not assumed. All three hosts agree with the laptop at
+191.
+
+Two things the runners proved that the laptop could not:
+
+1. **The Docker test executed rather than skipped.** On this host the daemon is
+   not running, so the test prints `skipping: docker is installed but its daemon
+   is not reachable`. Every runner has a reachable daemon, so
+   `docker_health_check_executes_real_command` performed a real container health
+   check and asserted `exit_code == 0` with non-empty stdout. The skip path is
+   evidenced locally; the execution path is evidenced on CI.
+2. **`cargo deny` ran on Windows**, printing
+   `advisories ok, bans ok, licenses ok, sources ok`.
+
+The first remote run also confirmed the pinned-toolchain assumption: `rustup`
+honoured `rust-toolchain.toml` on all three images without extra setup.
 
 ## 3. Running the gate on Linux for real
 
@@ -240,22 +279,28 @@ Parsed, not eyeballed; job/step/trigger structure asserted by script as shown in
 
 ## 7. What this does and does not prove
 
-**Proved:** the Linux build compiles, the full test suite passes on Linux after
-two genuine defects were fixed, clippy `-D warnings` is clean on Linux, and the
-release binary builds there.
+**Proved:** the full suite passes on Windows, Linux and macOS on GitHub-hosted
+runners, 191 tests each, with clippy `-D warnings` clean and the release binary
+building on all three. `cargo audit` and `cargo deny` genuinely ran on Windows
+and Linux. The SBOM is byte-identical across two runs on a clean Linux host. A
+real Docker health check executed on all three.
 
-**Not proved:** that GitHub Actions works. No runner has run this file. The
-Windows and macOS jobs have never executed at all. When a remote is added, the
-first run is the first real test, and it may still surface runner-image
-differences (PowerShell version, preinstalled tools, cache behaviour).
+**Not proved:** ARM64 Linux (no job exists), Android packaging on a runner (needs
+the keystore), and anything about release publishing — the tag build compiles and
+tests but uploads nothing. The macOS job proves the code builds and tests on
+arm64; it does not produce a distributable macOS artifact.
+
+The first remote run found no new defects, which is itself evidence: the four
+defects found by hand on WSL were the real cross-platform problems, and the fixes
+were sufficient.
 
 ## 8. Still open
 
-- No remote, so CI has never run. Publishing fingerprints out of band remains a
-  user action for the same reason.
 - SLSA-style build provenance.
-- ARM64 Linux and macOS builds are configured but unexecuted.
+- ARM64 Linux builds; no job exists.
+- macOS/Android distributable artifacts from CI.
 - OS-enforced supervisor isolation; the boundary is still in-process.
 - Independent security review.
 - 6 catalogue handlers are stubs: `structural_edit`, `semantic_rename`,
   `code_actions`, `repository_clone`, `pull_request_manager`, `issue_manager`.
+- Publishing the signing fingerprints out of band remains a user action.

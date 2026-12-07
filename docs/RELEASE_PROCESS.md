@@ -96,10 +96,8 @@ and partial-install recovery are not implemented.
 
 - No published fingerprint and no SLSA-style build provenance. The SBOM is
   signed and reproducible; the build itself is not attested.
-- No CI runner has executed the workflow: the repository has no remote. The
-  Linux gate was reproduced by hand on WSL, which found two real defects, but
-  the `windows` and `macos` CI jobs have never run.
-- No ARM64 Linux or macOS artifacts have been built or tested.
+- No ARM64 Linux artifacts. CI runs `macos-arm64` and `linux-x86_64`; there is no
+  ARM64 Linux job, and the tag build uploads nothing.
 - No OS-enforced supervisor isolation; security completeness is not claimed.
 - 6 catalogue handlers are stubs and are named by `omega tool-audit
   --list-remaining`; 113 more require external integrations.
@@ -111,9 +109,11 @@ completion requirement.
 ## 5a. Continuous integration
 
 `.github/workflows/gates.yml` runs the same gates on Windows, Linux and macOS.
-See `docs/CI.md`. It has never run, because there is no remote; enabling it is
-`git remote add origin <url>`. The Windows job calls `scripts/verify.ps1`
-verbatim rather than reimplementing it, so CI cannot drift from the laptop.
+See `docs/CI.md`. It runs on every push to `main`, every pull request and every
+`omega-*` tag; the first two runs (`47738259526` on `main`, `47738259937` on the
+release tag) both succeeded on all three hosts. The Windows job calls
+`scripts/verify.ps1` verbatim rather than reimplementing it, so CI cannot drift
+from the laptop.
 
 ## 6. Supply-chain gate
 

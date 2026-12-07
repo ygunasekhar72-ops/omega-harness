@@ -774,14 +774,14 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 
 | ID | Requirement | Status | Evidence |
 |---|---|---|---|
-| P39-01 | Gate is reproducible off the maintainer's host | PARTIALLY VERIFIED | Linux job reproduced by hand on WSL Ubuntu 26.04 / Rust 1.100.1; no GitHub runner has executed it (no remote) |
+| P39-01 | Gate is reproducible off the maintainer's host | VERIFIED PASS | executed by GitHub Actions run `47738259526` (main) and `47738259937` (tag): windows 14m01s, linux 6m14s, macos 4m51s, all success. 191 tests passed on each host, 0 failed, 0 ignored |
 | P39-02 | MCP stdio test is not Windows-only | VERIFIED PASS | `find_python()` replaces `where`; 4/4 pass on Linux in 5.22s with a real round trip |
-| P39-03 | Docker test checks daemon reachability, not binary presence | VERIFIED PASS | `docker_daemon_reachable()`; prints `skipping: ... daemon is not reachable` instead of failing the gate |
+| P39-03 | Docker test checks daemon reachability, not binary presence | VERIFIED PASS | `docker_daemon_reachable()`; prints `skipping: ... daemon is not reachable` instead of failing the gate. On CI the daemon *was* reachable, so the test executed a real container health check on all three runners |
 | P39-04 | No user-specific paths compiled into defaults | VERIFIED PASS | CLI defaults are `git`/`cargo` from `PATH`; adapters tests use `on_path()` with `OMEGA_DOCKER` override |
 | P39-05 | Shell scripts cannot arrive with CRLF | VERIFIED PASS | `.gitattributes` sets `eol=lf` for `*.sh`; `git add --renormalize .` changed no existing file |
 | P39-06 | Workflow structure is asserted, not eyeballed | VERIFIED PASS | parsed by script: windows 7 steps, linux 13, macos 8; linux/macos missing gates = none |
-| P39-07 | Supply-chain tools cannot silently skip in CI | VERIFIED PASS | Windows job asserts `cargo-audit`/`cargo-deny` on `PATH` after install; versions pinned to 0.23.0/0.22.3 |
-| P39-08 | SBOM determinism checked in CI | VERIFIED PASS | linux job runs the generator twice with one `SOURCE_DATE_EPOCH` and compares digests |
+| P39-07 | Supply-chain tools cannot silently skip in CI | VERIFIED PASS | Windows job asserts `cargo-audit`/`cargo-deny` on `PATH` after install; versions pinned to 0.23.0/0.22.3. Runner log confirms `advisories ok, bans ok, licenses ok, sources ok` |
+| P39-08 | SBOM determinism checked in CI | VERIFIED PASS | linux job runs the generator twice with one `SOURCE_DATE_EPOCH` and compares digests; runner shows `SBOM_SHA256=0f0f9d01…61af5` twice, 286 components both times |
 | P39-09 | Loopback protocol test is not a race | VERIFIED PASS | retries connect to a 5s deadline instead of connecting once; `ConnectionRefused` on Linux fixed, 4/4 pass |
 
 ## Current overall status (consumes all phases)
@@ -793,16 +793,16 @@ Evidence: `docs/phase-reports/PHASE-31.md`.
 | Authorization/governance/release | VERIFIED PASS at API layer with persistent ledgers; no adversarial supervisor process |
 | Harness recursion | VERIFIED PASS (HarnessÂ² pattern; live probe rejected a worsening patch) |
 | Subagents | VERIFIED PASS (bounded live parallel execution) |
-| Cross-platform builds | PARTIALLY VERIFIED (Linux x86_64 compiles, 93 tests pass, clippy clean by hand on WSL; no CI runner has executed; ARM64/macOS unexecuted) |
-| Continuous integration | PARTIALLY VERIFIED (workflow committed, structure asserted; never run — repository has no remote) |
+| Cross-platform builds | VERIFIED PASS (Windows x86_64 locally; Linux x86_64 and macOS arm64 on GitHub-hosted runners, 191 tests each, clippy clean, release build succeeds) |
+| Continuous integration | VERIFIED PASS (public repo; runs `47738259526` on `main` and `47738259937` on the release tag both succeeded, 3/3 jobs each) |
 | Tool execution honesty | PARTIALLY VERIFIED (synthetic outcomes named individually; 6 handlers remain stubs, down from 10) |
-| Full workspace quality gates | VERIFIED PASS (191 tests, cargo audit + deny now genuinely run, fmt/clippy/build) |
+| Full workspace quality gates | VERIFIED PASS (191 tests on Windows, Linux and macOS; cargo audit + deny genuinely run on Windows and Linux; fmt/clippy/build) |
 | Supply chain | PARTIALLY VERIFIED (SBOM signed and reproducible; no SLSA-style build provenance) |
-| Platform compatibility | Windows x86_64 VERIFIED; Linux/macOS/Android BLOCKED |
+| Platform compatibility | Windows x86_64, Linux x86_64 and macOS arm64 VERIFIED in CI; ARM64 Linux and Android BLOCKED |
 | Security completeness | NOT CLAIMED (see threat model) |
 | Release packaging | VERIFIED PASS for Developer Preview (fresh manifest, artifact hashes, maintainer signature) |
 | Desktop app | VERIFIED PASS (native `OMEGA.exe`, per-user install, supervises its own service) |
-| Repository | VERIFIED PASS (git repo, commit `b8252da`, 603 files, no secrets) |
+| Repository | VERIFIED PASS (git repo, 617 tracked files, full-history secret scan 0 hits, published to `github.com/ygunasekhar72-ops/omega-harness`) |
 | Signing | PARTIALLY VERIFIED (manifest and tag both signed and independently verifiable; fingerprints not yet published out-of-band; no SBOM or provenance) |
 | Signed release / advisory audit | NOT IMPLEMENTED |
 
